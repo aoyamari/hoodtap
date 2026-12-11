@@ -1,0 +1,27 @@
+{
+ "slug": "2014-toyota-camry",
+ "car": "2014 TOYOTA CAMRY",
+ "model": "deepseek-v4.1-flash",
+ "usage": {
+  "prompt_tokens": 7941,
+  "total_tokens": 14484,
+  "completion_tokens": 6543,
+  "prompt_tokens_details": {
+   "cached_tokens": 5760,
+   "image_tokens": 0,
+   "text_tokens": 7941
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 3917,
+   "text_tokens": 2625
+  },
+  "buyer_cost_micro": 1511,
+  "cost": 0.001511
+ },
+ "finish": "stop",
+ "firstTokenMs": 25665,
+ "ms": 38395,
+ "reasoningChars": 13116,
+ "chars": 8507,
+ "fenced": false
+}

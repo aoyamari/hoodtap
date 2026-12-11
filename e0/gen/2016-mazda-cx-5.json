@@ -1,0 +1,27 @@
+{
+ "slug": "2016-mazda-cx-5",
+ "car": "2016 MAZDA CX-5",
+ "model": "deepseek-v4.1-flash",
+ "usage": {
+  "prompt_tokens": 11582,
+  "total_tokens": 24538,
+  "completion_tokens": 12956,
+  "prompt_tokens_details": {
+   "cached_tokens": 5760,
+   "image_tokens": 0,
+   "text_tokens": 11582
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 9730,
+   "text_tokens": 3225
+  },
+  "buyer_cost_micro": 3828,
+  "cost": 0.003828
+ },
+ "finish": "stop",
+ "firstTokenMs": 48293,
+ "ms": 59419,
+ "reasoningChars": 31925,
+ "chars": 10178,
+ "fenced": false
+}

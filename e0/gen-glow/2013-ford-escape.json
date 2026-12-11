@@ -1,0 +1,27 @@
+{
+ "slug": "2013-ford-escape",
+ "car": "2013 FORD ESCAPE",
+ "model": "deepseek-v4.1-flash",
+ "usage": {
+  "prompt_tokens": 16034,
+  "total_tokens": 32094,
+  "completion_tokens": 16060,
+  "prompt_tokens_details": {
+   "cached_tokens": 5632,
+   "image_tokens": 0,
+   "text_tokens": 16034
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 12363,
+   "text_tokens": 3696
+  },
+  "buyer_cost_micro": 3964,
+  "cost": 0.003964
+ },
+ "finish": "stop",
+ "firstTokenMs": 76136,
+ "ms": 93835,
+ "reasoningChars": 40979,
+ "chars": 12181,
+ "fenced": false
+}

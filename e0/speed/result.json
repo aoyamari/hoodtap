@@ -1,0 +1,154 @@
+{
+ "model": "deepseek-v4.1-flash",
+ "usage": {
+  "prompt_tokens": 9938,
+  "total_tokens": 16716,
+  "completion_tokens": 6778,
+  "prompt_tokens_details": {
+   "cached_tokens": 9728,
+   "image_tokens": 0,
+   "text_tokens": 9938
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 6280,
+   "text_tokens": 497
+  },
+  "buyer_cost_micro": 1465,
+  "cost": 0.001465
+ },
+ "ms": 40193,
+ "missingIds": [],
+ "regex": {
+  "all": {
+   "tp": 36,
+   "fp": 7,
+   "fn": 0,
+   "precision": 0.837,
+   "recall": 1,
+   "f1": 0.911,
+   "exact": 45,
+   "n": 50
+  },
+  "number": {
+   "tp": 36,
+   "fp": 7,
+   "fn": 0,
+   "precision": 0.837,
+   "recall": 1,
+   "f1": 0.911,
+   "exact": 30,
+   "n": 35
+  },
+  "words": {
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "precision": 0,
+   "recall": 0,
+   "f1": 0,
+   "exact": 15,
+   "n": 15
+  }
+ },
+ "model_": {
+  "all": {
+   "tp": 35,
+   "fp": 0,
+   "fn": 1,
+   "precision": 1,
+   "recall": 0.972,
+   "f1": 0.986,
+   "exact": 49,
+   "n": 50
+  },
+  "number": {
+   "tp": 35,
+   "fp": 0,
+   "fn": 1,
+   "precision": 1,
+   "recall": 0.972,
+   "f1": 0.986,
+   "exact": 34,
+   "n": 35
+  },
+  "words": {
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "precision": 0,
+   "recall": 0,
+   "f1": 0,
+   "exact": 15,
+   "n": 15
+  }
+ },
+ "disagreements": [
+  {
+   "id": "n14",
+   "gold": [
+    70
+   ],
+   "regex": [
+    70
+   ],
+   "model": []
+  },
+  {
+   "id": "n21",
+   "gold": [],
+   "regex": [
+    40,
+    50
+   ],
+   "model": []
+  },
+  {
+   "id": "n27",
+   "gold": [],
+   "regex": [
+    30
+   ],
+   "model": []
+  },
+  {
+   "id": "n28",
+   "gold": [],
+   "regex": [
+    35,
+    55
+   ],
+   "model": []
+  },
+  {
+   "id": "n30",
+   "gold": [],
+   "regex": [
+    55
+   ],
+   "model": []
+  },
+  {
+   "id": "n31",
+   "gold": [],
+   "regex": [
+    35
+   ],
+   "model": []
+  },
+  {
+   "id": "n32",
+   "gold": [
+    5,
+    10
+   ],
+   "regex": [
+    5,
+    10
+   ],
+   "model": [
+    5,
+    10
+   ]
+  }
+ ]
+}

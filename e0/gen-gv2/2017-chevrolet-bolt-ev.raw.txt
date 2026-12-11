@@ -1,0 +1,94 @@
+root = App("2017 Chevrolet Bolt EV", bar, body)
+$screen = "scan"
+$zone = "STEERING"
+$mph = 0
+$asking = 0
+$s1 = null
+$s2 = null
+$s3 = null
+$s4 = null
+$s5 = null
+$s6 = null
+$s7 = null
+$s8 = null
+$s9 = null
+$s10 = null
+$s11 = null
+$s12 = null
+bar = PhaseBar("screen", [PhaseTab("scan", "Scan"), PhaseTab("outside", "Walk around"), PhaseTab("inside", "Cabin & engine"), PhaseTab("drive", "Test drive"), PhaseTab("deal", "Deal")], $screen)
+body = $screen == "scan" ? scanPhase : ($screen == "outside" ? outsidePhase : ($screen == "inside" ? insidePhase : ($screen == "drive" ? drivePhase : dealPhase)))
+
+zoneComplaints = Query("complaints_by_component", {component: $zone}, {total: 0, rows: []})
+steeringComplaints = Query("complaints_by_component", {component: "STEERING"}, {total: 0, rows: []})
+suspensionComplaints = Query("complaints_by_component", {component: "SUSPENSION"}, {total: 0, rows: []})
+laneComplaints = Query("complaints_by_component", {component: "LANE DEPARTURE"}, {total: 0, rows: []})
+electricalComplaints = Query("complaints_by_component", {component: "ELECTRICAL SYSTEM"}, {total: 0, rows: []})
+allRecalls = Query("recalls", {}, {rows: []})
+
+scanSummary = ScanSummary(48, 4, 0, 0, 0)
+hotSteering = HotZone("front", 0.9, "Steering", 43, @Set($zone, "STEERING"))
+hotSuspension = HotZone("rear", 0.04, "Suspension", 2, @Set($zone, "SUSPENSION"))
+hotLane = HotZone("dash", 0.04, "Lane departure", 2, @Set($zone, "LANE DEPARTURE"))
+hotPower = HotZone("battery", 0.02, "Power train", 1, @Set($zone, "POWER TRAIN"))
+hotElectrical = HotZone("battery", 0.02, "Electrical system", 1, @Set($zone, "ELECTRICAL SYSTEM"))
+hotFuel = HotZone("underbody", 0.02, "Fuel / propulsion", 1, @Set($zone, "FUEL"))
+hotForward = HotZone("front", 0.02, "Forward collision avoidance", 1, @Set($zone, "FORWARD COLLISION AVOIDANCE"))
+car = CarThermal("hatch", [hotSteering, hotSuspension, hotLane, hotPower, hotElectrical, hotFuel, hotForward])
+recall1 = RecallTag("21V560000", "battery", "High-voltage battery may catch fire when charged to full", "Dealers will replace the battery module or pack.")
+recall2 = RecallTag("20V701000", "battery", "High-voltage battery may catch fire when charged to full", "Interim software limits charge to 90 percent until the battery is replaced.")
+recall3 = RecallTag("22V930000", "cabin", "Seat belt pretensioner can ignite carpet fibers after a crash", "Dealers install a B-pillar patch.")
+recall4 = RecallTag("23V845000", "cabin", "Pretensioner fire risk after an incorrect earlier repair", "Dealers re-inspect and install the correct patch.")
+zoneList = ComplaintList(zoneComplaints.rows)
+scanNote = Note("Tap a glowing area on the car to read the owner complaints behind it. The steering group dominates this car's record.", "info")
+scanNext = GoButton("Start the walk-around", @Set($screen, "outside"))
+scanPhase = Phase("Scan", "Read the record before you touch the car.", [scanSummary, car, recall1, recall2, recall3, recall4, zoneList, scanNote, scanNext])
+
+s1 = InspectionStep("s1", "battery", "ELECTRICAL SYSTEM", "Battery recall status", "Ask the seller for the GM recall paperwork. Both battery campaigns must show as completed, not just scheduled.", "high", ["11780286"], $s1, "21V560000")
+s2 = InspectionStep("s2", "battery", "ELECTRICAL SYSTEM", "Charge level and battery label", "Look at the state of charge on the dash and find the battery label. If the car is routinely charged to full, the fire risk applies.", "high", ["11780286"], $s2, "20V701000")
+s3 = InspectionStep("s3", "cabin", "STRUCTURE", "B-pillar patch", "Check both B-pillars for the recall patch and ask for the repair invoice for the pretensioner fix.", "medium", [], $s3, "22V930000")
+s4 = InspectionStep("s4", "cabin", "STRUCTURE", "Re-inspection after bad repair", "Confirm the car was re-inspected under the later campaign, not just the first patch.", "medium", [], $s4, "23V845000")
+s5 = InspectionStep("s5", "front", "STEERING", "Steering return to center", "In a clear lot, turn the wheel a quarter turn and let go. It should straighten itself. Owners report it stays stuck.", "high", ["11480627", "11774794", "11770737"], $s5)
+s6 = InspectionStep("s6", "front", "STEERING", "Steering bind and grind", "Turn lock to lock slowly with the car rolling. Listen for grinding and feel for catching.", "high", ["11767165", "11761183", "11480627"], $s6)
+s7 = InspectionStep("s7", "rear", "SUSPENSION", "Rear beam and wheel angle", "Crouch behind the car and sight along both rear wheels. They should sit square, not tilted.", "high", ["11773587", "11424896"], $s7)
+s8 = InspectionStep("s8", "dash", "LANE DEPARTURE", "Blind spot and brake lockup", "With the car on, watch the passenger mirror warning light with nothing around. Owners report it firing and grabbing the brakes.", "medium", ["11485170", "11466631"], $s8)
+s9 = InspectionStep("s9", "underbody", "SUSPENSION", "Underbody and smoke traces", "Look under the rear for soot, melted plastic or a bent beam.", "medium", ["11773587", "11424896"], $s9)
+outsideNote = Note("Four open recalls on this car. Two are battery fire campaigns, so paperwork matters more than paint.", "warn")
+outsideNext = GoButton("Into the cabin", @Set($screen, "inside"))
+outsidePhase = Phase("Walk around", "Check the recalls and the steering before anything else.", [s1, s2, s3, s4, s5, s6, s7, s8, s9, outsideNote, outsideNext])
+
+s10 = InspectionStep("s10", "battery", "ELECTRICAL SYSTEM", "Battery pack inspection record", "Ask whether the pack was inspected at a Chevrolet dealer and get the service record in writing.", "high", ["11780286"], $s10, "21V560000")
+s11 = InspectionStep("s11", "front", "STEERING", "Steering rack play", "With the car off, rock the wheel side to side and listen for clunk from the rack.", "high", ["11767165", "11761183", "11774794"], $s11)
+s12 = InspectionStep("s12", "cabin", "STRUCTURE", "Carpet near the B-pillar", "Pull the carpet edge back at the B-pillar and look for scorching or a missing patch.", "medium", [], $s12, "23V845000")
+lampCheck = DashLamp("check_engine", "Check engine light", ["11780286"], true)
+lampSteering = DashLamp("power_steering", "Power steering warning", ["11480627", "11774794", "11770737"], true)
+lampStability = DashLamp("stability", "Stability control", ["11485170", "11466631"], false)
+lampBattery = DashLamp("ev_system", "EV system warning", ["11780286"], true)
+insideNote = Note("Owners describe the steering as tight, binding and slow to straighten. Drive it before you believe the seller.", "warn")
+insideNext = GoButton("Take the test drive", @Set($screen, "drive"))
+insidePhase = Phase("Cabin & engine", "Lights, records and the parts owners complain about.", [s10, s11, s12, lampCheck, lampSteering, lampStability, lampBattery, insideNote, insideNext])
+
+speed = SpeedScrub("mph", 90, $mph)
+band1 = SymptomBand(0, 45, "Steering will not return to center below 45 mph", ["11480627"], $mph)
+band2 = SymptomBand(0, 90, "Steering sticks in the turned position at any speed", ["11774794", "11770737"], $mph)
+band3 = SymptomBand(0, 90, "Steering rack binds and wobbles while driving", ["11767165", "11761183"], $mph)
+band4 = SymptomBand(0, 90, "Blind spot warning fires and brakes lock up", ["11485170", "11466631"], $mph)
+driveNote = Note("Drag the needle. The bands light up where owners said the steering misbehaved.", "info")
+driveNext = GoButton("Talk price", @Set($screen, "deal"))
+drivePhase = Phase("Test drive", "Scrub the speed and watch for the reported symptoms.", [speed, band1, band2, band3, band4, driveNote, driveNext])
+
+lev1 = Leverage("Battery fire recall still open", "21V560000", "recall", true)
+lev2 = Leverage("Earlier battery recall open", "20V701000", "recall", true)
+lev3 = Leverage("Pretensioner fire recall open", "22V930000", "recall", true)
+lev4 = Leverage("Re-inspection recall open", "23V845000", "recall", true)
+lev5 = Leverage("Steering failed the return-to-center check", "11480627", "failed_check", $s5 == "fail")
+lev6 = Leverage("Steering rack failed the bind check", "11767165", "failed_check", $s6 == "fail")
+lev7 = Leverage("Rear suspension failed the sight check", "11773587", "failed_check", $s7 == "fail")
+lev8 = Leverage("43 steering complaints on this model year", "11774794", "pattern", true)
+offer = OfferMeter("asking", [lev1, lev2, lev3, lev4, lev5, lev6, lev7, lev8], $asking)
+rule1 = WalkAwayRule("Steering does not return to center", ["11480627", "11774794", "11770737"])
+rule2 = WalkAwayRule("Steering rack binds or grinds", ["11767165", "11761183"])
+rule3 = WalkAwayRule("Battery recall paperwork cannot be shown", ["11780286", "21V560000"])
+stamp = WalkAwayStamp($s5 == "fail" || $s6 == "fail" || $s1 == "fail", [rule1, rule2, rule3])
+dealNote = Note("No dollar figures here. Use the open recalls and failed checks as your talking points.", "info")
+garageBtn = GoButton("Saved cars", @Navigate("garage"))
+dealPhase = Phase("Deal", "Type the asking price and weigh the leverage.", [offer, stamp, dealNote, garageBtn])

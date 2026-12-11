@@ -1,0 +1,27 @@
+{
+ "slug": "2014-honda-odyssey",
+ "car": "2014 HONDA ODYSSEY",
+ "model": "deepseek-v4.1-flash",
+ "usage": {
+  "prompt_tokens": 11524,
+  "total_tokens": 23645,
+  "completion_tokens": 12121,
+  "prompt_tokens_details": {
+   "cached_tokens": 5760,
+   "image_tokens": 0,
+   "text_tokens": 11524
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 8234,
+   "text_tokens": 3886
+  },
+  "buyer_cost_micro": 3601,
+  "cost": 0.003601
+ },
+ "finish": "stop",
+ "firstTokenMs": 48750,
+ "ms": 64874,
+ "reasoningChars": 27005,
+ "chars": 12551,
+ "fenced": false
+}

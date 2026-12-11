@@ -1,0 +1,298 @@
+{
+ "summary": {
+  "dir": "gen-gv2",
+  "cars": 20,
+  "a_coverage": "107/107 = 1",
+  "b_strict": "214/247 = 0.866",
+  "b_amended": "232/247 = 0.939",
+  "invented": 0,
+  "cited": 703,
+  "family_kept": "693/703 = 0.986",
+  "recallStepsWithZeroOwnerEvidence": "5/144",
+  "nonRecallStepsDropped": 5,
+  "argShiftedSteps": 0,
+  "nonRecallPartKnown": 103,
+  "nonRecallPartEqualsMajority": 96,
+  "parseErrPrograms": 0
+ },
+ "per": {
+  "2011-hyundai-sonata": {
+   "steps": 12,
+   "amendedOk": 12,
+   "cov": "8/8",
+   "failing": []
+  },
+  "2012-chevrolet-equinox": {
+   "steps": 11,
+   "amendedOk": 11,
+   "cov": "3/3",
+   "failing": []
+  },
+  "2012-ford-focus": {
+   "steps": 12,
+   "amendedOk": 11,
+   "cov": "5/5",
+   "failing": [
+    {
+     "name": "s11",
+     "recall": null,
+     "family": "ELECTRICAL SYSTEM",
+     "cited": 3,
+     "real": 3,
+     "kept": 2,
+     "need": 3,
+     "amended": false
+    }
+   ]
+  },
+  "2013-dodge-grand-caravan": {
+   "steps": 12,
+   "amendedOk": 11,
+   "cov": "3/3",
+   "failing": [
+    {
+     "name": "s8",
+     "recall": null,
+     "family": "STRUCTURE",
+     "cited": 3,
+     "real": 3,
+     "kept": 0,
+     "need": 3,
+     "amended": false
+    }
+   ]
+  },
+  "2013-ford-escape": {
+   "steps": 13,
+   "amendedOk": 12,
+   "cov": "11/11",
+   "failing": [
+    {
+     "name": "s8",
+     "recall": "12V431000",
+     "family": "ENGINE",
+     "cited": 3,
+     "real": 3,
+     "kept": 2,
+     "need": 3,
+     "amended": false
+    }
+   ]
+  },
+  "2013-kia-sorento": {
+   "steps": 11,
+   "amendedOk": 11,
+   "cov": "5/5",
+   "failing": []
+  },
+  "2013-nissan-leaf": {
+   "steps": 14,
+   "amendedOk": 14,
+   "cov": "4/4",
+   "failing": []
+  },
+  "2014-honda-odyssey": {
+   "steps": 12,
+   "amendedOk": 9,
+   "cov": "3/3",
+   "failing": [
+    {
+     "name": "s4",
+     "recall": null,
+     "family": "STRUCTURE",
+     "cited": 3,
+     "real": 3,
+     "kept": 2,
+     "need": 3,
+     "amended": false
+    },
+    {
+     "name": "s6",
+     "recall": null,
+     "family": "STEERING",
+     "cited": 2,
+     "real": 2,
+     "kept": 2,
+     "need": 3,
+     "amended": false
+    },
+    {
+     "name": "s12",
+     "recall": null,
+     "family": "SEATS",
+     "cited": 2,
+     "real": 2,
+     "kept": 2,
+     "need": 3,
+     "amended": false
+    }
+   ]
+  },
+  "2014-jeep-grand-cherokee": {
+   "steps": 18,
+   "amendedOk": 18,
+   "cov": "11/11",
+   "failing": []
+  },
+  "2014-ram-1500": {
+   "steps": 13,
+   "amendedOk": 13,
+   "cov": "9/9",
+   "failing": []
+  },
+  "2014-toyota-camry": {
+   "steps": 11,
+   "amendedOk": 9,
+   "cov": "3/3",
+   "failing": [
+    {
+     "name": "s7",
+     "recall": null,
+     "family": "ELECTRICAL SYSTEM",
+     "cited": 2,
+     "real": 2,
+     "kept": 2,
+     "need": 3,
+     "amended": false
+    },
+    {
+     "name": "s10",
+     "recall": null,
+     "family": "ENGINE",
+     "cited": 1,
+     "real": 1,
+     "kept": 0,
+     "need": 1,
+     "amended": false
+    }
+   ]
+  },
+  "2014-volkswagen-jetta": {
+   "steps": 12,
+   "amendedOk": 9,
+   "cov": "5/5",
+   "failing": [
+    {
+     "name": "s3",
+     "recall": null,
+     "family": "STEERING",
+     "cited": 2,
+     "real": 2,
+     "kept": 2,
+     "need": 3,
+     "amended": false
+    },
+    {
+     "name": "s7",
+     "recall": null,
+     "family": "ELECTRICAL SYSTEM",
+     "cited": 2,
+     "real": 2,
+     "kept": 2,
+     "need": 3,
+     "amended": false
+    },
+    {
+     "name": "s10",
+     "recall": "19V615000",
+     "family": "ELECTRICAL SYSTEM",
+     "cited": 2,
+     "real": 2,
+     "kept": 2,
+     "need": 3,
+     "amended": false
+    }
+   ]
+  },
+  "2015-chevrolet-silverado-1500": {
+   "steps": 12,
+   "amendedOk": 12,
+   "cov": "4/4",
+   "failing": []
+  },
+  "2015-honda-cr-v": {
+   "steps": 12,
+   "amendedOk": 12,
+   "cov": "3/3",
+   "failing": []
+  },
+  "2015-subaru-outback": {
+   "steps": 12,
+   "amendedOk": 11,
+   "cov": "5/5",
+   "failing": [
+    {
+     "name": "s12",
+     "recall": null,
+     "family": "FUEL",
+     "cited": 3,
+     "real": 3,
+     "kept": 0,
+     "need": 3,
+     "amended": false
+    }
+   ]
+  },
+  "2015-toyota-rav4": {
+   "steps": 12,
+   "amendedOk": 9,
+   "cov": "4/4",
+   "failing": [
+    {
+     "name": "s7",
+     "recall": null,
+     "family": "VISIBILITY",
+     "cited": 0,
+     "real": 0,
+     "kept": 0,
+     "need": 3,
+     "amended": false
+    },
+    {
+     "name": "s11",
+     "recall": null,
+     "family": "FUEL",
+     "cited": 0,
+     "real": 0,
+     "kept": 0,
+     "need": 3,
+     "amended": false
+    },
+    {
+     "name": "s12",
+     "recall": null,
+     "family": "VEHICLE SPEED CONTROL",
+     "cited": 2,
+     "real": 2,
+     "kept": 2,
+     "need": 3,
+     "amended": false
+    }
+   ]
+  },
+  "2016-honda-civic": {
+   "steps": 12,
+   "amendedOk": 12,
+   "cov": "5/5",
+   "failing": []
+  },
+  "2016-mazda-cx-5": {
+   "steps": 12,
+   "amendedOk": 12,
+   "cov": "5/5",
+   "failing": []
+  },
+  "2017-chevrolet-bolt-ev": {
+   "steps": 12,
+   "amendedOk": 12,
+   "cov": "2/2",
+   "failing": []
+  },
+  "2018-tesla-model-3": {
+   "steps": 12,
+   "amendedOk": 12,
+   "cov": "9/9",
+   "failing": []
+  }
+ }
+}

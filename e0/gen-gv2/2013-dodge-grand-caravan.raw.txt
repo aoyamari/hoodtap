@@ -1,0 +1,88 @@
+root = App("2013 Dodge Grand Caravan", bar, body)
+$screen = "scan"
+$zone = "ELECTRICAL SYSTEM"
+$mph = 45
+$asking = 0
+$s1 = null
+$s2 = null
+$s3 = null
+$s4 = null
+$s5 = null
+$s6 = null
+$s7 = null
+$s8 = null
+$s9 = null
+$s10 = null
+$s11 = null
+$s12 = null
+bar = PhaseBar("screen", [PhaseTab("scan", "Scan"), PhaseTab("outside", "Walk around"), PhaseTab("inside", "Cabin & engine"), PhaseTab("drive", "Test drive"), PhaseTab("deal", "Deal")], $screen)
+body = $screen == "scan" ? scanPhase : ($screen == "outside" ? outsidePhase : ($screen == "inside" ? insidePhase : ($screen == "drive" ? drivePhase : dealPhase)))
+
+zoneComplaints = Query("complaints_by_component", {component: $zone}, {total: 0, rows: []})
+allRecalls = Query("recalls", {}, {rows: []})
+
+scanPhase = Phase("Scan the record", "Tap a hot spot to read what owners reported there.", [scanSummary, scanThermal, scanRecalls, scanComplaints, scanNote, scanGo])
+scanSummary = ScanSummary(471, 4, 13, 4, 22)
+scanThermal = CarThermal("minivan", [hz1, hz2, hz3, hz4, hz5])
+hz1 = HotZone("engine", 0.54, "Electrical", 256, @Set($zone, "ELECTRICAL SYSTEM"))
+hz2 = HotZone("hood", 0.15, "Engine", 73, @Set($zone, "ENGINE"))
+hz3 = HotZone("cabin", 0.09, "Seats", 44, @Set($zone, "SEATS"))
+hz4 = HotZone("underbody", 0.09, "Fuel", 41, @Set($zone, "FUEL"))
+hz5 = HotZone("wheels", 0.08, "Power train", 36, @Set($zone, "POWER TRAIN"))
+scanRecalls = @Each(allRecalls.rows, "r", RecallTag(r.campaign, "engine", r.component, r.remedy))
+scanComplaints = ComplaintList(zoneComplaints.rows)
+scanNote = Note("471 owner complaints, 13 crashes, 4 fires and 22 injuries reported for this model year. Read the record before you touch the van.", "warn")
+scanGo = GoButton("Start the walk-around", @Set($screen, "outside"))
+
+outsidePhase = Phase("Walk around the outside", "Check each spot at the seller's lot. Mark pass, fail or skip.", [outRow1, outRow2, outRow3, outNote, outGo])
+outRow1 = Row([s1, s2, s3])
+outRow2 = Row([s4, s5, s6])
+outRow3 = Row([s7, s8])
+outNote = Note("A fail on any high-severity check is a reason to walk away. Write down what you see.", "info")
+outGo = GoButton("Next: cabin & engine", @Set($screen, "inside"))
+
+s1 = InspectionStep("s1", "engine", "ELECTRICAL SYSTEM", "Vent window switches", "Open and close both sliding-door vent windows. Feel the switches for heat and smell for burning plastic.", "high", ["10676906", "11280164", "11683960"], $s1, "14V234000")
+s2 = InspectionStep("s2", "engine", "ELECTRICAL SYSTEM", "Battery and jump-start history", "Look at the battery terminals and ask the seller how often it has been jumped or replaced.", "medium", ["11771712", "11280164", "11617439"], $s2, "13V283000")
+s3 = InspectionStep("s3", "front", "AIR BAGS", "Air bag warning light", "Turn the key to on without starting. The air bag light should come on then go out after a few seconds.", "high", ["11498263", "11233008", "10985071"], $s3, "13V291000")
+s4 = InspectionStep("s4", "rear", "EQUIPMENT", "Wheelchair anchor points", "If this van has a wheelchair ramp or tiedowns, pull on every anchor and check the bolts.", "high", ["10722878"], $s4, "25V876000")
+s5 = InspectionStep("s5", "hood", "ENGINE", "Engine bay smell and wiring", "Open the hood. Look for melted or chafed wires and smell for burnt insulation.", "high", ["11414286", "11771712", "11602857"], $s5)
+s6 = InspectionStep("s6", "underbody", "FUEL", "Fuel and stall history", "Ask the seller directly whether the van has ever stalled or shut off while driving.", "high", ["11360221", "11300346", "11048561"], $s6)
+s7 = InspectionStep("s7", "wheels", "POWER TRAIN", "Transmission fluid and shudder", "Pull the transmission dipstick. Fluid should be red, not brown or burnt-smelling.", "medium", ["11321172", "11496252", "11301619"], $s7)
+s8 = InspectionStep("s8", "rear", "STRUCTURE", "Rear doors and tailgate", "Open and close the tailgate and sliding doors. Listen for grinding or binding.", "low", ["11588466", "11499153", "11496252"], $s8)
+
+insidePhase = Phase("Cabin & engine", "Sit in the driver's seat and check the warning lights and the front seats.", [inRow1, inRow2, inLamps, inNote, inGo])
+inRow1 = Row([s9, s10])
+inRow2 = Row([s11, s12])
+inLamps = Row([lamp1, lamp2, lamp3])
+inNote = Note("Owners reported headrests firing off on their own and air bags that did not deploy in a crash.", "warn")
+inGo = GoButton("Next: test drive", @Set($screen, "drive"))
+
+s9 = InspectionStep("s9", "cabin", "SEATS", "Headrests", "Push back on each front headrest. It should not pop or fire forward.", "high", ["11593403", "11573074", "11349723"], $s9)
+s10 = InspectionStep("s10", "cabin", "SEATS", "Seat belts and latches", "Pull each belt all the way out and let it retract. Buckle every seat.", "medium", ["11500170", "11593403", "11330064"], $s10)
+s11 = InspectionStep("s11", "dash", "ELECTRICAL SYSTEM", "Ignition key wiggle", "With the engine running, gently wiggle the key. The dash should not flicker or cut out.", "high", ["11617439", "11683960", "11280164"], $s11, "13V283000")
+s12 = InspectionStep("s12", "dash", "AIR BAGS", "Occupant restraint module", "Ask the seller for the recall repair paperwork for the air bag control software.", "high", ["11498263", "11233008", "10985071"], $s12, "13V291000")
+lamp1 = DashLamp("check_engine", "Check engine", ["11499153", "11301619", "11524028"], true)
+lamp2 = DashLamp("airbag", "Air bag", ["11498263", "11233008", "10985071"], true)
+lamp3 = DashLamp("battery", "Battery", ["11771712", "11280164", "11617439"], true)
+
+drivePhase = Phase("Test drive", "Drag the speedometer to the speed you drive, and watch which symptoms light up.", [scrub, band1, band2, band3, band4, driveNote, driveGo])
+scrub = SpeedScrub("mph", 90, $mph)
+band1 = SymptomBand(25, 35, "Air bags failed to deploy in a crash", ["10544544", "11498263", "11233008"], $mph)
+band2 = SymptomBand(35, 50, "Engine shuts off and power steering goes out", ["11387790", "11377147", "11374613"], $mph)
+band3 = SymptomBand(50, 65, "Van dies at speed, restarts after 20 minutes", ["11683960", "11602857", "11588466"], $mph)
+band4 = SymptomBand(65, 80, "Ignition cuts out and the van coasts", ["11541487", "11300346", "11330064"], $mph)
+driveNote = Note("61 owners said the van quit at a specific speed. If it stumbles or dies on your drive, stop and walk away.", "danger")
+driveGo = GoButton("Next: the deal", @Set($screen, "deal"))
+
+dealPhase = Phase("The deal", "Type the asking price, then use what you found to negotiate or walk.", [offer, stamp, dealNote, dealGo])
+offer = OfferMeter("asking", [lev1, lev2, lev3, lev4], $asking)
+lev1 = Leverage("Open recall: vent window switch can overheat and catch fire", "14V234000", "recall", true)
+lev2 = Leverage("Open recall: air bag software may not deploy correctly", "13V291000", "recall", true)
+lev3 = Leverage("Air bag warning light failed the check", "11498263", "failed_check", $s3 == "fail")
+lev4 = Leverage("Engine bay wiring or burning smell failed the check", "11414286", "failed_check", $s5 == "fail")
+stamp = WalkAwayStamp($s1 == "fail" || $s3 == "fail" || $s5 == "fail" || $s9 == "fail" || $s11 == "fail", [rule1, rule2, rule3])
+rule1 = WalkAwayRule("Air bag light stays on or air bags did not deploy", ["11498263", "11233008", "13V291000"])
+rule2 = WalkAwayRule("Burning smell or melted wiring in the engine bay", ["11414286", "11771712", "14V234000"])
+rule3 = WalkAwayRule("Headrest fires forward on its own", ["11593403", "11573074", "11349723"])
+dealNote = Note("Never treat a recall repair as proof the van is safe. Get the paperwork in writing.", "info")
+dealGo = GoButton("Saved cars", @Navigate("garage"))

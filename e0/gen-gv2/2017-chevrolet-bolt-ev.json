@@ -1,0 +1,26 @@
+{
+ "slug": "2017-chevrolet-bolt-ev",
+ "car": "2017 CHEVROLET BOLT EV",
+ "model": "deepseek-v4.1-flash",
+ "usage": {
+  "prompt_tokens": 7686,
+  "total_tokens": 10412,
+  "completion_tokens": 2726,
+  "prompt_tokens_details": {
+   "cached_tokens": 5760,
+   "image_tokens": 0,
+   "text_tokens": 7686
+  },
+  "completion_tokens_details": {
+   "text_tokens": 2726
+  },
+  "buyer_cost_micro": 686,
+  "cost": 0.000686
+ },
+ "finish": "stop",
+ "firstTokenMs": 1961,
+ "ms": 15268,
+ "reasoningChars": 0,
+ "chars": 8981,
+ "fenced": false
+}

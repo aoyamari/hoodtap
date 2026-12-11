@@ -1,0 +1,27 @@
+{
+ "slug": "2012-chevrolet-equinox",
+ "car": "2012 CHEVROLET EQUINOX",
+ "model": "deepseek-v4.1-flash",
+ "usage": {
+  "prompt_tokens": 11405,
+  "total_tokens": 18977,
+  "completion_tokens": 7572,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "image_tokens": 0,
+   "text_tokens": 11405
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 4253,
+   "text_tokens": 3318
+  },
+  "buyer_cost_micro": 2761,
+  "cost": 0.002761
+ },
+ "finish": "stop",
+ "firstTokenMs": 25300,
+ "ms": 38658,
+ "reasoningChars": 13981,
+ "chars": 10304,
+ "fenced": false
+}

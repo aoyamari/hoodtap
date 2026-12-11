@@ -1,0 +1,27 @@
+{
+ "slug": "2013-kia-sorento",
+ "car": "2013 KIA SORENTO",
+ "model": "deepseek-v4.1-flash",
+ "usage": {
+  "prompt_tokens": 11808,
+  "total_tokens": 17687,
+  "completion_tokens": 5879,
+  "prompt_tokens_details": {
+   "cached_tokens": 5120,
+   "image_tokens": 0,
+   "text_tokens": 11808
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 2706,
+   "text_tokens": 3172
+  },
+  "buyer_cost_micro": 1603,
+  "cost": 0.001603
+ },
+ "finish": "stop",
+ "firstTokenMs": 17767,
+ "ms": 32181,
+ "reasoningChars": 8547,
+ "chars": 9996,
+ "fenced": false
+}

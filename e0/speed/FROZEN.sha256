@@ -1,0 +1,5 @@
+0a39acb67f50f71edaa6ba5367281b95e1a1324201a28368cf02dd2629c9a67b  scripts/speed-regex.mjs
+5a6b4ddf416281ec8dd4e09a98fa6141c31c83c3314b1af7089698bd671f722b  speed/model-prompt.txt
+frozen 2026-12-11T12:19:06Z (before sampling/labeling)
+edaa3b312c29555438ff0cef59dd99cdb55e7f33272b8b3f77d416a405fe9276  speed/labels-claude.json
+labels locked 2026-12-11T12:19:45Z (before running regex/model on the sample)

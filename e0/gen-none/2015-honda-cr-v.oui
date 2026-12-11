@@ -1,0 +1,96 @@
+root = App("2015 Honda CR-V", bar, body)
+$screen = "scan"
+$zone = "ENGINE"
+$mph = 45
+$asking = 0
+$s1 = null
+$s2 = null
+$s3 = null
+$s4 = null
+$s5 = null
+$s6 = null
+$s7 = null
+$s8 = null
+$s9 = null
+$s10 = null
+$s11 = null
+$s12 = null
+bar = PhaseBar("screen", [PhaseTab("scan", "Scan"), PhaseTab("outside", "Walk around"), PhaseTab("inside", "Cabin & engine"), PhaseTab("drive", "Test drive"), PhaseTab("deal", "Deal")], $screen)
+body = $screen == "scan" ? scanPhase : ($screen == "outside" ? outsidePhase : ($screen == "inside" ? insidePhase : ($screen == "drive" ? drivePhase : dealPhase)))
+
+zoneComplaints = Query("complaints_by_component", {component: $zone}, {total: 0, rows: []})
+recallData = Query("recalls", {}, {rows: []})
+
+scanSummary = ScanSummary(674, 3, 38, 4, 23)
+scanThermal = CarThermal("suv", [hzEngine, hzPowerTrain, hzElectrical, hzSteering, hzSeats, hzBrakes, hzFuel, hzStructure, hzSpeed, hzAirBags])
+hzEngine = HotZone("engine", 0.38, "Engine", 254, @Set($zone, "ENGINE"))
+hzPowerTrain = HotZone("underbody", 0.22, "Power train", 150, @Set($zone, "POWER TRAIN"))
+hzElectrical = HotZone("battery", 0.13, "Electrical", 86, @Set($zone, "ELECTRICAL SYSTEM"))
+hzSteering = HotZone("front", 0.07, "Steering", 45, @Set($zone, "STEERING"))
+hzSeats = HotZone("cabin", 0.06, "Seats", 39, @Set($zone, "SEATS"))
+hzBrakes = HotZone("wheels", 0.05, "Brakes", 37, @Set($zone, "BRAKES"))
+hzFuel = HotZone("rear", 0.05, "Fuel", 35, @Set($zone, "FUEL"))
+hzStructure = HotZone("roof", 0.05, "Structure", 35, @Set($zone, "STRUCTURE"))
+hzSpeed = HotZone("dash", 0.05, "Speed control", 31, @Set($zone, "VEHICLE SPEED CONTROL"))
+hzAirBags = HotZone("left", 0.04, "Air bags", 25, @Set($zone, "AIR BAGS"))
+recall1 = RecallTag("17V305000", "engine", "Replacement engine may have wrong pistons", "Honda inspects and replaces the engine as needed.")
+recall2 = RecallTag("15V121000", "engine", "Engine may lose power and stall", "Honda updates the engine software and checks for oil leaks.")
+recall3 = RecallTag("23V858000", "fuel", "Fuel pump can fail and stall the engine", "Honda replaces the fuel pump.")
+zoneNote = Note("Tap a hot spot to see what owners reported there. Currently showing: " + $zone, "info")
+zoneList = ComplaintList(zoneComplaints.rows)
+scanNext = GoButton("Start the walk-around", @Set($screen, "outside"))
+scanPhase = Phase("Scan the record", "What owners and the government already reported about this model year.", [scanSummary, scanThermal, recall1, recall2, recall3, zoneNote, zoneList, scanNext])
+
+s1 = InspectionStep("s1", "engine", "Cold start and idle", "With the engine cold, start it and listen for rattles or a rough idle for two minutes.", ["11091268", "11468930", "11543235"], "17V305000", "high", $s1)
+s2 = InspectionStep("s2", "engine", "Oil and coolant check", "Pull the dipstick and look at the coolant. Milky oil or low coolant is a stop sign.", ["11012619", "11563132", "11562017"], "15V121000", "high", $s2)
+s3 = InspectionStep("s3", "hood", "Look for oil leaks", "Look under the engine and around the valve cover for fresh oil or burning smells.", ["11012619", "11563132", "11468930"], "15V121000", "medium", $s3)
+s4 = InspectionStep("s4", "underbody", "Transmission and vibration check", "Drive slowly and feel for shudder or vibration at low speed and while stopped in gear.", ["10936595", "10981067", "10853051"], null, "medium", $s4)
+s5 = InspectionStep("s5", "wheels", "Brake pedal feel", "Press the brake pedal firmly at a stop. It should feel firm, not spongy or stuck.", ["10778635", "10863252", "11129896"], null, "high", $s5)
+s6 = InspectionStep("s6", "front", "Steering assist", "Turn the wheel lock to lock with the engine running. Listen for noise and check for a steering fault light.", ["11625227", "11557933", "11089166"], null, "medium", $s6)
+s7 = InspectionStep("s7", "rear", "Fuel pump recall check", "Ask the seller for proof the fuel pump recall was done. Check the VIN with a Honda dealer.", ["11706101", "11529473", "11471966"], "23V858000", "high", $s7)
+s8 = InspectionStep("s8", "battery", "Battery and electrical", "Check the battery terminals for corrosion and make sure all dash lights come on then go out.", ["10885648", "11768416", "10971688"], null, "low", $s8)
+outsideNext = GoButton("Go to cabin & engine", @Set($screen, "inside"))
+outsidePhase = Phase("Walk around the car", "Do these checks at the seller's lot before you talk money.", [s1, s2, s3, s4, s5, s6, s7, s8, outsideNext])
+
+s9 = InspectionStep("s9", "cabin", "Seat and cabin vibration", "Sit in the driver's seat with the engine in gear and your foot on the brake. Feel for vibration.", ["11375074", "11465522", "10706193"], null, "medium", $s9)
+s10 = InspectionStep("s10", "dash", "Warning lights on start", "Turn the key and watch every lamp. Any lamp that stays on after start needs an answer.", ["11562017", "11706101", "10971688"], null, "high", $s10)
+s11 = InspectionStep("s11", "engine", "Engine stall history", "Ask the seller directly: has this car ever stalled or lost power while driving?", ["11091268", "11561463", "11715587"], "17V305000", "high", $s11)
+s12 = InspectionStep("s12", "cabin", "Air bag and seat belt check", "Look for the air bag warning lamp and check that all seat belts latch and retract.", ["11743310", "11479159", "11003632"], null, "high", $s12)
+lampCheck = DashLamp("check_engine", "Check engine", ["11562017", "11706101", "11529473"], false)
+lampSteering = DashLamp("power_steering", "Steering assist fault", ["11625227", "11557933"], false)
+lampBrake = DashLamp("brake", "Brake", ["10778635", "10863252"], false)
+lampAirbag = DashLamp("airbag", "Air bag", ["11743310", "11479159"], false)
+lampStability = DashLamp("stability", "Stability / ACC", ["10971688", "11291003"], false)
+insideNote = Note("Owners reported these lamps coming on with stalls and steering loss. If any stay lit, ask for the repair records.", "warn")
+insideNext = GoButton("Take the test drive", @Set($screen, "drive"))
+insidePhase = Phase("Cabin & engine", "Check the lights and the things you can feel from the driver's seat.", [s9, s10, s11, s12, lampCheck, lampSteering, lampBrake, lampAirbag, lampStability, insideNote, insideNext])
+
+speed = SpeedScrub("mph", 90, $mph)
+band1 = SymptomBand(15, 40, "Stall or loss of power at low speed", ["11543235", "11537201", "11768416"], $mph)
+band2 = SymptomBand(45, 60, "Stall at road speed", ["11563132", "11562017", "11561463"], $mph)
+band3 = SymptomBand(60, 75, "Stall or limp mode at highway speed", ["11715587", "11529473", "11562017"], $mph)
+band4 = SymptomBand(75, 90, "Won't accelerate past 80 mph", ["11738172", "11529473"], $mph)
+driveNote = Note("Slide the needle to the speed you will actually drive. Bands light up where owners reported trouble.", "info")
+driveNext = GoButton("Talk price", @Set($screen, "deal"))
+drivePhase = Phase("Test drive", "Drive the route you drive every day, then check these speeds.", [speed, band1, band2, band3, band4, driveNote, driveNext])
+
+lev1 = Leverage("Open recall 17V305000 (engine pistons)", "17V305000", "recall", true)
+lev2 = Leverage("Open recall 15V121000 (engine stall)", "15V121000", "recall", true)
+lev3 = Leverage("Open recall 23V858000 (fuel pump)", "23V858000", "recall", true)
+lev4 = Leverage("Engine stalled on start", "11091268", "failed_check", $s1 == "fail")
+lev5 = Leverage("Oil leak or burning smell", "11012619", "failed_check", $s3 == "fail")
+lev6 = Leverage("Brake pedal failed the check", "10778635", "failed_check", $s5 == "fail")
+lev7 = Leverage("Steering assist fault", "11625227", "failed_check", $s6 == "fail")
+lev8 = Leverage("Warning lamp stayed on", "11562017", "failed_check", $s10 == "fail")
+lev9 = Leverage("Stall history admitted", "11561463", "failed_check", $s11 == "fail")
+lev10 = Leverage("Air bag lamp or belt problem", "11743310", "failed_check", $s12 == "fail")
+lev11 = Leverage("Pattern of stall complaints at speed", "11715587", "pattern", true)
+offer = OfferMeter("asking", [lev1, lev2, lev3, lev4, lev5, lev6, lev7, lev8, lev9, lev10, lev11], $asking)
+rule1 = WalkAwayRule("Engine stalls or won't hold idle on a cold start", ["11091268", "11468930", "17V305000"])
+rule2 = WalkAwayRule("Brake pedal goes soft or sticks", ["10778635", "10863252", "11129896"])
+rule3 = WalkAwayRule("Seller can't show the fuel pump recall was done", ["23V858000", "11706101"])
+rule4 = WalkAwayRule("Air bag warning lamp stays on", ["11743310", "11479159"])
+stamp = WalkAwayStamp($s1 == "fail" || $s2 == "fail" || $s5 == "fail" || $s7 == "fail" || $s10 == "fail" || $s11 == "fail" || $s12 == "fail", [rule1, rule2, rule3, rule4])
+dealNote = Note("Use the leverage list, not a number. Every point rests on a recall or a complaint you can show the seller.", "info")
+garageBtn = GoButton("Saved cars", @Navigate("garage"))
+dealPhase = Phase("Deal", "Type the asking price, then work the leverage points.", [offer, stamp, dealNote, garageBtn])

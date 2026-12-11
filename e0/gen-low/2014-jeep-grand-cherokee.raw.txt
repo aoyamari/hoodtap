@@ -1,0 +1,90 @@
+root = App("2014 Jeep Grand Cherokee", bar, body)
+
+$screen = "scan"
+$zone = "ELECTRICAL SYSTEM"
+$mph = 0
+$asking = 0
+
+bar = PhaseBar("screen", [PhaseTab("scan", "Scan"), PhaseTab("outside", "Walk around"), PhaseTab("inside", "Cabin & engine"), PhaseTab("drive", "Test drive"), PhaseTab("deal", "Deal")], $screen)
+
+body = $screen == "scan" ? scanPhase : $screen == "outside" ? outsidePhase : $screen == "inside" ? insidePhase : $screen == "drive" ? drivePhase : dealPhase
+
+recallData = Query("recalls", {}, {rows: [{campaign: "20V475000", component: "ENGINE AND ENGINE COOLING", summary: "Diesel crankshaft tone wheel may delaminate and stall the engine.", remedy: "Dealer replaces the crankshaft tone wheel."}, {campaign: "18V332000", component: "ELECTRICAL SYSTEM", summary: "Cruise control may not cancel, so the car can keep speed or accelerate.", remedy: "Dealer updates the cruise control software."}, {campaign: "20V699000", component: "ENGINE AND ENGINE COOLING", summary: "EGR cooler may crack and let coolant into the intake, risking a fire.", remedy: "Dealer replaces the EGR cooler."}, {campaign: "17V435000", component: "ELECTRICAL SYSTEM", summary: "Alternator may fail and stall the car, or short and start a fire.", remedy: "Dealer replaces the alternator."}, {campaign: "17E061000", component: "ENGINE AND ENGINE COOLING", summary: "Aftermarket supercharger bracket may rub through a brake line.", remedy: "Dealer inspects and replaces the bracket."}, {campaign: "17V572000", component: "SERVICE BRAKES", summary: "Brake booster shield may be missing or fitted wrong, limiting braking.", remedy: "Dealer installs the brake booster shield."}, {campaign: "17V741000", component: "ELECTRICAL SYSTEM", summary: "160 amp alternator may suddenly fail and stall the car.", remedy: "Dealer replaces the alternator."}, {campaign: "14V154000", component: "SERVICE BRAKES", summary: "Brake booster shell may corrode, let water in and limit braking.", remedy: "Dealer replaces the brake booster."}, {campaign: "15V461000", component: "EQUIPMENT", summary: "Radio software can be attacked remotely and used to control some systems.", remedy: "Dealer updates the radio software."}, {campaign: "14V293000", component: "VEHICLE SPEED CONTROL", summary: "Accelerator pedal may stick and keep the car accelerating.", remedy: "Dealer replaces the accelerator pedal."}, {campaign: "14V391000", component: "ELECTRICAL SYSTEM", summary: "Sun visor vanity lamp wiring may short and start a fire.", remedy: "Dealer repairs the vanity lamp wiring."}, {campaign: "14V643000", component: "SEAT BELTS", summary: "Restraint module fault can disable the air bags and seat belts.", remedy: "Dealer replaces the occupant restraint control module."}, {campaign: "16V240000", component: "POWER TRAIN", summary: "Transmission may not hold Park and the car can roll away.", remedy: "Dealer updates the transmission control software."}, {campaign: "14V636000", component: "ELECTRONIC STABILITY CONTROL (ESC)", summary: "Steering column software can switch off stability control while driving.", remedy: "Dealer updates the steering column software."}, {campaign: "14V634000", component: "ELECTRICAL SYSTEM", summary: "160 amp alternator may fail and stall the car without warning.", remedy: "Dealer replaces the alternator."}, {campaign: "13V483000", component: "SERVICE BRAKES, HYDRAULIC", summary: "Loose alternator grounds can cut ABS and stability control.", remedy: "Dealer tightens the grounds and updates the ABS module."}, {campaign: "13V289000", component: "EXTERIOR LIGHTING", summary: "Parking lamps may not light up with the premium headlamps.", remedy: "Dealer updates the headlamp software."}, {campaign: "22V406000", component: "FUEL SYSTEM, DIESEL", summary: "Diesel high pressure fuel pump can fail and cause a loss of power.", remedy: "Dealer replaces the fuel pump."}, {campaign: "23V411000", component: "ENGINE AND ENGINE COOLING", summary: "Diesel crankshaft tone wheel may delaminate and stall the engine.", remedy: "Dealer replaces the crankshaft position sensor tone wheel."}]})
+
+zoneComplaints = Query("complaints_by_component", {component: $zone}, {total: 0, rows: []})
+
+scanNote = Note("Start with the numbers, then tap a glowing area on the car to read what owners of this model reported.", "info")
+
+scanSummary = ScanSummary(2395, @Count(recallData.rows), 152, 40, 139)
+
+hotZones = [HotZone("dash", 0.20, "Electrical", 486, @Set($zone, "ELECTRICAL SYSTEM")), HotZone("engine", 0.20, "Power train", 477, @Set($zone, "POWER TRAIN")), HotZone("engine", 0.19, "Engine", 449, @Set($zone, "ENGINE")), HotZone("cabin", 0.14, "Seats", 342, @Set($zone, "SEATS")), HotZone("wheels", 0.11, "Brakes", 261, @Set($zone, "BRAKES")), HotZone("dash", 0.09, "Air bags", 212, @Set($zone, "AIR BAGS")), HotZone("cabin", 0.08, "Seat belts", 190, @Set($zone, "SEAT BELTS")), HotZone("underbody", 0.08, "Fuel", 182, @Set($zone, "FUEL")), HotZone("engine", 0.04, "Speed control", 105, @Set($zone, "VEHICLE SPEED CONTROL")), HotZone("front", 0.03, "Steering", 81, @Set($zone, "STEERING"))]
+
+carThermal = CarThermal("suv", hotZones)
+
+recallTags = @Each(recallData.rows, "r", RecallTag(r.campaign, r.component == "SERVICE BRAKES" ? "wheels" : r.component == "SERVICE BRAKES, HYDRAULIC" ? "wheels" : r.component == "SEAT BELTS" ? "cabin" : r.component == "FUEL SYSTEM, DIESEL" ? "underbody" : r.component == "EXTERIOR LIGHTING" ? "front" : r.component == "ELECTRONIC STABILITY CONTROL (ESC)" ? "dash" : r.component == "EQUIPMENT" ? "dash" : "engine", r.component, r.remedy))
+
+zoneHeading = Note("Owners of this model reported these under the system you tapped.", "warn")
+
+complaintList = ComplaintList(zoneComplaints.rows)
+
+scanNext = GoButton("Next: walk around", @Set($screen, "outside"))
+
+scanPhase = Phase("Scan", "The recall list and the complaint hot spots for this model year.", [scanNote, scanSummary, carThermal, zoneHeading, complaintList, recallTags, scanNext])
+
+s1 = InspectionStep("s1", "hood", "Look for alternator whine and burnt wiring", "With the engine idling, listen for a high whine from the front of the engine and smell for burning rubber. Check the battery cables and the ground strap for chafing or scorch marks.", ["11349234", "11151346", "11013766"], "17V741000", "high", $s1)
+s2 = InspectionStep("s2", "engine", "Watch for a stall or a rough idle when hot", "Start it cold and let it idle five minutes. Listen for a miss or an rpm drop to zero. Owners reported this engine quitting without warning at speed.", ["11449681", "11300227", "11065247"], "23V411000", "high", $s2)
+s3 = InspectionStep("s3", "front", "Check the headlamps and parking lamps", "Turn the headlamp switch through every position with the engine running. Both parking lamps and both headlights should stay lit with no flicker.", ["11484791", "10671174", "10811578"], "13V289000", "medium", $s3)
+s4 = InspectionStep("s4", "wheels", "Look at the brake booster and hold the pedal", "Look at the brake booster behind the master cylinder for rust or trapped water. Inside, hold firm pressure on the pedal for 30 seconds. It should not sink toward the floor.", ["10865846", "10681193", "10555050"], "14V154000", "high", $s4)
+s5 = InspectionStep("s5", "underbody", "Look for diesel leaks under the rear floor", "Only if this car has the 3.0L diesel. Look around the fuel filter and under the rear floor for wet diesel and a raw fuel smell. Owners reported sudden power loss at highway speed.", ["11777904", "11467765", "10625715"], "22V406000", "medium", $s5)
+s6 = InspectionStep("s6", "rear", "Watch the ABS and stability lamps at key-on", "Key on without starting. The ABS and stability lamps should light, then go out after a few seconds. On this car loose alternator grounds can knock both systems out.", ["11091383", "11471036", "11078399"], "13V483000", "high", $s6)
+
+outsideNote = Note("Walk the lot with the seller. Do these in order and set each one to pass, fail or skip.", "info")
+outsideNext = GoButton("Next: cabin & engine", @Set($screen, "inside"))
+
+outsidePhase = Phase("Walk around", "Six checks you do outside the car, at the seller's lot.", [outsideNote, s1, s2, s3, s4, s5, s6, outsideNext])
+
+s7 = InspectionStep("s7", "dash", "Try every screen, radio and camera function", "With the engine running, cycle the radio, navigation, backup camera and climate screen several times. Nothing should blank out, reboot or change sources on its own.", ["10714398", "10811578", "11242240"], "15V461000", "medium", $s7)
+s8 = InspectionStep("s8", "cabin", "Pull every seat belt all the way out", "Pull each belt slowly to full extension through the buckle and let it retract. Every belt must retract on its own and lock when tugged. The air bag lamp must be off.", ["10584253", "11782256", "11776471"], "14V643000", "high", $s8)
+s9 = InspectionStep("s9", "engine", "Test Park on a slope", "On a slight slope, shift to Park, take your foot off the brake and watch for any roll. Owners reported this car moving while it was supposedly in Park.", ["10824968", "11584388", "11132056"], "16V240000", "high", $s9)
+s10 = InspectionStep("s10", "dash", "Press the stability control button", "Press the stability control button and watch the dash. The lamp should come on, and go off when you press it again. A dead switch or a lamp that never lights points at the module.", ["10760729", "10689589", "11300227"], "14V636000", "high", $s10)
+s11 = InspectionStep("s11", "engine", "Press the accelerator pedal to the floor and let it snap back", "With the engine off, press the pedal slowly to the floor and release it. It must come back freely with no binding or stickiness. Owners reported cars accelerating on their own.", ["11536232", "11277183", "11594496"], "14V293000", "high", $s11)
+s12 = InspectionStep("s12", "right", "Check that the brake booster shield is fitted", "Look at the brake booster on the driver side under the hood. The shield should be there and seated flat. A missing or crooked shield lets water into the booster.", ["10865846", "10555050", "11078399"], "17V572000", "medium", $s12)
+s13 = InspectionStep("s13", "cabin", "Check the seats and the air bag lamp", "Slide each front seat through its full travel and rock it. It should not clunk or wobble. Fold and latch the rear seats, then key on and confirm the air bag lamp goes out.", ["11074126", "10584253", "11091383"], null, "medium", $s13)
+s14 = InspectionStep("s14", "engine", "Look for coolant around the EGR cooler", "On the diesel, look at the EGR cooler and the intake for coolant staining or a sweet smell. Owners reported smoke and fire from the intake area.", ["11449681", "11242240", "11102513"], "20V699000", "high", $s14)
+
+lampCheck = DashLamp("check_engine", "Check engine", ["11151346", "11013766"], true)
+lampAbs = DashLamp("abs", "ABS", ["11078399", "11091383"], true)
+lampAirbag = DashLamp("airbag", "Air bag", ["10584253", "11074126"], true)
+lampBattery = DashLamp("battery", "Battery", ["11298088", "11493936"], true)
+lampStability = DashLamp("stability", "Stability control", ["10714398", "10689589"], true)
+lampBrake = DashLamp("brake", "Brake", ["10865846", "11078399"], true)
+
+lampRow = Row([lampCheck, lampAbs, lampAirbag, lampBattery, lampStability, lampBrake])
+
+insideNote = Note("These are the warning lights owners of this model reported seeing. Check that each one comes on at key-on, then goes out.", "warn")
+insideNext = GoButton("Next: test drive", @Set($screen, "drive"))
+
+insidePhase = Phase("Cabin & engine", "Sit in it, start it, and work the controls before you drive.", [insideNote, s7, s8, s9, s10, s11, s12, s13, s14, lampRow, insideNext])
+
+speedDial = SpeedScrub("mph", 90, $mph)
+
+symptomBands = [SymptomBand(0, 25, "Car lunges forward while parking or shifting", ["11767124", "11762372", "11277183"], $mph), SymptomBand(20, 40, "Smoke and burning smell from under the hood", ["11102513", "11151346", "11013766"], $mph), SymptomBand(20, 70, "Rumble then it accelerates and the brakes do not slow it", ["11536232", "11594496", "11083218"], $mph), SymptomBand(30, 50, "Low volt message, squeal, then the engine quits", ["11493936", "11298088", "11013766"], $mph), SymptomBand(20, 65, "Brake pedal goes to the floor, no stopping", ["11091383", "10865846", "10555050"], $mph), SymptomBand(50, 70, "Alternator whine and a stall at highway speed", ["11349234", "11065247", "11605644"], $mph)]
+
+driveNote = Note("Drag the speedometer to the speed you plan to drive. Bands light up where owners reported trouble at that speed.", "info")
+driveNext = GoButton("Next: the deal", @Set($screen, "deal"))
+
+drivePhase = Phase("Test drive", "Match the speed you will actually drive to what owners reported.", [driveNote, speedDial, symptomBands, driveNext])
+
+levers = [Leverage("Open recall: alternator can fail and stall the car", "17V741000", "recall", true), Leverage("Open recall: brake booster can corrode and limit braking", "14V154000", "recall", true), Leverage("Open recall: booster shield may be missing", "17V572000", "recall", true), Leverage("Open recall: the car may not hold in Park", "16V240000", "recall", true), Leverage("Open recall: air bags and seat belts can be disabled", "14V643000", "recall", true), Leverage("Open recall: ABS and stability control can cut out", "13V483000", "recall", true), Leverage("Your brake check failed: pedal sinks or ABS lamp stays on", "10681193", "failed_check", $s4 == "fail"), Leverage("Your check failed: belt will not retract or air bag lamp stays on", "11776471", "failed_check", $s8 == "fail"), Leverage("Your check failed: the car rolls while in Park", "10824968", "failed_check", $s9 == "fail"), Leverage("Your check failed: stability lamp never comes on", "10760729", "failed_check", $s10 == "fail"), Leverage("Your check failed: alternator whine or burnt wiring", "11349234", "failed_check", $s1 == "fail"), Leverage("Pattern: 40 fires reported on this model year", "11102513", "pattern", true)]
+
+offerMeter = OfferMeter("asking", levers, $asking)
+
+walkRules = [WalkAwayRule("Brake pedal sinks or ABS and stability lamps stay on", ["10681193", "10555050", "11078399", "13V483000"]), WalkAwayRule("Engine quits, or alternator whine with a burning smell", ["11349234", "11013766", "11102513", "17V741000"]), WalkAwayRule("Car rolls while it says Park, or the shifter will not hold", ["10824968", "11584388", "16V240000"]), WalkAwayRule("A seat belt will not retract or the air bag lamp stays on", ["11776471", "10584253", "14V643000"]), WalkAwayRule("The engine surges on its own and the brake will not stop it", ["11536232", "11277183", "14V293000"])]
+
+walkStamp = WalkAwayStamp($s1 == "fail" || $s2 == "fail" || $s4 == "fail" || $s6 == "fail" || $s8 == "fail" || $s9 == "fail" || $s10 == "fail" || $s11 == "fail" || $s14 == "fail", walkRules)
+
+dealNote = Note("Type the seller's asking price and use the leverage list. Any failed high-severity check is a reason to walk.", "info")
+
+savedBtn = GoButton("Saved cars", @Navigate("garage"))
+
+dealPhase = Phase("Deal", "Put the recall list and your failed checks to work.", [dealNote, offerMeter, walkStamp, savedBtn])

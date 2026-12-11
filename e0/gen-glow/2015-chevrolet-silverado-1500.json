@@ -1,0 +1,27 @@
+{
+ "slug": "2015-chevrolet-silverado-1500",
+ "car": "2015 CHEVROLET SILVERADO 1500",
+ "model": "deepseek-v4.1-flash",
+ "usage": {
+  "prompt_tokens": 12313,
+  "total_tokens": 21251,
+  "completion_tokens": 8938,
+  "prompt_tokens_details": {
+   "cached_tokens": 5760,
+   "image_tokens": 0,
+   "text_tokens": 12313
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 5568,
+   "text_tokens": 3369
+  },
+  "buyer_cost_micro": 2249,
+  "cost": 0.002249
+ },
+ "finish": "stop",
+ "firstTokenMs": 32808,
+ "ms": 46750,
+ "reasoningChars": 18047,
+ "chars": 10912,
+ "fenced": false
+}

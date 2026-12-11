@@ -1,0 +1,125 @@
+root = App("2014 Jeep Grand Cherokee", bar, body)
+
+$screen = "scan"
+$zone = "ELECTRICAL SYSTEM"
+$mph = 0
+$asking = 0
+$s1 = ""
+$s2 = ""
+$s3 = ""
+$s4 = ""
+$s5 = ""
+$s6 = ""
+$s7 = ""
+$s8 = ""
+$s9 = ""
+$s10 = ""
+$s11 = ""
+$s12 = ""
+
+zoneComplaints = Query("complaints_by_component", {component: $zone}, {total: 0, rows: []})
+
+bar = PhaseBar("screen", [PhaseTab("scan", "Scan"), PhaseTab("outside", "Walk around"), PhaseTab("inside", "Cabin & engine"), PhaseTab("drive", "Test drive"), PhaseTab("deal", "Deal")], $screen)
+
+body = $screen == "scan" ? phaseScan : ($screen == "outside" ? phaseOutside : ($screen == "inside" ? phaseInside : ($screen == "drive" ? phaseDrive : phaseDeal)))
+
+phaseScan = Phase("Scan the record", "Start with what other owners and NHTSA already filed on this model year. Tap a glowing spot on the car.", [summary, thermal, recsList, zoneNote, complaints, goOutside])
+phaseOutside = Phase("Walk around it", "Do these at the seller's lot, with the engine cold, before you start it.", [s1, s2, s3, s4, s5, s6, outsideNote, goInside])
+phaseInside = Phase("Cabin and engine bay", "Sit in it, start it, and read what the dashboard is telling you.", [s7, s8, s9, s10, s11, s12, lampNote, dl1, dl2, dl3, dl4, dl5, dl6, dl7, dl8, goDrive])
+phaseDrive = Phase("Test drive", "Drag the speedo to the speed where owners report trouble. Watch which bands light up.", [scrub, bandNote, sb1, sb2, sb3, sb4, sb5, driveNote, goDeal])
+phaseDeal = Phase("Deal", "Put the asking price in. Use the leverage you actually verified — and walk if a red rule fires.", [meter, stamp, dealNote, goSaved])
+
+summary = ScanSummary(2395, 19, 152, 40, 139)
+thermal = CarThermal("suv", [hz1, hz2, hz3, hz4, hz5, hz6, hz7, hz8, hz9, hz10])
+
+hz1 = HotZone("dash", 0.20, "ELECTRICAL SYSTEM", 486, @Set($zone, "ELECTRICAL SYSTEM"))
+hz2 = HotZone("underbody", 0.20, "POWER TRAIN", 477, @Set($zone, "POWER TRAIN"))
+hz3 = HotZone("engine", 0.19, "ENGINE", 449, @Set($zone, "ENGINE"))
+hz4 = HotZone("cabin", 0.14, "SEATS", 342, @Set($zone, "SEATS"))
+hz5 = HotZone("wheels", 0.11, "BRAKES", 261, @Set($zone, "BRAKES"))
+hz6 = HotZone("dash", 0.09, "AIR BAGS", 212, @Set($zone, "AIR BAGS"))
+hz7 = HotZone("cabin", 0.08, "SEAT BELTS", 190, @Set($zone, "SEAT BELTS"))
+hz8 = HotZone("underbody", 0.08, "FUEL", 182, @Set($zone, "FUEL"))
+hz9 = HotZone("engine", 0.04, "VEHICLE SPEED CONTROL", 105, @Set($zone, "VEHICLE SPEED CONTROL"))
+hz10 = HotZone("front", 0.03, "STEERING", 81, @Set($zone, "STEERING"))
+
+recsList = [rt1, rt2, rt3, rt4, rt5, rt6, rt7, rt8, rt9, rt10, rt11, rt12, rt13, rt14, rt15, rt16, rt17, rt18, rt19]
+
+rt1 = RecallTag("20V475000", "engine", "Diesel crankshaft tone wheel can delaminate and stall the engine", "Dealer replaces the tone wheel. Free recall repair, 3.0L diesel only.")
+rt2 = RecallTag("18V332000", "engine", "Cruise control may not cancel when you switch it off", "Dealer updates the software so cruise can be switched off.")
+rt3 = RecallTag("20V699000", "engine", "EGR cooler can crack and feed coolant into the intake — fire risk", "Dealer replaces the EGR cooler. 3.0L diesel only.")
+rt4 = RecallTag("17V435000", "engine", "Alternator can fail and stall the SUV, or short and burn", "Dealer replaces the alternator.")
+rt5 = RecallTag("17E061000", "engine", "Aftermarket supercharger bracket can rub through a brake line", "Dealer inspects the bracket and replaces the brake line. Aftermarket part only.")
+rt6 = RecallTag("17V572000", "wheels", "Brake booster shield may have been fitted wrong, weakening braking", "Dealer re-inspects and refits the brake booster shield.")
+rt7 = RecallTag("17V741000", "engine", "Alternator may suddenly fail and stall the SUV without warning", "Dealer replaces the alternator. 3.6L with the 160-amp alternator.")
+rt8 = RecallTag("14V154000", "wheels", "Brake booster shell can corrode and limit braking", "Dealer tests the booster and fits a shield or a new booster.")
+rt9 = RecallTag("15V461000", "dash", "Radio software can be exploited to control car systems remotely", "Dealer updates the Uconnect software.")
+rt10 = RecallTag("14V293000", "cabin", "Accelerator pedal can stick and keep the SUV accelerating", "Dealer replaces the accelerator pedal assembly.")
+rt11 = RecallTag("14V391000", "cabin", "Sun visor vanity-lamp wiring can short and start a fire", "Dealer repairs or replaces the vanity lamp wiring.")
+rt12 = RecallTag("14V643000", "cabin", "Restraint module fault can disable air bags and belt pretensioners", "Dealer replaces the occupant restraint control module.")
+rt13 = RecallTag("16V240000", "underbody", "Transmission may not stay in PARK — the SUV can roll", "Dealer updates the transmission control software.")
+rt14 = RecallTag("14V636000", "wheels", "Stability control can switch itself off while driving", "Dealer updates the steering column control module software.")
+rt15 = RecallTag("14V634000", "engine", "Alternator may fail and stall the SUV or short and burn", "Dealer replaces the alternator. 3.6L with the 160-amp alternator.")
+rt16 = RecallTag("13V483000", "underbody", "Loose alternator ground can knock out ABS and stability control", "Dealer tightens the grounds and updates the ABS software.")
+rt17 = RecallTag("13V289000", "front", "Parking lamps can fail when switching out of daytime running lights", "Dealer updates the headlamp software.")
+rt18 = RecallTag("22V406000", "underbody", "Diesel high-pressure fuel pump can fail and starve the engine", "Dealer replaces the fuel pump. 3.0L diesel only.")
+rt19 = RecallTag("23V411000", "engine", "Diesel crankshaft tone wheel can delaminate, causing a stall", "Dealer replaces the tone wheel. 3.0L diesel only.")
+
+zoneNote = Note("Showing owner complaints filed under " + $zone + ". Tap a glowing spot on the car to change the family — ELECTRICAL SYSTEM is the biggest pile.", "info")
+complaints = ComplaintList(zoneComplaints.rows)
+
+s1 = InspectionStep("s1", "engine", "Cold-engine look under the hood", "Before the seller starts it, open the hood. Look for coolant crust around the EGR area, a sweet smell, and a low coolant bottle.", ["11449681", "11605644", "11102513"], "20V699000", "high", $s1)
+s2 = InspectionStep("s2", "front", "Headlamps and parking lamps", "Key on. Cycle from daytime running lights to parking lamps and back a few times. Both lamps must come on every time and both headlights must look equally bright.", ["11484791", "10671174", "10811578"], "13V289000", "medium", $s2)
+s3 = InspectionStep("s3", "wheels", "Brake pedal and booster check", "Engine off, pump the pedal then hold it down. It should feel firm and not sink. Look at the brake booster behind the master cylinder for a shield and for rust or water marks.", ["10865846", "10555050", "10681193"], "17V572000", "high", $s3)
+s4 = InspectionStep("s4", "underbody", "ABS and stability self-test", "Key on. ABS and stability lights should come on once and then go out. If either stays on, walk away from this one.", ["11078399", "11470930", "11491912"], "13V483000", "medium", $s4)
+s5 = InspectionStep("s5", "underbody", "PARK actually holds the SUV", "On flat ground, foot on the brake, shift to PARK, then let off the brake and take your foot off entirely. It must not creep or roll.", ["10824968", "11584388", "11132056"], "16V240000", "high", $s5)
+s6 = InspectionStep("s6", "underbody", "Diesel fuel pump clue", "Only for the 3.0L diesel. Ask for fuel filter records and whether recall 22V406000 was done. Skip this if it is the gas engine.", ["11777904", "11480829", "11467765"], "22V406000", "medium", $s6)
+outsideNote = Note("Twelve of these steps need nothing but your hands and ten minutes. Anything you mark fail carries into the deal screen.", "warn")
+
+s7 = InspectionStep("s7", "cabin", "Seat belts and air-bag light", "Buckle each front belt and yank hard — it must lock. Do the rears too. The air-bag light has to go out after start-up with no dinging.", ["10584253", "11782256", "11776471"], "14V643000", "high", $s7)
+s8 = InspectionStep("s8", "dash", "Battery and charging behaviour", "Start it and watch the volt gauge and message centre. Blip the throttle once in neutral. No squeal, no hot smell, no low-volt message, and the needle should stay steady.", ["11493936", "11298088", "11151346"], "17V741000", "high", $s8)
+s9 = InspectionStep("s9", "dash", "Screen and radio behave", "Use the touchscreen, backup camera and Bluetooth for two minutes. A screen that blanks, flips between sources or freezes points at the Uconnect software recall.", ["10714398", "10811578", "11242240"], "15V461000", "low", $s9)
+s10 = InspectionStep("s10", "cabin", "Flip both sun visors", "Open the mirror cover on each visor and watch the lamp. Flicker, hot plastic smell or bare wire means the vanity wiring recall has not been handled.", ["11242240", "11676967", "11013766"], "14V391000", "medium", $s10)
+s11 = InspectionStep("s11", "wheels", "Stability light stays off", "Start it, let it idle, and turn the wheel lock to lock. The stability-control light must stay off and no service-stability message should appear.", ["11065247", "10760729", "11132056"], "14V636000", "medium", $s11)
+s12 = InspectionStep("s12", "cabin", "Pedal and cruise-control check", "In PARK, press the accelerator slowly and release. It must come back freely with no binding and no carpet catching it. If it runs, tap the cruise cancel once.", ["11536232", "11277183", "10689589"], "14V293000", "high", $s12)
+
+lampNote = Note("These lamps are the ones owners of this model year complained about most. Start the SUV and check each one is dark before you drive it.", "warn")
+dl1 = DashLamp("check_engine", "Check engine", ["11300227", "11013766", "11605644"])
+dl2 = DashLamp("battery", "Battery / charging", ["11298088", "11493936", "11102513"], true)
+dl3 = DashLamp("abs", "ABS", ["11078399", "10865846", "10555050"])
+dl4 = DashLamp("brake", "Brake", ["11091383", "10689589", "11471036"])
+dl5 = DashLamp("airbag", "Air bag", ["10584253", "11074126", "11480829"])
+dl6 = DashLamp("stability", "Stability control", ["10760729", "11132056", "11300227"])
+dl7 = DashLamp("power_steering", "Power steering", ["11078399", "11470930", "10671174"])
+dl8 = DashLamp("transmission", "Transmission", ["10714398", "10824968", "11584388"])
+
+scrub = SpeedScrub("mph", 90, $mph)
+bandNote = Note("Bands come from complaint narratives that named a speed. Drag the needle through them on your test drive route where it is legal and safe.", "info")
+sb1 = SymptomBand(10, 30, "Brake pedal felt weak or went to the floor", ["11091383", "10865846", "10681193"], $mph)
+sb2 = SymptomBand(20, 40, "Battery warning, then smoke from under the hood", ["11102513", "11676967", "11298088"], $mph)
+sb3 = SymptomBand(40, 70, "SUV accelerated on its own and braking did not stop it", ["11277183", "10726027", "11536232"], $mph)
+sb4 = SymptomBand(41, 70, "Burning smell and smoke under the hood at speed", ["11349234", "11242240", "11449681"], $mph)
+sb5 = SymptomBand(60, 75, "Engine stalled or lost power at highway speed", ["11065247", "11777904", "11536232"], $mph)
+driveNote = Note("Owners also reported automatic braking firing with nothing in front, and the SUV creeping in PARK. Try both in an empty lot at walking pace.", "danger")
+
+meter = OfferMeter("asking", [lv1, lv2, lv3, lv4, lv5, lv6, lv7], $asking)
+lv1 = Leverage("Open recall 20V699000 — a cracked EGR cooler can put the SUV at fire risk", "20V699000", "recall", true)
+lv2 = Leverage("Open recall 17V741000 — the alternator can fail and stall it without warning", "17V741000", "recall", true)
+lv3 = Leverage("Open recall 16V240000 — it may not hold in PARK and can roll", "16V240000", "recall", true)
+lv4 = Leverage("Open recall 14V643000 — a restraint fault can disable the air bags and belt pretensioners", "14V643000", "recall", true)
+lv5 = Leverage("Brake pedal check failed at the lot", "10555050", "failed_check", $s3 == "fail")
+lv6 = Leverage("Battery and charging check failed at the lot", "11298088", "failed_check", $s8 == "fail")
+lv7 = Leverage("Pattern: owners describe self-acceleration and brake failure — this model year carries 152 crashes, 40 fires and 139 injuries in the complaint file", "11536232", "pattern", true)
+
+stamp = WalkAwayStamp($s1 == "fail" || $s3 == "fail" || $s5 == "fail" || $s7 == "fail" || $s8 == "fail" || $s12 == "fail", [wr1, wr2, wr3, wr4])
+wr1 = WalkAwayRule("The brakes do not stop it on the test drive", ["10555050", "10681193", "10865846"])
+wr2 = WalkAwayRule("Any smoke, burning smell or hot-plastic smell from under the hood", ["11298088", "11151346", "20V699000"])
+wr3 = WalkAwayRule("It will not hold in PARK, or it rolls with your foot off the brake", ["16V240000", "10824968", "11132056"])
+wr4 = WalkAwayRule("The air-bag or seat-belt light stays on", ["14V643000", "10584253", "11782256"])
+dealNote = Note("Recall repairs are free at a dealer once the part is available. A recall the seller never got done is still your problem until it is done — price it in or walk.", "warn")
+
+goOutside = GoButton("Walk around it", @Set($screen, "outside"))
+goInside = GoButton("Open the cabin", @Set($screen, "inside"))
+goDrive = GoButton("Take the test drive", @Set($screen, "drive"))
+goDeal = GoButton("Work the deal", @Set($screen, "deal"))
+goSaved = GoButton("Saved cars", @Navigate("garage"))

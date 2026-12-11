@@ -1,0 +1,6 @@
+61458eb5e9f1ada3601251cacef9444b6d2e52be0ece96977fa0725577f5328f  scripts/prompt.mjs
+e9d1d0b7fa6bdba272892bdca473b2a0c38fd2502698b2f5ed19ec90e30a8ecd  scripts/build-input.mjs
+860ef358eeb4cfcd5f45a22ed4309978449f197f73047a54b788b1f603ed61f4  scripts/families.mjs
+918167660c85f71d92e35441f25c2f6c57945281d646875eac38ef47c02acc80  harness/lib.mjs
+cd34488d9c77e9e099d29d0b6be760cf4712f52bdf4007cf65528073dee6e947  scripts/generate.mjs
+frozen before generate 2026-12-11T12:23:06Z

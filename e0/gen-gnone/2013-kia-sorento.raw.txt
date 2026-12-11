@@ -1,0 +1,91 @@
+root = App("2013 Kia Sorento", bar, body)
+$screen = "scan"
+$zone = "ENGINE"
+$mph = 0
+$asking = 0
+$s1 = null
+$s2 = null
+$s3 = null
+$s4 = null
+$s5 = null
+$s6 = null
+$s7 = null
+$s8 = null
+$s9 = null
+$s10 = null
+$s11 = null
+$s12 = null
+bar = PhaseBar("screen", [PhaseTab("scan", "Scan"), PhaseTab("outside", "Walk around"), PhaseTab("inside", "Cabin & engine"), PhaseTab("drive", "Test drive"), PhaseTab("deal", "Deal")], $screen)
+body = $screen == "scan" ? scanPhase : ($screen == "outside" ? outsidePhase : ($screen == "inside" ? insidePhase : ($screen == "drive" ? drivePhase : dealPhase)))
+
+zoneComplaints = Query("complaints_by_component", {component: $zone}, {total: 0, rows: []})
+recallData = Query("recalls", {}, {rows: []})
+
+scanSummary = ScanSummary(989, 5, 23, 45, 33)
+scanThermal = CarThermal("suv", [hzEngine, hzElec, hzStruct, hzBrakes, hzLight, hzTrain])
+hzEngine = HotZone("engine", 0.52, "Engine", 519, @Set($zone, "ENGINE"))
+hzElec = HotZone("dash", 0.12, "Electrical", 118, @Set($zone, "ELECTRICAL SYSTEM"))
+hzStruct = HotZone("underbody", 0.09, "Structure", 91, @Set($zone, "STRUCTURE"))
+hzBrakes = HotZone("wheels", 0.09, "Brakes", 88, @Set($zone, "BRAKES"))
+hzLight = HotZone("front", 0.07, "Lights", 70, @Set($zone, "EXTERIOR LIGHTING"))
+hzTrain = HotZone("rear", 0.07, "Power train", 69, @Set($zone, "POWER TRAIN"))
+recallTags = [rt1, rt2, rt3, rt4, rt5]
+rt1 = RecallTag("18V907000", "engine", "Fuel line may leak after engine work", "Dealer replaces the fuel line")
+rt2 = RecallTag("20V750000", "engine", "Engine compartment fire while driving", "Dealer inspects and repairs the engine")
+rt3 = RecallTag("17V224000", "engine", "Engine bearings wear and the engine can seize", "Dealer replaces the engine")
+rt4 = RecallTag("15V626000", "cabin", "Shifter can leave Park without the brake", "Dealer fixes the brake-shift interlock")
+rt5 = RecallTag("23V652000", "underbody", "ABS control module can catch fire", "Dealer replaces the ABS module")
+scanNote = Note("Tap a glowing area on the car to read what owners reported about that part.", "info")
+scanComplaints = ComplaintList(zoneComplaints.rows)
+scanNext = GoButton("Start the walk-around", @Set($screen, "outside"))
+scanPhase = Phase("Scan", "Start with what the government already knows about this year and model.", [scanSummary, scanThermal, rt1, rt2, rt3, rt4, rt5, scanNote, scanComplaints, scanNext])
+
+outsidePhase = Phase("Walk around", "Look at the body, lights and glass with your own eyes.", [outRow1, outRow2, outNote, outNext])
+outRow1 = Row([s1, s2, s3])
+outRow2 = Row([s4, s5])
+outNote = Note("Open and close every door. Push on the rear hatch. Look at the headlight lenses for melting or clouding.", "info")
+outNext = GoButton("Into the cabin and engine bay", @Set($screen, "inside"))
+s1 = InspectionStep("s1", "front", "Headlights and wiring", "Turn on the lights, walk to the front, look for melted or clouded lenses and sniff for hot plastic.", ["10984715", "10787877", "10947600"], null, "medium", $s1)
+s2 = InspectionStep("s2", "rear", "Rear hatch and door handles", "Open the rear hatch and each door handle. Wiggle them — they should not crack or pull loose.", ["10984715", "11119545", "10637536"], null, "low", $s2)
+s3 = InspectionStep("s3", "roof", "Roof and hood paint", "Look along the roof edge and hood for paint lifting off the metal.", ["11375734", "10572959", "10984715"], null, "low", $s3)
+s4 = InspectionStep("s4", "underbody", "ABS module and brake lines", "Look under the front of the car near the ABS unit for scorching, melted plastic or brake fluid weeping.", ["11616683", "11016472", "10811303"], "23V652000", "high", $s4)
+s5 = InspectionStep("s5", "wheels", "Brake pedal and rotors", "With the engine off, press the brake pedal — it should feel firm, not sink. Look through the wheels at the rotors.", ["11016472", "10811303", "11268232"], null, "medium", $s5)
+
+insidePhase = Phase("Cabin & engine", "Check the engine bay, the shifter and the dashboard lights.", [inRow1, inRow2, inLamps, inNote, inNext])
+inRow1 = Row([s6, s7, s8])
+inRow2 = Row([s9, s10, s11])
+inLamps = Row([lamp1, lamp2, lamp3])
+inNote = Note("Ask the seller to start the car cold and let it idle while you listen. A knocking or ticking from the engine is the sound owners describe most.", "warn")
+inNext = GoButton("Take it for a drive", @Set($screen, "drive"))
+s6 = InspectionStep("s6", "engine", "Engine oil and knocking", "Pull the dipstick — check the level and colour. Listen for knocking or ticking at idle and while revving gently.", ["11732711", "11517791", "11439909"], "17V224000", "high", $s6)
+s7 = InspectionStep("s7", "engine", "Fuel lines and engine bay fire risk", "Look at the fuel lines and fittings on top of the engine for weeping, cracks or a strong fuel smell.", ["11662704", "11434812", "11173740"], "18V907000", "high", $s7)
+s8 = InspectionStep("s8", "engine", "Engine bay fire damage", "Look for scorched paint, melted connectors or soot around the alternator and under the hood.", ["11438427", "11383836", "11439909"], "20V750000", "high", $s8)
+s9 = InspectionStep("s9", "cabin", "Gear shifter interlock", "With the engine running and your foot OFF the brake, try to move the shifter out of Park. It should not budge.", ["11268232", "10605721", "11552699"], "15V626000", "high", $s9)
+s10 = InspectionStep("s10", "dash", "Warning lights on start-up", "Turn the key to on without starting. Every warning light should come on, then go out once the engine runs.", ["10722697", "11501742", "11562893"], null, "medium", $s10)
+s11 = InspectionStep("s11", "cabin", "Smoke smell through the vents", "Run the blower on high and smell the vents. Owners describe smoke entering the cabin.", ["11462899", "11119545", "11506640"], null, "medium", $s11)
+lamp1 = DashLamp("check_engine", "Check engine", ["11366990", "11156505", "10618409"], true)
+lamp2 = DashLamp("abs", "ABS", ["11439909", "11016472", "10811303"], true)
+lamp3 = DashLamp("oil", "Oil pressure", ["11662704", "11732711", "11438427"], false)
+
+drivePhase = Phase("Test drive", "Drag the needle to the speed you drive at and see what owners reported there.", [scrub, band1, band2, band3, band4, driveNote, driveNext])
+scrub = SpeedScrub("mph", 90, $mph)
+band1 = SymptomBand(15, 25, "Front of the car catches fire", ["11375577"], $mph)
+band2 = SymptomBand(40, 50, "Engine knocks, shakes and loses power", ["11517791", "11438427", "11156505"], $mph)
+band3 = SymptomBand(55, 65, "Engine cuts out and stalls", ["10618409", "11096761", "11366990"], $mph)
+band4 = SymptomBand(70, 80, "Smoke and flames from under the hood", ["11439909", "11383836"], $mph)
+driveNote = Note("Drive with the windows down for the first minute. Listen for knocking and watch for the check engine light.", "warn")
+driveNext = GoButton("Talk numbers", @Set($screen, "deal"))
+
+dealPhase = Phase("Deal", "Type the asking price, then use what you found to push back.", [offer, stamp, dealNote, garageBtn])
+offer = OfferMeter("asking", [lev1, lev2, lev3, lev4, lev5], $asking)
+lev1 = Leverage("Open recall 17V224000 — engine bearings can seize", "17V224000", "recall", true)
+lev2 = Leverage("Open recall 20V750000 — engine bay fire while driving", "20V750000", "recall", true)
+lev3 = Leverage("Open recall 18V907000 — fuel line leak after engine work", "18V907000", "recall", true)
+lev4 = Leverage("Engine knocked or burned oil on your check", "11517791", "failed_check", $s6 == "fail")
+lev5 = Leverage("Shifter moved out of Park without the brake", "11268232", "failed_check", $s9 == "fail")
+stamp = WalkAwayStamp($s6 == "fail" || $s7 == "fail" || $s8 == "fail" || $s9 == "fail" || $s4 == "fail", [rule1, rule2, rule3])
+rule1 = WalkAwayRule("Engine knocks, ticks or burns oil on a cold start", ["11732711", "11517791", "11439909"])
+rule2 = WalkAwayRule("Fuel smell or weeping fuel lines in the engine bay", ["11662704", "11434812", "11173740"])
+rule3 = WalkAwayRule("Shifter leaves Park without the brake pedal pressed", ["11268232", "10605721", "11552699"])
+dealNote = Note("A recall is only closed when the work is done. Ask for the dealer paperwork for each campaign number.", "info")
+garageBtn = GoButton("Saved cars", @Navigate("garage"))

@@ -1,0 +1,27 @@
+{
+ "slug": "2015-toyota-rav4",
+ "car": "2015 TOYOTA RAV4",
+ "model": "deepseek-v4.1-flash",
+ "usage": {
+  "prompt_tokens": 10371,
+  "total_tokens": 16627,
+  "completion_tokens": 6256,
+  "prompt_tokens_details": {
+   "cached_tokens": 5760,
+   "image_tokens": 0,
+   "text_tokens": 10371
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 3197,
+   "text_tokens": 3058
+  },
+  "buyer_cost_micro": 1576,
+  "cost": 0.001576
+ },
+ "finish": "stop",
+ "firstTokenMs": 23578,
+ "ms": 39185,
+ "reasoningChars": 10173,
+ "chars": 9823,
+ "fenced": false
+}

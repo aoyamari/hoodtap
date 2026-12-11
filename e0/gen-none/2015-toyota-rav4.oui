@@ -1,0 +1,99 @@
+root = App("2015 Toyota RAV4", bar, body)
+$screen = "scan"
+$zone = "ELECTRICAL SYSTEM"
+$mph = 0
+$asking = 0
+$s1 = null
+$s2 = null
+$s3 = null
+$s4 = null
+$s5 = null
+$s6 = null
+$s7 = null
+$s8 = null
+$s9 = null
+$s10 = null
+$s11 = null
+$s12 = null
+bar = PhaseBar("screen", [PhaseTab("scan", "Scan"), PhaseTab("outside", "Walk around"), PhaseTab("inside", "Cabin & engine"), PhaseTab("drive", "Test drive"), PhaseTab("deal", "Deal")], $screen)
+body = $screen == "scan" ? scanPhase : ($screen == "outside" ? outsidePhase : ($screen == "inside" ? insidePhase : ($screen == "drive" ? drivePhase : dealPhase)))
+
+zoneComplaints = Query("complaints_by_component", {component: $zone}, {total: 0, rows: []})
+recallData = Query("recalls", {}, {rows: []})
+
+scanSummary = ScanSummary(307, @Count(recallData.rows), 37, 41, 30)
+hotElectrical = HotZone("engine", 0.28, "Electrical / battery", 85, @Set($zone, "ELECTRICAL SYSTEM"))
+hotSteering = HotZone("front", 0.16, "Steering", 49, @Set($zone, "STEERING"))
+hotEngine = HotZone("engine", 0.12, "Engine", 37, @Set($zone, "ENGINE"))
+hotStructure = HotZone("rear", 0.10, "Structure / body", 31, @Set($zone, "STRUCTURE"))
+hotBrakes = HotZone("wheels", 0.10, "Brakes", 31, @Set($zone, "BRAKES"))
+hotPowerTrain = HotZone("underbody", 0.08, "Power train", 25, @Set($zone, "POWER TRAIN"))
+hotSpeed = HotZone("dash", 0.07, "Speed control", 21, @Set($zone, "VEHICLE SPEED CONTROL"))
+hotAirBags = HotZone("cabin", 0.05, "Air bags", 15, @Set($zone, "AIR BAGS"))
+hotFuel = HotZone("underbody", 0.04, "Fuel system", 13, @Set($zone, "FUEL"))
+hotVisibility = HotZone("roof", 0.03, "Glass / visibility", 8, @Set($zone, "VISIBILITY"))
+carThermal = CarThermal("suv", [hotElectrical, hotSteering, hotEngine, hotStructure, hotBrakes, hotPowerTrain, hotSpeed, hotAirBags, hotFuel, hotVisibility])
+recallTags = @Each(recallData.rows, "r", RecallTag(r.campaign, "engine", r.component, r.remedy))
+recallList = [recallTags]
+zoneList = ComplaintList(zoneComplaints.rows)
+scanNote = Note("Tap a glowing area on the car to read what owners reported there. Numbers are owner complaints filed with NHTSA for this model year.", "info")
+scanNext = GoButton("Start the walk-around", @Set($screen, "outside"))
+scanPhase = Phase("Scan", "What owners reported for this model year", [scanSummary, carThermal, recallList, zoneList, scanNote, scanNext])
+
+s1 = InspectionStep("s1", "hood", "Accessories bolted to the body", "Grab the running boards, roof rack and any dealer-added trim. Push and pull hard — they should not flex or move.", ["11457484", "10730748", "10919727"], "14V828000", "medium", $s1)
+s2 = InspectionStep("s2", "rear", "Trailer light module", "If a hitch is fitted, ask for the trailer light module part number. Have the seller hook up a trailer board and check the lights work.", ["11457484", "10730748", "10919727"], "15V011000", "medium", $s2)
+s3 = InspectionStep("s3", "front", "Steering assist", "Engine running, turn the wheel lock to lock at a standstill. It should turn smoothly with no heavy spots, no whine and no warning light.", ["10852963", "10811893", "11778710", "11605165", "11549733"], "15V144000", "high", $s3)
+s4 = InspectionStep("s4", "battery", "Battery hold-down", "Look at the battery tray. The battery must not slide or touch the hold-down bracket. Check for burnt or chafed cables near it.", ["11703983", "11675487", "11561074", "11573992"], "23V734000", "high", $s4)
+s5 = InspectionStep("s5", "engine", "Under-hood burn smell", "Open the hood cold. Smell for burnt wiring or plastic, look for scorched insulation, melted connectors or soot near the battery and alternator.", ["11561334", "11403613", "11721498", "11584532", "11510956"], "23V734000", "high", $s5)
+s6 = InspectionStep("s6", "wheels", "Brake pedal and stopping", "At walking pace in a clear lot, press the pedal firmly. It should feel hard and stop the car straight — not sink, freeze or grab.", ["10811893", "10928436", "10864263", "11443080"], null, "high", $s6)
+s7 = InspectionStep("s7", "cabin", "Air bag readiness", "Key on: the air bag light should come on then go out. A light that stays on means the system is not ready.", ["10883451", "11207960", "11053796", "11422599", "11074646"], null, "high", $s7)
+s8 = InspectionStep("s8", "underbody", "Transmission behaviour", "On a quiet road, hold a steady light throttle around 30 mph. Feel for shudder or hesitation, and check for a torque converter repair record.", ["11578167", "11566248", "11217264", "10761620"], null, "medium", $s8)
+s9 = InspectionStep("s9", "dash", "Warning lights after start", "Start the car and watch the dash. Every lamp should go out within a few seconds. Note any that stay on.", ["11616112", "11549733", "11746428", "11430552"], null, "medium", $s9)
+s10 = InspectionStep("s10", "roof", "Sunroof glass", "Look closely at the sunroof panel edges for chips or cracks, and open and close it once.", ["11539703"], null, "low", $s10)
+s11 = InspectionStep("s11", "cabin", "Bluetooth and microphone", "Pair a phone and make a test call. Ask the other end whether you are audible over road noise.", ["11457484"], null, "low", $s11)
+s12 = InspectionStep("s12", "trunk", "Hatch effort and struts", "Open and close the hatch several times. It should lift and hold without slamming down, and the latch should catch first time.", ["10730748"], null, "low", $s12)
+
+outsideNote = Note("Do these with the engine off first. Write down anything that fails — you will use it in the deal phase.", "info")
+outsideNext = GoButton("Next: cabin & engine", @Set($screen, "inside"))
+outsidePhase = Phase("Walk around", "Body, steering and battery checks at the lot", [s1, s2, s3, s4, s5, outsideNote, outsideNext])
+
+lampCheckEngine = DashLamp("check_engine", "Check engine", ["11616112", "11430552"], false)
+lampPowerSteering = DashLamp("power_steering", "Power steering", ["11549733", "11605165", "11746428"], false)
+lampBattery = DashLamp("battery", "Battery / charging", ["11703983", "11573992", "11561334"], false)
+lampBrake = DashLamp("brake", "Brake", ["10864263", "11443080"], false)
+lampAirbag = DashLamp("airbag", "Air bag", ["10883451", "11422599", "11074646"], false)
+lampTransmission = DashLamp("transmission", "Transmission", ["11578167", "11566248"], false)
+insideNote = Note("Lamps owners reported alongside these problems. If one stays lit after start, treat it as a failed check.", "warn")
+insideNext = GoButton("Next: test drive", @Set($screen, "drive"))
+insidePhase = Phase("Cabin & engine", "Warning lights and the checks you do from the driver's seat", [s6, s7, s8, s9, s10, s11, s12, lampCheckEngine, lampPowerSteering, lampBattery, lampBrake, lampAirbag, lampTransmission, insideNote, insideNext])
+
+speedScrub = SpeedScrub("mph", 90, $mph)
+bandSteering = SymptomBand(45, 65, "Steering goes heavy or seizes", ["10852963", "11778710", "11605165", "11746428"], $mph)
+bandStall = SymptomBand(30, 55, "Engine cuts out, dash goes dark", ["11403613", "11616112", "11430552"], $mph)
+bandShudder = SymptomBand(25, 40, "Transmission shudder", ["11578167", "11566248"], $mph)
+bandFire = SymptomBand(45, 60, "Burning smell then flames from the front", ["11506960", "11429597", "11550998"], $mph)
+bandBrakes = SymptomBand(10, 40, "Brake pedal fails to respond", ["10864263", "10876294", "11443080"], $mph)
+driveNote = Note("Drag the needle. Bands light up at the speeds owners said the problem happened — drive those speeds only where it is safe and legal.", "info")
+driveNext = GoButton("Next: the deal", @Set($screen, "drive") == null ? "deal" : "deal")
+drivePhase = Phase("Test drive", "Match the speed to what owners reported", [speedScrub, bandSteering, bandStall, bandShudder, bandFire, bandBrakes, driveNote, driveNext])
+
+levRecallSteering = Leverage("Open steering recall 15V144000", "15V144000", "recall", true)
+levRecallBattery = Leverage("Battery hold-down recall 23V734000", "23V734000", "recall", true)
+levRecallHitch = Leverage("Trailer module recall 15V011000", "15V011000", "recall", true)
+levRecallEquip = Leverage("Accessory recall 14V828000", "14V828000", "recall", true)
+levSteeringFail = Leverage("Steering check failed", "10852963", "failed_check", $s3 == "fail")
+levBatteryFail = Leverage("Battery hold-down check failed", "11703983", "failed_check", $s4 == "fail")
+levBurnFail = Leverage("Burn smell under hood", "11561334", "failed_check", $s5 == "fail")
+levBrakeFail = Leverage("Brake pedal check failed", "10864263", "failed_check", $s6 == "fail")
+levAirbagFail = Leverage("Air bag light stayed on", "11422599", "failed_check", $s7 == "fail")
+levPattern = Leverage("41 owner-reported fires on this model year", "11584532", "pattern", true)
+offerMeter = OfferMeter("asking", [levRecallSteering, levRecallBattery, levRecallHitch, levRecallEquip, levSteeringFail, levBatteryFail, levBurnFail, levBrakeFail, levAirbagFail, levPattern], $asking)
+ruleSteering = WalkAwayRule("Steering goes heavy or the wheel fights you", ["10852963", "11778710", "15V144000"])
+ruleBattery = WalkAwayRule("Battery moves in the tray or wiring is scorched", ["11703983", "11675487", "23V734000"])
+ruleFire = WalkAwayRule("Any burn smell or smoke history under the hood", ["11561334", "11403613", "11584532"])
+ruleBrakes = WalkAwayRule("Brake pedal sinks, freezes or the car will not stop straight", ["10864263", "11443080"])
+ruleAirbag = WalkAwayRule("Air bag light stays on after start", ["11422599", "11074646"])
+stamp = WalkAwayStamp($s3 == "fail" || $s4 == "fail" || $s5 == "fail" || $s6 == "fail" || $s7 == "fail", [ruleSteering, ruleBattery, ruleFire, ruleBrakes, ruleAirbag])
+dealNote = Note("Bring the recall numbers and your failed checks to the seller. If any walk-away rule is met, stop.", "danger")
+garageBtn = GoButton("Saved cars", @Navigate("garage"))
+dealPhase = Phase("Deal", "Turn what you found into leverage", [offerMeter, stamp, dealNote, garageBtn])

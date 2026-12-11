@@ -1,0 +1,769 @@
+{
+ "summary": {
+  "dir": "gen-low",
+  "cars": 20,
+  "a_coverage": "107/107 = 1",
+  "b_strict": "250/250 = 1",
+  "b_amended": "189/250 = 0.756",
+  "invented": 0,
+  "cited": 788,
+  "family_kept": "670/788 = 0.85",
+  "recallStepsWithZeroOwnerEvidence": "10/134",
+  "nonRecallStepsDropped": 0,
+  "argShiftedSteps": 10,
+  "nonRecallPartKnown": 0,
+  "nonRecallPartEqualsMajority": 0,
+  "parseErrPrograms": 0
+ },
+ "per": {
+  "2011-hyundai-sonata": {
+   "steps": 12,
+   "amendedOk": 9,
+   "cov": "8/8",
+   "failing": [
+    {
+     "name": "s8",
+     "recall": "17V617000",
+     "family": "SEAT BELTS",
+     "cited": 3,
+     "real": 3,
+     "kept": 2,
+     "need": 3,
+     "amended": false
+    },
+    {
+     "name": "s9",
+     "recall": "18V137000",
+     "family": "SEAT BELTS",
+     "cited": 4,
+     "real": 4,
+     "kept": 1,
+     "need": 3,
+     "amended": false
+    },
+    {
+     "name": "s12",
+     "recall": null,
+     "family": "ELECTRICAL SYSTEM",
+     "cited": 3,
+     "real": 3,
+     "kept": 2,
+     "need": 3,
+     "amended": false
+    }
+   ]
+  },
+  "2012-chevrolet-equinox": {
+   "steps": 10,
+   "amendedOk": 8,
+   "cov": "3/3",
+   "failing": [
+    {
+     "name": "s3",
+     "recall": "16V502000",
+     "family": "ELECTRICAL SYSTEM",
+     "cited": 3,
+     "real": 3,
+     "kept": 2,
+     "need": 3,
+     "amended": false
+    },
+    {
+     "name": "s8",
+     "recall": null,
+     "family": "ELECTRICAL SYSTEM",
+     "cited": 3,
+     "real": 3,
+     "kept": 2,
+     "need": 3,
+     "amended": false
+    }
+   ]
+  },
+  "2012-ford-focus": {
+   "steps": 12,
+   "amendedOk": 11,
+   "cov": "5/5",
+   "failing": [
+    {
+     "name": "s6",
+     "recall": null,
+     "family": "STRUCTURE",
+     "cited": 3,
+     "real": 3,
+     "kept": 2,
+     "need": 3,
+     "amended": false
+    }
+   ]
+  },
+  "2013-dodge-grand-caravan": {
+   "steps": 12,
+   "amendedOk": 7,
+   "cov": "3/3",
+   "failing": [
+    {
+     "name": "s2",
+     "recall": null,
+     "family": "ENGINE",
+     "cited": 3,
+     "real": 3,
+     "kept": 2,
+     "need": 3,
+     "amended": false
+    },
+    {
+     "name": "s4",
+     "recall": "25V876000",
+     "family": "EQUIPMENT",
+     "cited": 3,
+     "real": 3,
+     "kept": 0,
+     "need": 1,
+     "amended": false
+    },
+    {
+     "name": "s5",
+     "recall": null,
+     "family": "STRUCTURE",
+     "cited": 3,
+     "real": 3,
+     "kept": 1,
+     "need": 3,
+     "amended": false
+    },
+    {
+     "name": "s8",
+     "recall": "13V283000",
+     "family": "ELECTRICAL SYSTEM",
+     "cited": 3,
+     "real": 3,
+     "kept": 0,
+     "need": 3,
+     "amended": false
+    },
+    {
+     "name": "s12",
+     "recall": null,
+     "family": "ENGINE",
+     "cited": 3,
+     "real": 3,
+     "kept": 2,
+     "need": 3,
+     "amended": false
+    }
+   ]
+  },
+  "2013-ford-escape": {
+   "steps": 14,
+   "amendedOk": 11,
+   "cov": "11/11",
+   "failing": [
+    {
+     "name": "s2",
+     "recall": "14V239000",
+     "family": "STRUCTURE",
+     "cited": 3,
+     "real": 3,
+     "kept": 0,
+     "need": 3,
+     "amended": false
+    },
+    {
+     "name": "s8",
+     "recall": "14V237000",
+     "family": "AIR BAGS",
+     "cited": 3,
+     "real": 3,
+     "kept": 2,
+     "need": 3,
+     "amended": false
+    },
+    {
+     "name": "s13",
+     "recall": "26V011000",
+     "family": "EQUIPMENT",
+     "cited": 3,
+     "real": 3,
+     "kept": 0,
+     "need": 3,
+     "amended": false
+    }
+   ]
+  },
+  "2013-kia-sorento": {
+   "steps": 14,
+   "amendedOk": 8,
+   "cov": "5/5",
+   "failing": [
+    {
+     "name": "s2",
+     "recall": "20V750000",
+     "family": "ENGINE",
+     "cited": 3,
+     "real": 3,
+     "kept": 2,
+     "need": 3,
+     "amended": false
+    },
+    {
+     "name": "s3",
+     "recall": "18V907000",
+     "family": "FUEL",
+     "cited": 3,
+     "real": 3,
+     "kept": 2,
+     "need": 3,
+     "amended": false
+    },
+    {
+     "name": "s11",
+     "recall": null,
+     "family": "ENGINE",
+     "cited": 3,
+     "real": 3,
+     "kept": 2,
+     "need": 3,
+     "amended": false
+    },
+    {
+     "name": "s12",
+     "recall": null,
+     "family": "STEERING",
+     "cited": 3,
+     "real": 3,
+     "kept": 2,
+     "need": 3,
+     "amended": false
+    },
+    {
+     "name": "s13",
+     "recall": null,
+     "family": "ENGINE",
+     "cited": 3,
+     "real": 3,
+     "kept": 2,
+     "need": 3,
+     "amended": false
+    },
+    {
+     "name": "s14",
+     "recall": null,
+     "family": "EXTERIOR LIGHTING",
+     "cited": 3,
+     "real": 3,
+     "kept": 2,
+     "need": 3,
+     "amended": false
+    }
+   ]
+  },
+  "2013-nissan-leaf": {
+   "steps": 13,
+   "amendedOk": 12,
+   "cov": "4/4",
+   "failing": [
+    {
+     "name": "s7",
+     "recall": "23V296000",
+     "family": "EQUIPMENT",
+     "cited": 3,
+     "real": 3,
+     "kept": 0,
+     "need": 1,
+     "amended": false
+    }
+   ]
+  },
+  "2014-honda-odyssey": {
+   "steps": 12,
+   "amendedOk": 9,
+   "cov": "3/3",
+   "failing": [
+    {
+     "name": "s5",
+     "recall": null,
+     "family": "UNKNOWN OR OTHER",
+     "cited": 4,
+     "real": 4,
+     "kept": 2,
+     "need": 3,
+     "amended": false
+    },
+    {
+     "name": "s6",
+     "recall": null,
+     "family": "VISIBILITY",
+     "cited": 3,
+     "real": 3,
+     "kept": 2,
+     "need": 3,
+     "amended": false
+    },
+    {
+     "name": "s7",
+     "recall": "23V858000",
+     "family": "FUEL",
+     "cited": 3,
+     "real": 3,
+     "kept": 2,
+     "need": 3,
+     "amended": false
+    }
+   ]
+  },
+  "2014-jeep-grand-cherokee": {
+   "steps": 14,
+   "amendedOk": 10,
+   "cov": "11/11",
+   "failing": [
+    {
+     "name": "s2",
+     "recall": "23V411000",
+     "family": "ENGINE",
+     "cited": 3,
+     "real": 3,
+     "kept": 2,
+     "need": 3,
+     "amended": false
+    },
+    {
+     "name": "s7",
+     "recall": "15V461000",
+     "family": "EQUIPMENT",
+     "cited": 3,
+     "real": 3,
+     "kept": 2,
+     "need": 3,
+     "amended": false
+    },
+    {
+     "name": "s11",
+     "recall": "14V293000",
+     "family": "VEHICLE SPEED CONTROL",
+     "cited": 3,
+     "real": 3,
+     "kept": 2,
+     "need": 3,
+     "amended": false
+    },
+    {
+     "name": "s14",
+     "recall": "20V699000",
+     "family": "ENGINE",
+     "cited": 3,
+     "real": 3,
+     "kept": 1,
+     "need": 3,
+     "amended": false
+    }
+   ]
+  },
+  "2014-ram-1500": {
+   "steps": 14,
+   "amendedOk": 13,
+   "cov": "9/9",
+   "failing": [
+    {
+     "name": "s10",
+     "recall": "13V486000",
+     "family": "ELECTRICAL SYSTEM",
+     "cited": 3,
+     "real": 3,
+     "kept": 2,
+     "need": 3,
+     "amended": false
+    }
+   ]
+  },
+  "2014-toyota-camry": {
+   "steps": 13,
+   "amendedOk": 10,
+   "cov": "3/3",
+   "failing": [
+    {
+     "name": "s2",
+     "recall": "14V576000",
+     "family": "FUEL",
+     "cited": 3,
+     "real": 3,
+     "kept": 0,
+     "need": 1,
+     "amended": false
+    },
+    {
+     "name": "s4",
+     "recall": null,
+     "family": "POWER TRAIN",
+     "cited": 3,
+     "real": 3,
+     "kept": 2,
+     "need": 3,
+     "amended": false
+    },
+    {
+     "name": "s5",
+     "recall": null,
+     "family": "AIR BAGS",
+     "cited": 3,
+     "real": 3,
+     "kept": 1,
+     "need": 2,
+     "amended": false
+    }
+   ]
+  },
+  "2014-volkswagen-jetta": {
+   "steps": 12,
+   "amendedOk": 7,
+   "cov": "5/5",
+   "failing": [
+    {
+     "name": "s4",
+     "recall": "14V182000",
+     "family": "POWER TRAIN",
+     "cited": 3,
+     "real": 3,
+     "kept": 2,
+     "need": 3,
+     "amended": false
+    },
+    {
+     "name": "s5",
+     "recall": null,
+     "family": "SUSPENSION",
+     "cited": 3,
+     "real": 3,
+     "kept": 2,
+     "need": 3,
+     "amended": false
+    },
+    {
+     "name": "s6",
+     "recall": null,
+     "family": "ELECTRICAL SYSTEM",
+     "cited": 3,
+     "real": 3,
+     "kept": 2,
+     "need": 3,
+     "amended": false
+    },
+    {
+     "name": "s7",
+     "recall": "19V615000",
+     "family": "ELECTRICAL SYSTEM",
+     "cited": 3,
+     "real": 3,
+     "kept": 2,
+     "need": 3,
+     "amended": false
+    },
+    {
+     "name": "s10",
+     "recall": null,
+     "family": "ELECTRICAL SYSTEM",
+     "cited": 3,
+     "real": 3,
+     "kept": 2,
+     "need": 3,
+     "amended": false
+    }
+   ]
+  },
+  "2015-chevrolet-silverado-1500": {
+   "steps": 10,
+   "amendedOk": 9,
+   "cov": "4/4",
+   "failing": [
+    {
+     "name": "s6",
+     "recall": "18V291000",
+     "family": "SEAT BELTS",
+     "cited": 3,
+     "real": 3,
+     "kept": 2,
+     "need": 3,
+     "amended": false
+    }
+   ]
+  },
+  "2015-honda-cr-v": {
+   "steps": 12,
+   "amendedOk": 9,
+   "cov": "3/3",
+   "failing": [
+    {
+     "name": "s7",
+     "recall": null,
+     "family": "ENGINE",
+     "cited": 4,
+     "real": 4,
+     "kept": 1,
+     "need": 3,
+     "amended": false
+    },
+    {
+     "name": "s8",
+     "recall": null,
+     "family": "POWER TRAIN",
+     "cited": 3,
+     "real": 3,
+     "kept": 2,
+     "need": 3,
+     "amended": false
+    },
+    {
+     "name": "s11",
+     "recall": "23V858000",
+     "family": "FUEL",
+     "cited": 3,
+     "real": 3,
+     "kept": 1,
+     "need": 3,
+     "amended": false
+    }
+   ]
+  },
+  "2015-subaru-outback": {
+   "steps": 14,
+   "amendedOk": 8,
+   "cov": "5/5",
+   "failing": [
+    {
+     "name": "s2",
+     "recall": "15V502000",
+     "family": "POWER TRAIN",
+     "cited": 3,
+     "real": 3,
+     "kept": 2,
+     "need": 3,
+     "amended": false
+    },
+    {
+     "name": "s8",
+     "recall": null,
+     "family": "ELECTRICAL SYSTEM",
+     "cited": 3,
+     "real": 3,
+     "kept": 2,
+     "need": 3,
+     "amended": false
+    },
+    {
+     "name": "s9",
+     "recall": null,
+     "family": "ELECTRICAL SYSTEM",
+     "cited": 3,
+     "real": 3,
+     "kept": 2,
+     "need": 3,
+     "amended": false
+    },
+    {
+     "name": "s11",
+     "recall": null,
+     "family": "ELECTRICAL SYSTEM",
+     "cited": 3,
+     "real": 3,
+     "kept": 2,
+     "need": 3,
+     "amended": false
+    },
+    {
+     "name": "s12",
+     "recall": null,
+     "family": "ENGINE",
+     "cited": 3,
+     "real": 3,
+     "kept": 2,
+     "need": 3,
+     "amended": false
+    },
+    {
+     "name": "s14",
+     "recall": null,
+     "family": "VISIBILITY",
+     "cited": 3,
+     "real": 3,
+     "kept": 2,
+     "need": 3,
+     "amended": false
+    }
+   ]
+  },
+  "2015-toyota-rav4": {
+   "steps": 12,
+   "amendedOk": 8,
+   "cov": "4/4",
+   "failing": [
+    {
+     "name": "s7",
+     "recall": null,
+     "family": "STEERING",
+     "cited": 3,
+     "real": 3,
+     "kept": 2,
+     "need": 3,
+     "amended": false
+    },
+    {
+     "name": "s10",
+     "recall": null,
+     "family": "STRUCTURE",
+     "cited": 3,
+     "real": 3,
+     "kept": 2,
+     "need": 3,
+     "amended": false
+    },
+    {
+     "name": "s11",
+     "recall": null,
+     "family": "STEERING",
+     "cited": 3,
+     "real": 3,
+     "kept": 2,
+     "need": 3,
+     "amended": false
+    },
+    {
+     "name": "s12",
+     "recall": null,
+     "family": "POWER TRAIN",
+     "cited": 3,
+     "real": 3,
+     "kept": 2,
+     "need": 3,
+     "amended": false
+    }
+   ]
+  },
+  "2016-honda-civic": {
+   "steps": 12,
+   "amendedOk": 10,
+   "cov": "5/5",
+   "failing": [
+    {
+     "name": "s7",
+     "recall": null,
+     "family": "WHEELS",
+     "cited": 3,
+     "real": 3,
+     "kept": 2,
+     "need": 3,
+     "amended": false
+    },
+    {
+     "name": "s11",
+     "recall": null,
+     "family": "ELECTRICAL SYSTEM",
+     "cited": 3,
+     "real": 3,
+     "kept": 2,
+     "need": 3,
+     "amended": false
+    }
+   ]
+  },
+  "2016-mazda-cx-5": {
+   "steps": 14,
+   "amendedOk": 12,
+   "cov": "5/5",
+   "failing": [
+    {
+     "name": "s8",
+     "recall": null,
+     "family": "STEERING",
+     "cited": 3,
+     "real": 3,
+     "kept": 1,
+     "need": 3,
+     "amended": false
+    },
+    {
+     "name": "s12",
+     "recall": null,
+     "family": "ENGINE",
+     "cited": 3,
+     "real": 3,
+     "kept": 2,
+     "need": 3,
+     "amended": false
+    }
+   ]
+  },
+  "2017-chevrolet-bolt-ev": {
+   "steps": 10,
+   "amendedOk": 10,
+   "cov": "2/2",
+   "failing": []
+  },
+  "2018-tesla-model-3": {
+   "steps": 14,
+   "amendedOk": 8,
+   "cov": "9/9",
+   "failing": [
+    {
+     "name": "s2",
+     "recall": "21V00D000",
+     "family": "ELECTRICAL SYSTEM",
+     "cited": 3,
+     "real": 3,
+     "kept": 1,
+     "need": 3,
+     "amended": false
+    },
+    {
+     "name": "s4",
+     "recall": "23V085000",
+     "family": "STEERING",
+     "cited": 3,
+     "real": 3,
+     "kept": 2,
+     "need": 3,
+     "amended": false
+    },
+    {
+     "name": "s7",
+     "recall": "22V169000",
+     "family": "BACK OVER PREVENTION",
+     "cited": 3,
+     "real": 3,
+     "kept": 1,
+     "need": 3,
+     "amended": false
+    },
+    {
+     "name": "s10",
+     "recall": "21V389000",
+     "family": "SEAT BELTS",
+     "cited": 3,
+     "real": 3,
+     "kept": 2,
+     "need": 3,
+     "amended": false
+    },
+    {
+     "name": "s11",
+     "recall": "24V051000",
+     "family": "ELECTRICAL SYSTEM",
+     "cited": 3,
+     "real": 3,
+     "kept": 2,
+     "need": 3,
+     "amended": false
+    },
+    {
+     "name": "s14",
+     "recall": "22V045000",
+     "family": "ELECTRICAL SYSTEM",
+     "cited": 3,
+     "real": 3,
+     "kept": 1,
+     "need": 3,
+     "amended": false
+    }
+   ]
+  }
+ }
+}

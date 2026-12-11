@@ -1,0 +1,110 @@
+root = App("2018 Tesla Model 3", bar, body)
+$screen = "scan"
+$zone = "FORWARD COLLISION AVOIDANCE"
+$mph = 0
+$asking = 0
+$s1 = "skip"
+$s2 = "skip"
+$s3 = "skip"
+$s4 = "skip"
+$s5 = "skip"
+$s6 = "skip"
+$s7 = "skip"
+$s8 = "skip"
+$s9 = "skip"
+$s10 = "skip"
+$s11 = "skip"
+$s12 = "skip"
+$s13 = "skip"
+$s14 = "skip"
+bar = PhaseBar("screen", [PhaseTab("scan", "Scan"), PhaseTab("outside", "Walk around"), PhaseTab("inside", "Cabin & engine"), PhaseTab("drive", "Test drive"), PhaseTab("deal", "Deal")], $screen)
+body = $screen == "scan" ? scanPhase : ($screen == "outside" ? outsidePhase : ($screen == "inside" ? insidePhase : ($screen == "drive" ? drivePhase : dealPhase)))
+
+zoneComplaints = Query("complaints_by_component", {component: $zone}, {total: 0, rows: []})
+recallsData = Query("recalls", {}, {rows: []})
+
+scanPhase = Phase("Scan this car", "Tap a hot spot to read what owners reported there.", [scanSummary, scanNote, scanCar, scanComplaints, scanGo])
+scanSummary = ScanSummary(1050, 19, 103, 4, 44)
+scanNote = Note("This model-year has 1,050 owner complaints and 19 recalls on record. That is a lot of history to check before you talk price.", "warn")
+scanCar = CarThermal("sedan", [hzFca, hzSusp, hzElec, hzAir, hzBelt, hzSpeed, hzBrake, hzSteer, hzSeat, hzVis])
+hzFca = HotZone("front", 0.20, "Forward collision avoidance", 205, @Set($zone, "FORWARD COLLISION AVOIDANCE"))
+hzSusp = HotZone("wheels", 0.19, "Suspension", 198, @Set($zone, "SUSPENSION"))
+hzElec = HotZone("battery", 0.16, "Electrical system", 169, @Set($zone, "ELECTRICAL SYSTEM"))
+hzAir = HotZone("dash", 0.14, "Air bags", 147, @Set($zone, "AIR BAGS"))
+hzBelt = HotZone("cabin", 0.10, "Seat belts", 106, @Set($zone, "SEAT BELTS"))
+hzSpeed = HotZone("engine", 0.09, "Vehicle speed control", 92, @Set($zone, "VEHICLE SPEED CONTROL"))
+hzBrake = HotZone("underbody", 0.09, "Brakes", 90, @Set($zone, "BRAKES"))
+hzSteer = HotZone("left", 0.08, "Steering", 88, @Set($zone, "STEERING"))
+hzSeat = HotZone("rear", 0.07, "Seats", 78, @Set($zone, "SEATS"))
+hzVis = HotZone("roof", 0.06, "Visibility", 61, @Set($zone, "VISIBILITY"))
+scanComplaints = ComplaintList(zoneComplaints.rows)
+scanGo = GoButton("Start the walk-around", @Set($screen, "outside"))
+
+outsidePhase = Phase("Walk around the car", "Do these checks at the seller's lot before you drive it.", [rt1, rt2, rt3, rt4, rt5, rt6, rt7, rt8, rt9, rt10, rt11, rt12, rt13, rt14, rt15, rt16, rt17, rt18, rt19, outsideGo])
+rt1 = RecallTag("22V037000", "engine", "Full Self-Driving may roll through stop signs", "Software update at a Tesla service center.")
+rt2 = RecallTag("22V045000", "cabin", "Seat belt chime may not sound", "Software update.")
+rt3 = RecallTag("21V389000", "cabin", "Front shoulder belt fasteners may be loose", "Fasteners inspected and tightened.")
+rt4 = RecallTag("21V00D000", "trunk", "Rearview camera cable may be damaged by the trunk lid", "Harness guide installed.")
+rt5 = RecallTag("21V846000", "front", "False forward-collision warnings or sudden automatic braking", "Software update.")
+rt6 = RecallTag("22V063000", "front", "Boombox can mask the pedestrian warning sound", "Software update.")
+rt7 = RecallTag("22V169000", "trunk", "Rearview image may be slow to appear in reverse", "Software update.")
+rt8 = RecallTag("22V235000", "front", "Boombox can mask the pedestrian warning sound", "Software update.")
+rt9 = RecallTag("22V263000", "dash", "Speed unit may not show in Track Mode", "Software update.")
+rt10 = RecallTag("22V702000", "cabin", "Power window may pinch before reversing", "Window software update.")
+rt11 = RecallTag("22V798000", "rear", "Second-row seat belt buckle or anchor may be reassembled wrong", "Anchors inspected and reassembled correctly.")
+rt12 = RecallTag("23V085000", "engine", "FSD Beta may drive unsafely through intersections", "Software update or FSD removal.")
+rt13 = RecallTag("23V235000", "front", "Front suspension lateral link fasteners may loosen", "Fasteners replaced with new hardware.")
+rt14 = RecallTag("23V838000", "engine", "Autosteer may not respond as expected", "Software update.")
+rt15 = RecallTag("24V051000", "dash", "Brake and ABS warning font too small to read", "Software update.")
+rt16 = RecallTag("24V153000", "front", "Pedestrian warning sounds muted after factory reset", "Software update.")
+rt17 = RecallTag("24V376000", "cabin", "Seat belt warning light and chime may not activate", "Software update.")
+rt18 = RecallTag("24V935000", "wheels", "Tire pressure warning may not stay lit", "Software update.")
+rt19 = RecallTag("26V507000", "front", "Headlight low beams may be too bright", "Headlight adjustment or replacement.")
+outsideGo = GoButton("Next: cabin & engine", @Set($screen, "inside"))
+
+insidePhase = Phase("Cabin & engine", "Sit in it, buckle up, and check the screens and lights.", [s1, s2, s3, s4, s5, s6, s7, s8, s9, s10, s11, s12, s13, s14, lamp1, lamp2, lamp3, lamp4, insideGo])
+s1 = InspectionStep("s1", "front", "Check the front suspension links", "Look behind each front wheel for a loose or shifted lateral link; push the wheel top-to-bottom for play.", ["11643968", "11525490", "11351734"], "23V235000", "high", $s1)
+s2 = InspectionStep("s2", "cabin", "Buckle every seat belt and tug hard", "Insert each belt, tug firmly, then wiggle the buckle. Check the second-row left buckle and center anchor.", ["11782954", "11164977", "11535836"], "22V798000", "high", $s2)
+s3 = InspectionStep("s3", "dash", "Watch the air bag and restraint warnings", "Turn the car on and watch the screen for a restraint fault or passenger air bag error.", ["11535836", "11781925", "11465421"], null, "high", $s3)
+s4 = InspectionStep("s4", "trunk", "Open and close the trunk, then check the backup camera", "Put it in reverse and confirm the camera image appears right away. Look at the harness by the trunk hinge.", ["11767060", "11495614", "11634721"], "21V00D000", "medium", $s4)
+s5 = InspectionStep("s5", "front", "Test the forward-collision warning and automatic braking", "In a safe open area, confirm the warning chime works and the car does not brake on its own.", ["11758301", "11621424", "11497779"], "21V846000", "high", $s5)
+s6 = InspectionStep("s6", "engine", "Confirm which software version is installed", "In the car menu, check that the FSD, Autosteer and pedestrian-warning recalls have been applied.", ["11462863", "11302243", "11299698"], "23V838000", "high", $s6)
+s7 = InspectionStep("s7", "cabin", "Test every power window", "Roll each window up on an object like a rolled towel and confirm it reverses.", ["11457591", "11361038", "11299421"], "22V702000", "medium", $s7)
+s8 = InspectionStep("s8", "front", "Check the pedestrian warning speaker", "At low speed, confirm the humming warning sound plays and is not muted.", ["11578794", "11749184", "11516334"], "24V153000", "low", $s8)
+s9 = InspectionStep("s9", "cabin", "Check the seat belt reminder", "Sit unbuckled with the car on and confirm the light and chime come on.", ["11782954", "11535836", "11164977"], "24V376000", "medium", $s9)
+s10 = InspectionStep("s10", "wheels", "Check tire pressure and the TPMS light", "Check all four tires cold and confirm the pressure warning light stays on when a tire is low.", ["11702049", "11175813", "11749184"], "24V935000", "medium", $s10)
+s11 = InspectionStep("s11", "front", "Look at the headlight aim", "Park facing a wall and check the low beams are not glaring high into oncoming traffic.", ["11445624", "11115496", "11749184"], "26V507000", "low", $s11)
+s12 = InspectionStep("s12", "dash", "Read the brake and ABS warning lights", "Turn the key on and confirm the brake and ABS lights are large and easy to read.", ["11297507", "11533767", "11621424"], "24V051000", "medium", $s12)
+s13 = InspectionStep("s13", "engine", "Check the 12V battery and electrical history", "Ask for service records on the 12V battery and computer replacements.", ["11749184", "11516334", "11495614"], null, "medium", $s13)
+s14 = InspectionStep("s14", "roof", "Check the glass roof and windshield for cracks", "Look for chips or cracks, especially after a wiper or temperature change.", ["11361038", "11457591", "11299421"], null, "low", $s14)
+lamp1 = DashLamp("airbag", "Air bag / restraint fault", ["11535836", "11781925", "11465421"], true)
+lamp2 = DashLamp("brake", "Brake warning", ["11297507", "11533767", "11621424"], true)
+lamp3 = DashLamp("tpms", "Tire pressure", ["11702049", "11175813", "11749184"], true)
+lamp4 = DashLamp("stability", "Stability control", ["11299421", "11297507", "11583340"], true)
+insideGo = GoButton("Next: test drive", @Set($screen, "drive"))
+
+drivePhase = Phase("Test drive", "Drag the speed needle to the speeds owners complained about.", [driveNote, scrub, band1, band2, band3, band4, band5, band6, driveGo])
+driveNote = Note("112 owners mentioned a speed in their complaint. The bands below light up as you drag the needle.", "info")
+scrub = SpeedScrub("mph", 90, $mph)
+band1 = SymptomBand(3, 10, "Car crept or bumped at parking-lot speed", ["11684449", "11299698", "11545300"], $mph)
+band2 = SymptomBand(8, 30, "Steered itself off the road at low speed", ["11583340", "11542320", "11684449"], $mph)
+band3 = SymptomBand(30, 50, "Did not brake for slowing traffic", ["11621424", "11542320", "11465421"], $mph)
+band4 = SymptomBand(50, 70, "Autopilot ran into a barrier or object", ["11462863", "11302243", "11436720"], $mph)
+band5 = SymptomBand(70, 80, "Failed to detect an object at highway speed", ["11497779", "11297507", "11302243"], $mph)
+band6 = SymptomBand(80, 90, "Sudden acceleration or skid at high speed", ["11300072", "11436720", "11297507"], $mph)
+driveGo = GoButton("Next: the deal", @Set($screen, "deal"))
+
+dealPhase = Phase("The deal", "Type the asking price, then weigh the leverage.", [offer, walk, dealNote, garageGo])
+offer = OfferMeter("asking", [lev1, lev2, lev3, lev4, lev5, lev6], $asking)
+lev1 = Leverage("Front suspension link recall", "23V235000", "recall", true)
+lev2 = Leverage("Seat belt anchor recall", "22V798000", "recall", true)
+lev3 = Leverage("Forward collision braking recall", "21V846000", "recall", true)
+lev4 = Leverage("Front suspension check failed", "11643968", "failed_check", $s1 == "fail")
+lev5 = Leverage("Seat belt check failed", "11782954", "failed_check", $s2 == "fail")
+lev6 = Leverage("Collision warning check failed", "11758301", "failed_check", $s5 == "fail")
+walk = WalkAwayStamp($s1 == "fail" || $s2 == "fail" || $s3 == "fail" || $s5 == "fail" || $s6 == "fail", [rule1, rule2, rule3])
+rule1 = WalkAwayRule("Front suspension link is loose or shifted", ["23V235000", "11643968", "11525490"])
+rule2 = WalkAwayRule("A seat belt will not stay buckled", ["22V798000", "11782954", "11164977"])
+rule3 = WalkAwayRule("Restraint or air bag fault shows on screen", ["11535836", "11781925", "11465421"])
+dealNote = Note("A recall only counts as leverage if the work was not done. Ask for the service record for each campaign number.", "warn")
+garageGo = GoButton("Saved cars", @Navigate("garage"))

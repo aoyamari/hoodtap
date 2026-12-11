@@ -1,0 +1,27 @@
+{
+ "slug": "2015-honda-cr-v",
+ "car": "2015 HONDA CR-V",
+ "model": "deepseek-v4.1-flash",
+ "usage": {
+  "prompt_tokens": 11198,
+  "total_tokens": 19488,
+  "completion_tokens": 8290,
+  "prompt_tokens_details": {
+   "cached_tokens": 5376,
+   "image_tokens": 0,
+   "text_tokens": 11198
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 5578,
+   "text_tokens": 2711
+  },
+  "buyer_cost_micro": 2073,
+  "cost": 0.002073
+ },
+ "finish": "stop",
+ "firstTokenMs": 34190,
+ "ms": 44116,
+ "reasoningChars": 17219,
+ "chars": 8298,
+ "fenced": false
+}

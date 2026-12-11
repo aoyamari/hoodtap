@@ -1,0 +1,116 @@
+{
+ "2013-ford-escape": {
+  "onErrorCalls": 1,
+  "errors": [],
+  "warnings": [],
+  "pageErrors": [],
+  "consoleErrors": [
+   "Failed to load resource: the server responded with a status of 404 (Not Found)"
+  ],
+  "views": [
+   {
+    "label": "scan",
+    "app": 1,
+    "phase": 1,
+    "steps": 0,
+    "lamps": 0,
+    "bands": 0,
+    "zones": 10,
+    "recallTags": 18,
+    "offer": 0,
+    "walk": 0,
+    "complaints": 8,
+    "title": "Scan what owners reported"
+   },
+   {
+    "label": "outside",
+    "app": 1,
+    "phase": 1,
+    "steps": 7,
+    "lamps": 0,
+    "bands": 0,
+    "zones": 0,
+    "recallTags": 0,
+    "offer": 0,
+    "walk": 0,
+    "complaints": 0,
+    "title": "Walk around the outside"
+   },
+   {
+    "label": "inside",
+    "app": 1,
+    "phase": 1,
+    "steps": 7,
+    "lamps": 7,
+    "bands": 0,
+    "zones": 0,
+    "recallTags": 0,
+    "offer": 0,
+    "walk": 0,
+    "complaints": 0,
+    "title": "Cabin and engine, up close"
+   },
+   {
+    "label": "drive",
+    "app": 1,
+    "phase": 1,
+    "steps": 0,
+    "lamps": 0,
+    "bands": 6,
+    "zones": 0,
+    "recallTags": 0,
+    "offer": 0,
+    "walk": 0,
+    "complaints": 0,
+    "title": "Ghost drive"
+   },
+   {
+    "label": "deal",
+    "app": 1,
+    "phase": 1,
+    "steps": 0,
+    "lamps": 0,
+    "bands": 0,
+    "zones": 0,
+    "recallTags": 0,
+    "offer": 1,
+    "walk": 1,
+    "complaints": 0,
+    "title": "The deal"
+   },
+   {
+    "label": "scan",
+    "app": 1,
+    "phase": 1,
+    "steps": 0,
+    "lamps": 0,
+    "bands": 0,
+    "zones": 10,
+    "recallTags": 18,
+    "offer": 0,
+    "walk": 0,
+    "complaints": 8,
+    "title": "Scan what owners reported"
+   }
+  ],
+  "afterZone": {
+   "label": "after-zone",
+   "app": 1,
+   "phase": 1,
+   "steps": 0,
+   "lamps": 0,
+   "bands": 0,
+   "zones": 10,
+   "recallTags": 18,
+   "offer": 0,
+   "walk": 0,
+   "complaints": 8,
+   "title": "Scan what owners reported"
+  },
+  "walkText": "WALK AWAYThe shifter bushing is cracked ",
+  "toolCalls": {
+   "complaints_by_component": 2
+  },
+  "actions": 0
+ }
+}

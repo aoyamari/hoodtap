@@ -1,0 +1,121 @@
+root = App("2016 Honda Civic", bar, body)
+
+$screen = "scan"
+$zone = "STEERING"
+$mph = 30
+$asking = 0
+
+bar = PhaseBar("screen", [PhaseTab("scan", "Scan"), PhaseTab("outside", "Walk around"), PhaseTab("inside", "Cabin & engine"), PhaseTab("drive", "Test drive"), PhaseTab("deal", "Deal")], $screen)
+
+body = $screen == "scan" ? scanPhase : ($screen == "outside" ? outsidePhase : ($screen == "inside" ? insidePhase : ($screen == "drive" ? drivePhase : dealPhase)))
+
+recallsData = Query("recalls", {}, {rows: [{campaign: "16V526000", component: "EXTERIOR LIGHTING"}, {campaign: "16V725000", component: "PARKING BRAKE"}, {campaign: "16V074000", component: "ENGINE AND ENGINE COOLING"}, {campaign: "23V858000", component: "FUEL SYSTEM, GASOLINE"}, {campaign: "26V332000", component: "AIR BAGS"}]})
+
+zoneComplaints = Query("complaints_by_component", {component: $zone}, {total: 0, rows: [{odi: "11762806", date: "2024-08-01", summary: "Steering gets sticky above 45 mph and the car jumps sideways when you try to correct.", mph: 45, crash: false, fire: false}, {odi: "11545002", date: "2023-11-14", summary: "Steering starts sticking every few seconds after about a 20 minute drive and veers sideways.", mph: null, crash: true, fire: false}, {odi: "11196054", date: "2022-06-09", summary: "Steering wheel locked mid drive while turning left and caused a crash into a curb.", mph: null, crash: true, fire: false}]})
+
+scanPhase = Phase("Scan the record", "Start with what other owners of this exact year and model reported.", [scanSummary, carThermal, recallA, recallB, recallC, recallD, recallE, complaintList, scanNote, goScan])
+
+scanSummary = ScanSummary(1086, @Count(recallsData.rows), 36, 4, 16)
+
+carThermal = CarThermal("sedan", [hz1, hz2, hz3, hz4, hz5, hz6, hz7, hz8, hz9, hz10])
+
+hz1 = HotZone("dash", 0.41, "Steering", 447, @Set($zone, "STEERING"))
+hz2 = HotZone("battery", 0.11, "Electrical system", 121, @Set($zone, "ELECTRICAL SYSTEM"))
+hz3 = HotZone("engine", 0.09, "Engine", 101, @Set($zone, "ENGINE"))
+hz4 = HotZone("wheels", 0.09, "Brakes", 96, @Set($zone, "BRAKES"))
+hz5 = HotZone("roof", 0.06, "Visibility (sunroof)", 67, @Set($zone, "VISIBILITY"))
+hz6 = HotZone("underbody", 0.04, "Structure", 48, @Set($zone, "STRUCTURE"))
+hz7 = HotZone("front", 0.03, "Power train", 36, @Set($zone, "POWER TRAIN"))
+hz8 = HotZone("rear", 0.03, "Fuel system", 31, @Set($zone, "FUEL"))
+hz9 = HotZone("left", 0.03, "Exterior lighting", 30, @Set($zone, "EXTERIOR LIGHTING"))
+hz10 = HotZone("cabin", 0.03, "Air bags", 28, @Set($zone, "AIR BAGS"))
+
+recallA = RecallTag("16V526000", "rear", "Side marker light circuit board may be damaged", "Honda dealer replaces the side marker board or lamp assembly.")
+recallB = RecallTag("16V725000", "wheels", "Electric parking brake may not engage if set right after key-off", "Honda updates the parking brake software.")
+recallC = RecallTag("16V074000", "engine", "Piston wrist pin circlip may be missing on 2.0L engines", "Honda inspects and repairs the piston assemblies.")
+recallD = RecallTag("23V858000", "underbody", "Fuel pump can fail and stall the engine while driving", "Honda replaces the fuel pump module.")
+recallE = RecallTag("26V332000", "cabin", "Front passenger occupant sensor may misclassify the seat", "Honda replaces the occupant classification sensor.")
+
+complaintList = ComplaintList(zoneComplaints.rows)
+
+scanNote = Note("Tap a hot spot on the car to read the owner complaints behind it. Big numbers are not proof of a defect in this car — they tell you where to look and what to ask.", "info")
+
+goScan = GoButton("Walk around the car", @Set($screen, "outside"))
+
+outsidePhase = Phase("Walk around", "Open it, look at it, and test the spots owners complain about most.", [s1, s2, s3, s4, s5, s6, s7, s8, outsideNote, goOutside])
+
+s1 = InspectionStep("s1", "left", "Side marker lights on both rear corners", "Turn the headlights on and have someone press the brake. Both amber side markers must glow. This car has a recall for a damaged marker circuit board.", ["10936316", "11468398", "11536240"], "16V526000", "medium", $s1)
+s2 = InspectionStep("s2", "wheels", "Parking brake holds the car", "On a slight slope: foot on the brake, shift to gear, switch the ignition off, then set the parking brake and release the foot brake. The car must not roll. Owners reported roll-aways with the brake set.", ["11330744", "11312166", "10930279"], "16V725000", "high", $s2)
+s3 = InspectionStep("s3", "engine", "Cold start and listen", "Start the engine from cold and listen for ticking or knocking for two full minutes. A recall covers piston circlips that can let a wrist pin drift and score the cylinder.", ["10888977", "10918734", "10853197"], "16V074000", "high", $s3)
+s4 = InspectionStep("s4", "underbody", "Fuel pump and stalling history", "Ask the seller for the fuel pump service record and whether the recall was done. Owners reported the engine cutting out or stalling while driving.", ["11752350", "11277822", "11396683"], "23V858000", "high", $s4)
+s5 = InspectionStep("s5", "cabin", "Air bag and passenger seat sensor", "Key on, engine off. The air bag light should come on for a few seconds and then go out. Sit in the passenger seat and watch whether the passenger air bag off indicator behaves. A recall covers a misreading occupant sensor.", ["11105361", "10984803", "10928762"], "26V332000", "high", $s5)
+s6 = InspectionStep("s6", "underbody", "Underbody and frame rails", "Get low and look along both sills and the rear rails for wrinkles, fresh seam sealer or overspray. Owners found structural damage left behind after collision repairs.", ["11093315", "11523950", "10939630"], null, "medium", $s6)
+s7 = InspectionStep("s7", "front", "Tires and wheel security", "Read the DOT date code on all four tires and run your hand over the tread for bulges. Owners reported blowouts and one front wheel coming off the car.", ["10887725", "11698436", "10926853"], null, "high", $s7)
+s8 = InspectionStep("s8", "roof", "Sunroof glass", "Look along the edge of the sunroof panel for chips or starbursts and check that it slides and seals. Owners reported the glass popping out at highway speed.", ["11682010", "11309827", "11160746"], null, "low", $s8)
+
+outsideNote = Note("Mark a check FAIL only if you actually saw or felt the problem. A fail becomes a bargaining point on the Deal screen.", "warn")
+
+goOutside = GoButton("Get in the cabin", @Set($screen, "inside"))
+
+insidePhase = Phase("Cabin & engine", "Sit in it, start it, and watch the dashboard while you drive the basics.", [s9, s10, s11, s12, lampsRow, insideNote, goInside])
+
+s9 = InspectionStep("s9", "dash", "Steering feel on a 20 minute drive", "Drive at least 20 minutes, then make small corrections at 45 mph. If the wheel sticks and then jumps, stop the test drive.", ["11762806", "11761689", "11545002"], null, "high", $s9)
+s10 = InspectionStep("s10", "wheels", "Brake pedal under firm pressure", "In an empty lot at 20 mph, brake firmly and straight. The pedal should feel solid, not sink toward the floor. Owners reported sudden loss of braking.", ["11265943", "11580533", "11141703"], null, "high", $s10)
+s11 = InspectionStep("s11", "battery", "Push-button start and surprise power-off", "With the car running and in gear, press the start button once with your foot off the brake. It should not shut the engine off. Owners reported unannounced power-offs.", ["11429316", "11733704", "10981239"], null, "medium", $s11)
+s12 = InspectionStep("s12", "engine", "Coolant level and residue", "With the engine cold, check the coolant level and look for crusty white residue at the radiator, hoses and water pump. Owners reported losing coolant and engine bay fires.", ["11624575", "11323526", "11557171"], null, "high", $s12)
+
+lampsRow = Row([lamp1, lamp2, lamp3, lamp4, lamp5])
+
+lamp1 = DashLamp("check_engine", "Check engine", ["11481236", "11518128", "11779832"], true)
+lamp2 = DashLamp("power_steering", "Steering warning", ["11733704", "11545002"], true)
+lamp3 = DashLamp("brake", "Brake system", ["11733704", "11580533", "11141703"], true)
+lamp4 = DashLamp("battery", "Battery / charging", ["11733704", "10981239"], true)
+lamp5 = DashLamp("temperature", "Temperature", ["11733704", "11624575"], true)
+
+insideNote = Note("Warning lamps above are the ones owners reported lighting up. If any of them stays lit after the bulb check, that is a hard stop.", "danger")
+
+goInside = GoButton("Take it for a drive", @Set($screen, "drive"))
+
+drivePhase = Phase("Ghost drive", "Drag the speed needle. Bands light up at the speeds owners said the trouble happened.", [scrub, band1, band2, band3, band4, band5, band6, band7, driveNote, goDrive])
+
+scrub = SpeedScrub("mph", 90, $mph)
+
+band1 = SymptomBand(0, 15, "Fuel door actuator buzzes when the locks fire as you pull away", ["11396683"], $mph)
+band2 = SymptomBand(5, 20, "Loss of power — the car drops to a crawl and the check engine light comes on", ["11481236", "10888977", "11518128"], $mph)
+band3 = SymptomBand(30, 50, "Steering sticks then jumps, and you over-correct to stay in the lane", ["11758977", "11762806", "11761689"], $mph)
+band4 = SymptomBand(45, 70, "Steering sticks on the highway after 20 minutes of driving", ["11073532", "11545002", "11762806"], $mph)
+band5 = SymptomBand(55, 75, "Sunroof glass pops and the center panel is gone", ["11682010", "11309827", "11160746"], $mph)
+band6 = SymptomBand(70, 85, "Loss of acceleration and self-braking on the freeway", ["11535497", "10936316"], $mph)
+band7 = SymptomBand(30, 45, "Brakes fail to apply and the air bags stay put", ["10928762", "11386747", "11141703"], $mph)
+
+driveNote = Note("On the real test drive, spend time at the speeds that light up. Steering bands are the biggest cluster on this car — the record shows 447 steering complaints.", "warn")
+
+goDrive = GoButton("Work the deal", @Set($screen, "deal"))
+
+dealPhase = Phase("Deal", "Type the seller's asking price, then use the leverage you earned.", [offerMeter, stamp, dealNote, goGarage])
+
+offerMeter = OfferMeter("asking", [lev1, lev2, lev3, lev4, lev5, lev6, lev7, lev8, lev9], $asking)
+
+lev1 = Leverage("Side marker light recall still open", "16V526000", "recall", true)
+lev2 = Leverage("Parking brake may fail to engage (recall)", "16V725000", "recall", true)
+lev3 = Leverage("Piston circlip recall on 2.0L engines", "16V074000", "recall", true)
+lev4 = Leverage("Fuel pump stall recall", "23V858000", "recall", true)
+lev5 = Leverage("Passenger occupant sensor recall", "26V332000", "recall", true)
+lev6 = Leverage("Parking brake did not hold on the slope", "11330744", "failed_check", $s2 == "fail")
+lev7 = Leverage("Steering stuck during the test drive", "11762806", "failed_check", $s9 == "fail")
+lev8 = Leverage("Brake pedal sank under firm pressure", "11265943", "failed_check", $s10 == "fail")
+lev9 = Leverage("Pattern: 447 steering complaints on this model year", "11762806", "pattern", true)
+
+triggered = $s2 == "fail" || $s3 == "fail" || $s5 == "fail" || $s7 == "fail" || $s9 == "fail" || $s10 == "fail" || $s12 == "fail"
+
+stamp = WalkAwayStamp(triggered, [rule1, rule2, rule3, rule4, rule5])
+
+rule1 = WalkAwayRule("Parking brake will not hold the car on a slope", ["16V725000", "11330744", "10930279"])
+rule2 = WalkAwayRule("Engine ticks or knocks on a cold start", ["16V074000", "10888977", "10918734"])
+rule3 = WalkAwayRule("Air bag light stays on after the bulb check", ["26V332000", "11105361", "10984803"])
+rule4 = WalkAwayRule("Steering sticks or jumps at any speed", ["11762806", "11545002", "11761689"])
+rule5 = WalkAwayRule("Brake pedal sinks toward the floor", ["11265943", "11141703", "11580533"])
+
+dealNote = Note("Every recall above is free work at a Honda dealer once the car is yours. Use the open ones and your failed checks as reasons to move the price — not as a guarantee the car is fine.", "info")
+
+goGarage = GoButton("Saved cars", @Navigate("garage"))

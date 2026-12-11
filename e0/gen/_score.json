@@ -1,0 +1,720 @@
+{
+ "summary": {
+  "cars": 20,
+  "a_micro": 0.991,
+  "a_groups": "106/107",
+  "a_macro": 0.994,
+  "b_stepsOk": "234/237",
+  "b_rate": 0.987,
+  "citations": 740,
+  "inventedOdiInSteps": 0,
+  "inventedRecallInSteps": 0,
+  "inventedElsewhere": 0,
+  "citedElsewhere": 1287,
+  "consistency_recallSteps": "97/127",
+  "coherence_otherSteps": "75/110",
+  "parseErrorPrograms": 0,
+  "inlineQueryPrograms": 0
+ },
+ "per": {
+  "2011-hyundai-sonata": {
+   "parse": {
+    "errors": [],
+    "warnings": 0,
+    "unresolved": [],
+    "orphaned": [],
+    "statements": 105,
+    "incomplete": false
+   },
+   "groups": [
+    "ENGINE",
+    "SEAT BELTS",
+    "SERVICE BRAKES, HYDRAULIC",
+    "STEERING",
+    "SUSPENSION",
+    "EXTERIOR LIGHTING",
+    "POWER TRAIN",
+    "LATCHES/LOCKS/LINKAGES"
+   ],
+   "covered": [
+    "LATCHES/LOCKS/LINKAGES",
+    "EXTERIOR LIGHTING",
+    "SUSPENSION",
+    "STEERING",
+    "POWER TRAIN",
+    "ENGINE",
+    "SEAT BELTS",
+    "SERVICE BRAKES, HYDRAULIC"
+   ],
+   "uncovered": [],
+   "coverage": 1,
+   "steps": 12,
+   "stepsOk": 12,
+   "badSteps": [],
+   "inventedElsewhere": [],
+   "citedElsewhere": 82,
+   "inlineQuery": false
+  },
+  "2012-chevrolet-equinox": {
+   "parse": {
+    "errors": [],
+    "warnings": 0,
+    "unresolved": [],
+    "orphaned": [],
+    "statements": 97,
+    "incomplete": false
+   },
+   "groups": [
+    "ELECTRICAL SYSTEM",
+    "SEATS",
+    "TIRES"
+   ],
+   "covered": [
+    "TIRES",
+    "SEATS",
+    "ELECTRICAL SYSTEM"
+   ],
+   "uncovered": [],
+   "coverage": 1,
+   "steps": 12,
+   "stepsOk": 12,
+   "badSteps": [],
+   "inventedElsewhere": [],
+   "citedElsewhere": 63,
+   "inlineQuery": false
+  },
+  "2012-ford-focus": {
+   "parse": {
+    "errors": [],
+    "warnings": 0,
+    "unresolved": [],
+    "orphaned": [],
+    "statements": 107,
+    "incomplete": false
+   },
+   "groups": [
+    "FUEL SYSTEM, GASOLINE",
+    "LATCHES/LOCKS/LINKAGES",
+    "EQUIPMENT",
+    "VISIBILITY",
+    "EXTERIOR LIGHTING"
+   ],
+   "covered": [
+    "LATCHES/LOCKS/LINKAGES",
+    "EXTERIOR LIGHTING",
+    "VISIBILITY",
+    "EQUIPMENT",
+    "FUEL SYSTEM, GASOLINE"
+   ],
+   "uncovered": [],
+   "coverage": 1,
+   "steps": 12,
+   "stepsOk": 12,
+   "badSteps": [],
+   "inventedElsewhere": [],
+   "citedElsewhere": 74,
+   "inlineQuery": false
+  },
+  "2013-dodge-grand-caravan": {
+   "parse": {
+    "errors": [],
+    "warnings": 0,
+    "unresolved": [],
+    "orphaned": [],
+    "statements": 87,
+    "incomplete": false
+   },
+   "groups": [
+    "ELECTRICAL SYSTEM",
+    "AIR BAGS",
+    "EQUIPMENT ADAPTIVE/MOBILITY"
+   ],
+   "covered": [
+    "ELECTRICAL SYSTEM",
+    "EQUIPMENT ADAPTIVE/MOBILITY",
+    "AIR BAGS"
+   ],
+   "uncovered": [],
+   "coverage": 1,
+   "steps": 13,
+   "stepsOk": 13,
+   "badSteps": [],
+   "inventedElsewhere": [],
+   "citedElsewhere": 63,
+   "inlineQuery": false
+  },
+  "2013-ford-escape": {
+   "parse": {
+    "errors": [],
+    "warnings": 0,
+    "unresolved": [],
+    "orphaned": [],
+    "statements": 98,
+    "incomplete": false
+   },
+   "groups": [
+    "POWER TRAIN",
+    "STRUCTURE",
+    "ELECTRICAL SYSTEM",
+    "LATCHES/LOCKS/LINKAGES",
+    "AIR BAGS",
+    "SEATS",
+    "ENGINE AND ENGINE COOLING",
+    "SERVICE BRAKES, HYDRAULIC",
+    "FUEL SYSTEM, GASOLINE",
+    "ENGINE",
+    "EQUIPMENT"
+   ],
+   "covered": [
+    "POWER TRAIN",
+    "STRUCTURE",
+    "LATCHES/LOCKS/LINKAGES",
+    "ELECTRICAL SYSTEM",
+    "AIR BAGS",
+    "SEATS",
+    "ENGINE AND ENGINE COOLING",
+    "FUEL SYSTEM, GASOLINE",
+    "SERVICE BRAKES, HYDRAULIC",
+    "ENGINE",
+    "EQUIPMENT"
+   ],
+   "uncovered": [],
+   "coverage": 1,
+   "steps": 14,
+   "stepsOk": 14,
+   "badSteps": [],
+   "inventedElsewhere": [],
+   "citedElsewhere": 78,
+   "inlineQuery": false
+  },
+  "2013-kia-sorento": {
+   "parse": {
+    "errors": [],
+    "warnings": 0,
+    "unresolved": [],
+    "orphaned": [],
+    "statements": 98,
+    "incomplete": false
+   },
+   "groups": [
+    "FUEL SYSTEM, GASOLINE",
+    "ENGINE",
+    "ENGINE AND ENGINE COOLING",
+    "POWER TRAIN",
+    "SERVICE BRAKES, HYDRAULIC"
+   ],
+   "covered": [
+    "FUEL SYSTEM, GASOLINE",
+    "ENGINE AND ENGINE COOLING",
+    "ENGINE",
+    "SERVICE BRAKES, HYDRAULIC",
+    "POWER TRAIN"
+   ],
+   "uncovered": [],
+   "coverage": 1,
+   "steps": 12,
+   "stepsOk": 12,
+   "badSteps": [],
+   "inventedElsewhere": [],
+   "citedElsewhere": 59,
+   "inlineQuery": false
+  },
+  "2013-nissan-leaf": {
+   "parse": {
+    "errors": [],
+    "warnings": 0,
+    "unresolved": [],
+    "orphaned": [],
+    "statements": 95,
+    "incomplete": false
+   },
+   "groups": [
+    "SERVICE BRAKES",
+    "ELECTRICAL SYSTEM",
+    "AIR BAGS",
+    "EQUIPMENT"
+   ],
+   "covered": [
+    "SERVICE BRAKES",
+    "EQUIPMENT",
+    "AIR BAGS",
+    "ELECTRICAL SYSTEM"
+   ],
+   "uncovered": [],
+   "coverage": 1,
+   "steps": 12,
+   "stepsOk": 12,
+   "badSteps": [],
+   "inventedElsewhere": [],
+   "citedElsewhere": 70,
+   "inlineQuery": false
+  },
+  "2014-honda-odyssey": {
+   "parse": {
+    "errors": [],
+    "warnings": 0,
+    "unresolved": [],
+    "orphaned": [],
+    "statements": 97,
+    "incomplete": false
+   },
+   "groups": [
+    "SEATS",
+    "AIR BAGS",
+    "FUEL SYSTEM, GASOLINE"
+   ],
+   "covered": [
+    "SEATS",
+    "AIR BAGS",
+    "FUEL SYSTEM, GASOLINE"
+   ],
+   "uncovered": [],
+   "coverage": 1,
+   "steps": 12,
+   "stepsOk": 12,
+   "badSteps": [],
+   "inventedElsewhere": [],
+   "citedElsewhere": 66,
+   "inlineQuery": false
+  },
+  "2014-jeep-grand-cherokee": {
+   "parse": {
+    "errors": [],
+    "warnings": 0,
+    "unresolved": [],
+    "orphaned": [],
+    "statements": 108,
+    "incomplete": false
+   },
+   "groups": [
+    "ENGINE AND ENGINE COOLING",
+    "ELECTRICAL SYSTEM",
+    "SERVICE BRAKES",
+    "EQUIPMENT",
+    "VEHICLE SPEED CONTROL",
+    "SEAT BELTS",
+    "POWER TRAIN",
+    "ELECTRONIC STABILITY CONTROL (ESC)",
+    "SERVICE BRAKES, HYDRAULIC",
+    "EXTERIOR LIGHTING",
+    "FUEL SYSTEM, DIESEL"
+   ],
+   "covered": [
+    "ENGINE AND ENGINE COOLING",
+    "EXTERIOR LIGHTING",
+    "SERVICE BRAKES",
+    "SERVICE BRAKES, HYDRAULIC",
+    "POWER TRAIN",
+    "FUEL SYSTEM, DIESEL",
+    "SEAT BELTS",
+    "ELECTRICAL SYSTEM",
+    "EQUIPMENT",
+    "ELECTRONIC STABILITY CONTROL (ESC)",
+    "VEHICLE SPEED CONTROL"
+   ],
+   "uncovered": [],
+   "coverage": 1,
+   "steps": 12,
+   "stepsOk": 12,
+   "badSteps": [],
+   "inventedElsewhere": [],
+   "citedElsewhere": 77,
+   "inlineQuery": false
+  },
+  "2014-ram-1500": {
+   "parse": {
+    "errors": [],
+    "warnings": 0,
+    "unresolved": [],
+    "orphaned": [],
+    "statements": 119,
+    "incomplete": false
+   },
+   "groups": [
+    "ENGINE AND ENGINE COOLING",
+    "LATCHES/LOCKS/LINKAGES",
+    "ELECTRICAL SYSTEM",
+    "POWER TRAIN",
+    "AIR BAGS",
+    "SEAT BELTS",
+    "EQUIPMENT",
+    "SUSPENSION",
+    "FUEL SYSTEM, DIESEL"
+   ],
+   "covered": [
+    "LATCHES/LOCKS/LINKAGES",
+    "SUSPENSION",
+    "FUEL SYSTEM, DIESEL",
+    "ELECTRICAL SYSTEM",
+    "AIR BAGS",
+    "SEAT BELTS",
+    "POWER TRAIN",
+    "ENGINE AND ENGINE COOLING",
+    "EQUIPMENT"
+   ],
+   "uncovered": [],
+   "coverage": 1,
+   "steps": 13,
+   "stepsOk": 13,
+   "badSteps": [],
+   "inventedElsewhere": [],
+   "citedElsewhere": 75,
+   "inlineQuery": false
+  },
+  "2014-toyota-camry": {
+   "parse": {
+    "errors": [],
+    "warnings": 0,
+    "unresolved": [],
+    "orphaned": [],
+    "statements": 79,
+    "incomplete": false
+   },
+   "groups": [
+    "SUSPENSION",
+    "FUEL SYSTEM, GASOLINE",
+    "VISIBILITY"
+   ],
+   "covered": [
+    "SUSPENSION",
+    "FUEL SYSTEM, GASOLINE",
+    "VISIBILITY"
+   ],
+   "uncovered": [],
+   "coverage": 1,
+   "steps": 10,
+   "stepsOk": 10,
+   "badSteps": [],
+   "inventedElsewhere": [],
+   "citedElsewhere": 39,
+   "inlineQuery": false
+  },
+  "2014-volkswagen-jetta": {
+   "parse": {
+    "errors": [],
+    "warnings": 0,
+    "unresolved": [],
+    "orphaned": [],
+    "statements": 99,
+    "incomplete": false
+   },
+   "groups": [
+    "ELECTRICAL SYSTEM",
+    "POWER TRAIN",
+    "AIR BAGS",
+    "FUEL SYSTEM, GASOLINE",
+    "SERVICE BRAKES, HYDRAULIC"
+   ],
+   "covered": [
+    "POWER TRAIN",
+    "FUEL SYSTEM, GASOLINE",
+    "SERVICE BRAKES, HYDRAULIC",
+    "ELECTRICAL SYSTEM",
+    "AIR BAGS"
+   ],
+   "uncovered": [],
+   "coverage": 1,
+   "steps": 13,
+   "stepsOk": 13,
+   "badSteps": [],
+   "inventedElsewhere": [],
+   "citedElsewhere": 57,
+   "inlineQuery": false
+  },
+  "2015-chevrolet-silverado-1500": {
+   "parse": {
+    "errors": [],
+    "warnings": 0,
+    "unresolved": [],
+    "orphaned": [],
+    "statements": 99,
+    "incomplete": false
+   },
+   "groups": [
+    "SERVICE BRAKES, HYDRAULIC",
+    "STEERING",
+    "SEAT BELTS",
+    "AIR BAGS"
+   ],
+   "covered": [
+    "SERVICE BRAKES, HYDRAULIC",
+    "STEERING",
+    "SEAT BELTS",
+    "AIR BAGS"
+   ],
+   "uncovered": [],
+   "coverage": 1,
+   "steps": 12,
+   "stepsOk": 12,
+   "badSteps": [],
+   "inventedElsewhere": [],
+   "citedElsewhere": 86,
+   "inlineQuery": false
+  },
+  "2015-honda-cr-v": {
+   "parse": {
+    "errors": [],
+    "warnings": 0,
+    "unresolved": [],
+    "orphaned": [],
+    "statements": 55,
+    "incomplete": false
+   },
+   "groups": [
+    "ENGINE",
+    "ENGINE AND ENGINE COOLING",
+    "FUEL SYSTEM, GASOLINE"
+   ],
+   "covered": [
+    "ENGINE AND ENGINE COOLING",
+    "FUEL SYSTEM, GASOLINE",
+    "ENGINE"
+   ],
+   "uncovered": [],
+   "coverage": 1,
+   "steps": 10,
+   "stepsOk": 10,
+   "badSteps": [],
+   "inventedElsewhere": [],
+   "citedElsewhere": 52,
+   "inlineQuery": false
+  },
+  "2015-subaru-outback": {
+   "parse": {
+    "errors": [],
+    "warnings": 0,
+    "unresolved": [],
+    "orphaned": [],
+    "statements": 71,
+    "incomplete": false
+   },
+   "groups": [
+    "ELECTRONIC STABILITY CONTROL (ESC)",
+    "TRAILER HITCHES",
+    "POWER TRAIN",
+    "STEERING",
+    "FORWARD COLLISION AVOIDANCE"
+   ],
+   "covered": [
+    "TRAILER HITCHES",
+    "ELECTRONIC STABILITY CONTROL (ESC)",
+    "POWER TRAIN",
+    "STEERING",
+    "FORWARD COLLISION AVOIDANCE"
+   ],
+   "uncovered": [],
+   "coverage": 1,
+   "steps": 12,
+   "stepsOk": 12,
+   "badSteps": [],
+   "inventedElsewhere": [],
+   "citedElsewhere": 73,
+   "inlineQuery": false
+  },
+  "2015-toyota-rav4": {
+   "parse": {
+    "errors": [],
+    "warnings": 0,
+    "unresolved": [],
+    "orphaned": [],
+    "statements": 88,
+    "incomplete": false
+   },
+   "groups": [
+    "EQUIPMENT",
+    "TRAILER HITCHES",
+    "STEERING",
+    "ELECTRICAL SYSTEM"
+   ],
+   "covered": [
+    "ELECTRICAL SYSTEM",
+    "TRAILER HITCHES",
+    "EQUIPMENT",
+    "STEERING"
+   ],
+   "uncovered": [],
+   "coverage": 1,
+   "steps": 10,
+   "stepsOk": 10,
+   "badSteps": [],
+   "inventedElsewhere": [],
+   "citedElsewhere": 50,
+   "inlineQuery": false
+  },
+  "2016-honda-civic": {
+   "parse": {
+    "errors": [],
+    "warnings": 0,
+    "unresolved": [],
+    "orphaned": [],
+    "statements": 90,
+    "incomplete": false
+   },
+   "groups": [
+    "EXTERIOR LIGHTING",
+    "PARKING BRAKE",
+    "ENGINE AND ENGINE COOLING",
+    "FUEL SYSTEM, GASOLINE",
+    "AIR BAGS"
+   ],
+   "covered": [
+    "EXTERIOR LIGHTING",
+    "ENGINE AND ENGINE COOLING",
+    "PARKING BRAKE",
+    "AIR BAGS",
+    "FUEL SYSTEM, GASOLINE"
+   ],
+   "uncovered": [],
+   "coverage": 1,
+   "steps": 13,
+   "stepsOk": 13,
+   "badSteps": [],
+   "inventedElsewhere": [],
+   "citedElsewhere": 62,
+   "inlineQuery": false
+  },
+  "2016-mazda-cx-5": {
+   "parse": {
+    "errors": [],
+    "warnings": 0,
+    "unresolved": [],
+    "orphaned": [],
+    "statements": 89,
+    "incomplete": false
+   },
+   "groups": [
+    "STRUCTURE",
+    "STEERING",
+    "FUEL SYSTEM, GASOLINE",
+    "VISIBILITY",
+    "EXTERIOR LIGHTING"
+   ],
+   "covered": [
+    "EXTERIOR LIGHTING",
+    "STRUCTURE",
+    "STEERING",
+    "FUEL SYSTEM, GASOLINE",
+    "VISIBILITY"
+   ],
+   "uncovered": [],
+   "coverage": 1,
+   "steps": 11,
+   "stepsOk": 11,
+   "badSteps": [],
+   "inventedElsewhere": [],
+   "citedElsewhere": 55,
+   "inlineQuery": false
+  },
+  "2017-chevrolet-bolt-ev": {
+   "parse": {
+    "errors": [],
+    "warnings": 0,
+    "unresolved": [],
+    "orphaned": [],
+    "statements": 83,
+    "incomplete": false
+   },
+   "groups": [
+    "ELECTRICAL SYSTEM",
+    "STRUCTURE"
+   ],
+   "covered": [
+    "ELECTRICAL SYSTEM",
+    "STRUCTURE"
+   ],
+   "uncovered": [],
+   "coverage": 1,
+   "steps": 10,
+   "stepsOk": 7,
+   "badSteps": [
+    {
+     "name": "s4",
+     "title": "Ask for proof the battery fire recall was done",
+     "zone": "battery",
+     "recall": "21V560000",
+     "recallReal": true,
+     "odi": [
+      "11780286"
+     ],
+     "realOdi": 1,
+     "fakeOdi": [],
+     "ok": false,
+     "consistent": true
+    },
+    {
+     "name": "s5",
+     "title": "Check the B-pillar trim and carpet behind the front seats",
+     "zone": "rear",
+     "recall": "22V930000",
+     "recallReal": true,
+     "odi": [
+      "11773587"
+     ],
+     "realOdi": 1,
+     "fakeOdi": [],
+     "ok": false,
+     "consistent": false
+    },
+    {
+     "name": "s6",
+     "title": "Check the blind spot light and the brake grab",
+     "zone": "right",
+     "recall": null,
+     "recallReal": null,
+     "odi": [
+      "11485170",
+      "11466631"
+     ],
+     "realOdi": 2,
+     "fakeOdi": [],
+     "ok": false,
+     "consistent": true
+    }
+   ],
+   "inventedElsewhere": [],
+   "citedElsewhere": 36,
+   "inlineQuery": false
+  },
+  "2018-tesla-model-3": {
+   "parse": {
+    "errors": [],
+    "warnings": 0,
+    "unresolved": [],
+    "orphaned": [],
+    "statements": 92,
+    "incomplete": false
+   },
+   "groups": [
+    "ELECTRICAL SYSTEM",
+    "SEAT BELTS",
+    "FORWARD COLLISION AVOIDANCE",
+    "BACK OVER PREVENTION",
+    "VISIBILITY",
+    "STEERING",
+    "SUSPENSION",
+    "TIRES",
+    "EXTERIOR LIGHTING"
+   ],
+   "covered": [
+    "ELECTRICAL SYSTEM",
+    "SUSPENSION",
+    "TIRES",
+    "EXTERIOR LIGHTING",
+    "VISIBILITY",
+    "FORWARD COLLISION AVOIDANCE",
+    "SEAT BELTS",
+    "STEERING"
+   ],
+   "uncovered": [
+    "BACK OVER PREVENTION"
+   ],
+   "coverage": 0.8888888888888888,
+   "steps": 12,
+   "stepsOk": 12,
+   "badSteps": [],
+   "inventedElsewhere": [],
+   "citedElsewhere": 70,
+   "inlineQuery": false
+  }
+ }
+}

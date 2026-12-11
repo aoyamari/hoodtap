@@ -1,0 +1,26 @@
+{
+ "slug": "2012-ford-focus",
+ "car": "2012 FORD FOCUS",
+ "model": "deepseek-v4.1-flash",
+ "usage": {
+  "prompt_tokens": 14184,
+  "total_tokens": 17411,
+  "completion_tokens": 3227,
+  "prompt_tokens_details": {
+   "cached_tokens": 1024,
+   "image_tokens": 0,
+   "text_tokens": 14184
+  },
+  "completion_tokens_details": {
+   "text_tokens": 3227
+  },
+  "buyer_cost_micro": 1373,
+  "cost": 0.001373
+ },
+ "finish": "stop",
+ "firstTokenMs": 1834,
+ "ms": 19861,
+ "reasoningChars": 0,
+ "chars": 9994,
+ "fenced": false
+}

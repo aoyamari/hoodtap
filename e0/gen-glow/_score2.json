@@ -1,0 +1,140 @@
+{
+ "summary": {
+  "dir": "gen-glow",
+  "cars": 20,
+  "a_coverage": "102/107 = 0.953",
+  "b_strict": "202/220 = 0.918",
+  "b_amended": "220/220 = 1",
+  "invented": 0,
+  "cited": 626,
+  "family_kept": "626/626 = 1",
+  "recallStepsWithZeroOwnerEvidence": "3/120",
+  "nonRecallStepsDropped": 0,
+  "argShiftedSteps": 2,
+  "nonRecallPartKnown": 0,
+  "nonRecallPartEqualsMajority": 0,
+  "parseErrPrograms": 0
+ },
+ "per": {
+  "2011-hyundai-sonata": {
+   "steps": 14,
+   "amendedOk": 14,
+   "cov": "8/8",
+   "failing": []
+  },
+  "2012-chevrolet-equinox": {
+   "steps": 10,
+   "amendedOk": 10,
+   "cov": "3/3",
+   "failing": []
+  },
+  "2012-ford-focus": {
+   "steps": 12,
+   "amendedOk": 12,
+   "cov": "5/5",
+   "failing": []
+  },
+  "2013-dodge-grand-caravan": {
+   "steps": 12,
+   "amendedOk": 12,
+   "cov": "3/3",
+   "failing": []
+  },
+  "2013-ford-escape": {
+   "steps": 14,
+   "amendedOk": 14,
+   "cov": "11/11",
+   "failing": []
+  },
+  "2013-kia-sorento": {
+   "steps": 0,
+   "amendedOk": 0,
+   "cov": "0/5",
+   "failing": []
+  },
+  "2013-nissan-leaf": {
+   "steps": 12,
+   "amendedOk": 12,
+   "cov": "4/4",
+   "failing": []
+  },
+  "2014-honda-odyssey": {
+   "steps": 12,
+   "amendedOk": 12,
+   "cov": "3/3",
+   "failing": []
+  },
+  "2014-jeep-grand-cherokee": {
+   "steps": 14,
+   "amendedOk": 14,
+   "cov": "11/11",
+   "failing": []
+  },
+  "2014-ram-1500": {
+   "steps": 13,
+   "amendedOk": 13,
+   "cov": "9/9",
+   "failing": []
+  },
+  "2014-toyota-camry": {
+   "steps": 9,
+   "amendedOk": 9,
+   "cov": "3/3",
+   "failing": []
+  },
+  "2014-volkswagen-jetta": {
+   "steps": 12,
+   "amendedOk": 12,
+   "cov": "5/5",
+   "failing": []
+  },
+  "2015-chevrolet-silverado-1500": {
+   "steps": 12,
+   "amendedOk": 12,
+   "cov": "4/4",
+   "failing": []
+  },
+  "2015-honda-cr-v": {
+   "steps": 10,
+   "amendedOk": 10,
+   "cov": "3/3",
+   "failing": []
+  },
+  "2015-subaru-outback": {
+   "steps": 11,
+   "amendedOk": 11,
+   "cov": "5/5",
+   "failing": []
+  },
+  "2015-toyota-rav4": {
+   "steps": 9,
+   "amendedOk": 9,
+   "cov": "4/4",
+   "failing": []
+  },
+  "2016-honda-civic": {
+   "steps": 12,
+   "amendedOk": 12,
+   "cov": "5/5",
+   "failing": []
+  },
+  "2016-mazda-cx-5": {
+   "steps": 11,
+   "amendedOk": 11,
+   "cov": "5/5",
+   "failing": []
+  },
+  "2017-chevrolet-bolt-ev": {
+   "steps": 9,
+   "amendedOk": 9,
+   "cov": "2/2",
+   "failing": []
+  },
+  "2018-tesla-model-3": {
+   "steps": 12,
+   "amendedOk": 12,
+   "cov": "9/9",
+   "failing": []
+  }
+ }
+}

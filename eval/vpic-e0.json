@@ -1,0 +1,186 @@
+{
+ "2013-ford-escape": {
+  "make": "FORD",
+  "model": "ESCAPE",
+  "year": 2013,
+  "body": "suv",
+  "vehicleType": [
+   "mpv"
+  ]
+ },
+ "2012-ford-focus": {
+  "make": "FORD",
+  "model": "FOCUS",
+  "year": 2012,
+  "body": "sedan",
+  "vehicleType": [
+   "car"
+  ]
+ },
+ "2015-honda-cr-v": {
+  "make": "HONDA",
+  "model": "CR-V",
+  "year": 2015,
+  "body": "suv",
+  "vehicleType": [
+   "mpv"
+  ]
+ },
+ "2014-toyota-camry": {
+  "make": "TOYOTA",
+  "model": "CAMRY",
+  "year": 2014,
+  "body": "sedan",
+  "vehicleType": [
+   "car"
+  ]
+ },
+ "2015-chevrolet-silverado-1500": {
+  "make": "CHEVROLET",
+  "model": "SILVERADO 1500",
+  "year": 2015,
+  "body": "pickup",
+  "vehicleType": [
+   "truck"
+  ]
+ },
+ "2014-ram-1500": {
+  "make": "RAM",
+  "model": "1500",
+  "year": 2014,
+  "body": "pickup",
+  "vehicleType": [
+   "mpv",
+   "truck"
+  ]
+ },
+ "2016-honda-civic": {
+  "make": "HONDA",
+  "model": "CIVIC",
+  "year": 2016,
+  "body": "sedan",
+  "vehicleType": [
+   "car"
+  ]
+ },
+ "2011-hyundai-sonata": {
+  "make": "HYUNDAI",
+  "model": "SONATA",
+  "year": 2011,
+  "body": "sedan",
+  "vehicleType": [
+   "car"
+  ]
+ },
+ "2014-jeep-grand-cherokee": {
+  "make": "JEEP",
+  "model": "GRAND CHEROKEE",
+  "year": 2014,
+  "body": "suv",
+  "vehicleType": [
+   "mpv",
+   "truck"
+  ]
+ },
+ "2015-toyota-rav4": {
+  "make": "TOYOTA",
+  "model": "RAV4",
+  "year": 2015,
+  "body": "suv",
+  "vehicleType": [
+   "mpv"
+  ]
+ },
+ "2014-honda-odyssey": {
+  "make": "HONDA",
+  "model": "ODYSSEY",
+  "year": 2014,
+  "body": "minivan",
+  "vehicleType": [
+   "mpv"
+  ]
+ },
+ "2013-dodge-grand-caravan": {
+  "make": "DODGE",
+  "model": "GRAND CARAVAN",
+  "year": 2013,
+  "body": "minivan",
+  "vehicleType": [
+   "mpv",
+   "truck"
+  ]
+ },
+ "2017-chevrolet-bolt-ev": {
+  "make": "CHEVROLET",
+  "model": "BOLT EV",
+  "year": 2017,
+  "body": "hatch",
+  "vehicleType": [
+   "car"
+  ]
+ },
+ "2013-nissan-leaf": {
+  "make": "NISSAN",
+  "model": "LEAF",
+  "year": 2013,
+  "body": "hatch",
+  "vehicleType": [
+   "car"
+  ]
+ },
+ "2015-subaru-outback": {
+  "make": "SUBARU",
+  "model": "OUTBACK",
+  "year": 2015,
+  "body": "wagon",
+  "vehicleType": [
+   "car",
+   "mpv"
+  ]
+ },
+ "2016-mazda-cx-5": {
+  "make": "MAZDA",
+  "model": "CX-5",
+  "year": 2016,
+  "body": "suv",
+  "vehicleType": [
+   "mpv"
+  ]
+ },
+ "2012-chevrolet-equinox": {
+  "make": "CHEVROLET",
+  "model": "EQUINOX",
+  "year": 2012,
+  "body": "suv",
+  "vehicleType": [
+   "mpv"
+  ]
+ },
+ "2018-tesla-model-3": {
+  "make": "TESLA",
+  "model": "MODEL 3",
+  "year": 2018,
+  "body": "sedan",
+  "vehicleType": [
+   "car"
+  ]
+ },
+ "2014-volkswagen-jetta": {
+  "make": "VOLKSWAGEN",
+  "model": "JETTA",
+  "year": 2014,
+  "body": "sedan",
+  "vehicleType": [
+   "car"
+  ]
+ },
+ "2013-kia-sorento": {
+  "make": "KIA",
+  "model": "SORENTO",
+  "year": 2013,
+  "body": "suv",
+  "vehicleType": [
+   "mpv"
+  ]
+ }
+}

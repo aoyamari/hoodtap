@@ -1,0 +1,103 @@
+root = App("2016 Honda Civic", bar, body)
+$screen = "scan"
+$zone = "STEERING"
+$mph = 45
+$asking = 0
+$s1 = null
+$s2 = null
+$s3 = null
+$s4 = null
+$s5 = null
+$s6 = null
+$s7 = null
+$s8 = null
+$s9 = null
+$s10 = null
+$s11 = null
+$s12 = null
+$s13 = null
+$s14 = null
+bar = PhaseBar("screen", [PhaseTab("scan", "Scan"), PhaseTab("outside", "Walk around"), PhaseTab("inside", "Cabin & engine"), PhaseTab("drive", "Test drive"), PhaseTab("deal", "Deal")], $screen)
+body = $screen == "scan" ? scanPhase : ($screen == "outside" ? outsidePhase : ($screen == "inside" ? insidePhase : ($screen == "drive" ? drivePhase : dealPhase)))
+
+zoneComplaints = Query("complaints_by_component", {component: $zone}, {total: 0, rows: []})
+recallData = Query("recalls", {}, {rows: []})
+
+scanSummary = ScanSummary(1086, 5, 36, 4, 16)
+hotSteering = HotZone("front", 0.41, "Steering", 447, @Set($zone, "STEERING"))
+hotElectrical = HotZone("dash", 0.11, "Electrical", 121, @Set($zone, "ELECTRICAL SYSTEM"))
+hotEngine = HotZone("engine", 0.09, "Engine", 101, @Set($zone, "ENGINE"))
+hotBrakes = HotZone("wheels", 0.09, "Brakes", 96, @Set($zone, "BRAKES"))
+hotVisibility = HotZone("roof", 0.06, "Glass & wipers", 67, @Set($zone, "VISIBILITY"))
+hotStructure = HotZone("rear", 0.04, "Body", 48, @Set($zone, "STRUCTURE"))
+thermal = CarThermal("sedan", [hotSteering, hotElectrical, hotEngine, hotBrakes, hotVisibility, hotStructure])
+recall1 = RecallTag("16V526000", "rear", "Side marker light circuit may fail", "Dealer replaces the taillight assembly.")
+recall2 = RecallTag("16V725000", "wheels", "Electric parking brake may not engage", "Dealer updates the parking brake software.")
+recall3 = RecallTag("16V074000", "engine", "Piston circlip may be missing on 2.0L engines", "Dealer inspects and repairs the engine.")
+recall4 = RecallTag("23V858000", "underbody", "Fuel pump can fail and stall the engine", "Dealer replaces the fuel pump.")
+recall5 = RecallTag("26V332000", "cabin", "Front passenger air bag sensor may misclassify", "Dealer replaces the occupant sensor.")
+zoneList = ComplaintList(zoneComplaints.rows)
+scanNote = Note("Tap a hot spot on the car to read what owners reported there. Steering is by far the biggest complaint family on this year.", "info")
+scanNext = GoButton("Start the walk-around", @Set($screen, "outside"))
+scanPhase = Phase("Scan", "Start with the numbers, then tap the hot spots.", [scanSummary, thermal, recall1, recall2, recall3, recall4, recall5, zoneList, scanNote, scanNext])
+
+s1 = InspectionStep("s1", "rear", "Side marker and taillight check", "Have someone work the light switch while you watch both rear corners. Look for a dead side marker or condensation inside the lens.", ["10936316", "11536240", "11468398"], "16V526000", "medium", $s1)
+s2 = InspectionStep("s2", "wheels", "Parking brake hold test", "On a slight slope, stop, shift to neutral, set the electric parking brake and take your foot off the brake. The car must not creep.", ["11330744", "11312166", "10930279", "10939630"], "16V725000", "high", $s2)
+s3 = InspectionStep("s3", "front", "Steering stick and notch check", "On a quiet straight road at low speed, make small corrections. The wheel should move smoothly, not stick then jump.", ["11762806", "11761689", "11758977", "11545002", "11196054", "11073532"], null, "high", $s3)
+s4 = InspectionStep("s4", "roof", "Sunroof glass inspection", "Look closely at the sunroof glass for chips, star cracks or a replaced panel. Ask whether it has ever popped.", ["11682010", "11309827", "11160746", "11066807", "11020571"], null, "medium", $s4)
+s5 = InspectionStep("s5", "front", "Brake pedal and stop test", "From about 30 mph in an empty lot, brake firmly. The pedal should stay firm and the car should stop straight.", ["11265943", "11141703", "11580533", "11366753"], null, "high", $s5)
+s6 = InspectionStep("s6", "underbody", "Tire and wheel condition", "Check all four tires for bulges, mismatched brands and tread depth, and look for loose or missing lug nuts.", ["10887725", "10926853", "11698436"], null, "medium", $s6)
+s7 = InspectionStep("s7", "engine", "Cold start and idle listen", "Start the engine from cold with the hood open. Listen for a rattle or knock at idle and watch for smoke.", ["10888977", "10918734", "11323526", "11557171"], "16V074000", "high", $s7)
+s8 = InspectionStep("s8", "underbody", "Fuel pump and stall history", "Ask for service records on the fuel pump. During the drive, note any hesitation, limp mode or sudden loss of power.", ["11752350", "11277822", "11535497", "10918734"], "23V858000", "high", $s8)
+s9 = InspectionStep("s9", "cabin", "Passenger seat air bag sensor", "Sit in the passenger seat with the ignition on. The passenger air bag indicator should read ON for an adult, not OFF.", ["11386747", "11105361", "10984803", "10928762"], "26V332000", "high", $s9)
+s10 = InspectionStep("s10", "dash", "Warning light sweep at key-on", "Turn the key to on without starting. Every lamp should light briefly then go out. Any lamp that stays on is a flag.", ["11733704", "11518128", "11580533"], null, "medium", $s10)
+s11 = InspectionStep("s11", "engine", "Coolant and radiator check", "With the engine cold, check the coolant level and look for crusty residue or a sweet smell around the radiator.", ["11624575", "11733704"], null, "medium", $s11)
+s12 = InspectionStep("s12", "dash", "Electrical and push-start behavior", "Start and shut off the car several times. Confirm the push button shuts the engine down cleanly and the dash behaves.", ["11429316", "10853197", "11733704"], null, "medium", $s12)
+s13 = InspectionStep("s13", "front", "Steering column and tie rod play", "With the car off, rock the steering wheel gently and listen for clunks. Look at the front tires for uneven wear.", ["11545002", "11698436", "11779832"], null, "medium", $s13)
+s14 = InspectionStep("s14", "hood", "Underhood fluid and belt check", "Open the hood and check belts, hoses and fluid levels. Look for fresh oil or coolant trails on the engine cover.", ["10853197", "11624575", "11323526"], null, "low", $s14)
+
+lampCheckEngine = DashLamp("check_engine", "Check engine", ["11733704", "11518128", "11481236"], false)
+lampBrake = DashLamp("brake", "Brake system", ["11580533", "11265943", "11141703"], false)
+lampStability = DashLamp("stability", "Vehicle stability assist", ["11580533", "11265943"], false)
+lampPowerSteering = DashLamp("power_steering", "Power steering", ["11733704", "11545002"], false)
+lampAirbag = DashLamp("airbag", "Air bag", ["11386747", "11105361"], false)
+lampTemperature = DashLamp("temperature", "Temperature", ["11733704", "11624575"], false)
+insideNote = Note("Set each check to pass, fail or skip. A fail on a high-severity check feeds the walk-away stamp on the deal screen.", "warn")
+outsideNext = GoButton("Next: cabin & engine", @Set($screen, "inside"))
+insideNext = GoButton("Next: test drive", @Set($screen, "drive"))
+
+outsidePhase = Phase("Walk around", "Do these with the engine off, at the seller's lot.", [s1, s2, s3, s4, s5, s6, outsideNext])
+insidePhase = Phase("Cabin & engine", "Start the car, watch the dash, then open the hood.", [s7, s8, s9, s10, s11, s12, s13, s14, lampCheckEngine, lampBrake, lampStability, lampPowerSteering, lampAirbag, lampTemperature, insideNote, insideNext])
+
+speed = SpeedScrub("mph", 90, $mph)
+band1 = SymptomBand(10, 15, "Loss of power, car drops to a crawl", ["11277822", "11481236", "11518128"], $mph)
+band2 = SymptomBand(30, 50, "Steering sticks then jumps, over-correction", ["11762806", "11761689", "11758977"], $mph)
+band3 = SymptomBand(45, 60, "Sunroof glass pops or explodes", ["11682010", "11160746", "11020571"], $mph)
+band4 = SymptomBand(55, 80, "Sudden deceleration or stall at highway speed", ["10918734", "11535497", "11518128"], $mph)
+band5 = SymptomBand(60, 80, "Steering locks or sticks on the interstate", ["11073532", "11545002", "11196054"], $mph)
+driveNote = Note("Drag the needle. Bands light up where owners reported the symptom happening.", "info")
+driveNext = GoButton("Next: the deal", @Set($screen, "drive"))
+
+levRecall1 = Leverage("Open recall: side marker light", "16V526000", "recall", true)
+levRecall2 = Leverage("Open recall: parking brake may not engage", "16V725000", "recall", true)
+levRecall3 = Leverage("Open recall: piston circlip on 2.0L", "16V074000", "recall", true)
+levRecall4 = Leverage("Open recall: fuel pump can stall the engine", "23V858000", "recall", true)
+levRecall5 = Leverage("Open recall: passenger air bag sensor", "26V332000", "recall", true)
+levSteering = Leverage("Steering sticks and jumps", "11762806", "pattern", true)
+levBrakes = Leverage("Brake pedal went soft", "11265943", "failed_check", $s5 == "fail")
+levPark = Leverage("Parking brake did not hold", "11330744", "failed_check", $s2 == "fail")
+levSteerCheck = Leverage("Steering notch felt on the test drive", "11761689", "failed_check", $s3 == "fail")
+levEngine = Leverage("Cold start rattle or knock", "10888977", "failed_check", $s7 == "fail")
+levAirbag = Leverage("Passenger air bag sensor check failed", "11386747", "failed_check", $s9 == "fail")
+offer = OfferMeter("asking", [levRecall1, levRecall2, levRecall3, levRecall4, levRecall5, levSteering, levBrakes, levPark, levSteerCheck, levEngine, levAirbag], $asking)
+rule1 = WalkAwayRule("Parking brake will not hold the car on a slope", ["16V725000", "11330744", "11312166"])
+rule2 = WalkAwayRule("Steering sticks or locks while driving", ["11762806", "11196054", "11545002"])
+rule3 = WalkAwayRule("Brake pedal goes to the floor or the car will not stop", ["11265943", "11141703"])
+rule4 = WalkAwayRule("Engine rattles or knocks from cold start", ["16V074000", "10888977"])
+rule5 = WalkAwayRule("Passenger air bag sensor reads OFF for an adult", ["26V332000", "11386747"])
+stamp = WalkAwayStamp($s2 == "fail" || $s3 == "fail" || $s5 == "fail" || $s7 == "fail" || $s9 == "fail", [rule1, rule2, rule3, rule4, rule5])
+dealNote = Note("Recalls are free to have done at a Honda dealer. Use them as leverage, not as a reason the car is fine.", "warn")
+garageBtn = GoButton("Saved cars", @Navigate("garage"))
+dealPhase = Phase("Deal", "Type the asking price, then read the leverage list.", [offer, stamp, dealNote, garageBtn])
+
+drivePhase = Phase("Test drive", "Scrub the speed to the range where owners reported trouble.", [speed, band1, band2, band3, band4, band5, driveNote, driveNext])

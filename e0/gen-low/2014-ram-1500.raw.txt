@@ -1,0 +1,126 @@
+root = App("2014 Ram 1500", bar, body)
+
+$screen = "scan"
+$zone = "STEERING"
+$mph = 0
+$asking = 0
+$s1 = null
+$s2 = null
+$s3 = null
+$s4 = null
+$s5 = null
+$s6 = null
+$s7 = null
+$s8 = null
+$s9 = null
+$s10 = null
+$s11 = null
+$s12 = null
+$s13 = null
+$s14 = null
+
+zoneComplaints = Query("complaints_by_component", {component: $zone}, {total: 0, rows: []})
+
+bar = PhaseBar("screen", [PhaseTab("scan", "Scan"), PhaseTab("outside", "Walk around"), PhaseTab("inside", "Cabin & engine"), PhaseTab("drive", "Test drive"), PhaseTab("deal", "Deal")], $screen)
+
+body = $screen == "scan" ? scanPhase : ($screen == "outside" ? outsidePhase : ($screen == "inside" ? insidePhase : ($screen == "drive" ? drivePhase : dealPhase)))
+
+scanPhase = Phase("Scan", "What owners reported for this year of Ram 1500. Tap a hot spot to read the complaints behind it.", scanChildren)
+scanChildren = [scanSummary, carThermal, scanNote, zoneComplaintList, scanNext]
+scanSummary = ScanSummary(1793, 17, 99, 24, 88)
+carThermal = CarThermal("pickup", [hz1, hz2, hz3, hz4, hz5, hz6, hz7, hz8, hz9, hz10])
+scanNote = Note("Numbers are NHTSA complaints and recalls filed for the 2014 Ram 1500. They are not a verdict on this particular truck — use them to decide what to check below.", "info")
+zoneComplaintList = ComplaintList(zoneComplaints.rows)
+scanNext = GoButton("Start the walk-around", @Set($screen, "outside"))
+
+hz1 = HotZone("front", 0.29, "Steering", 516, @Set($zone, "STEERING"))
+hz2 = HotZone("engine", 0.19, "Engine", 348, @Set($zone, "ENGINE"))
+hz3 = HotZone("underbody", 0.16, "Fuel system", 279, @Set($zone, "FUEL"))
+hz4 = HotZone("battery", 0.14, "Electrical", 247, @Set($zone, "ELECTRICAL SYSTEM"))
+hz5 = HotZone("rear", 0.11, "Power train", 193, @Set($zone, "POWER TRAIN"))
+hz6 = HotZone("wheels", 0.10, "Brakes", 186, @Set($zone, "BRAKES"))
+hz7 = HotZone("cabin", 0.07, "Air bags", 126, @Set($zone, "AIR BAGS"))
+hz8 = HotZone("left", 0.06, "Suspension", 111, @Set($zone, "SUSPENSION"))
+hz9 = HotZone("hood", 0.05, "Speed control", 90, @Set($zone, "VEHICLE SPEED CONTROL"))
+hz10 = HotZone("right", 0.02, "Structure", 42, @Set($zone, "STRUCTURE"))
+
+rt1 = RecallTag("19V757000", "engine", "Diesel EGR cooler can crack and feed coolant into the intake — fire risk", "Dealer updates the EGR system")
+rt2 = RecallTag("23V411000", "engine", "Diesel crankshaft tone wheel may delaminate and stall the engine", "Dealer replaces the tone wheel")
+rt3 = RecallTag("20V475000", "engine", "Same tone wheel stall on the 3.0L diesel", "Dealer replaces the tone wheel")
+rt4 = RecallTag("22V406000", "underbody", "Diesel high-pressure fuel pump can shed debris and cut drive power", "Dealer replaces the fuel pump")
+rt5 = RecallTag("15V517000", "battery", "Battery harness can rub through on the engine mount bracket — stall and fire risk", "Dealer reroutes and secures the harness")
+rt6 = RecallTag("18V332000", "dash", "Cruise control may not cancel and wiring fault", "Dealer updates the software and wiring")
+rt7 = RecallTag("13V486000", "dash", "Instrument cluster warning lights may fail to light", "Dealer repairs the cluster")
+rt8 = RecallTag("15V461000", "dash", "Radio software can be remotely modified and control vehicle systems", "Dealer installs the software update")
+rt9 = RecallTag("17V821000", "dash", "Column shifter can be moved out of Park without the brake or key", "Dealer adds the shift interlock")
+rt10 = RecallTag("14V161000", "underbody", "Transmission case may have been machined wrong so Park does not hold", "Dealer inspects and replaces the case")
+rt11 = RecallTag("14V392000", "left", "Rear shock weld can fail and the shock may detach", "Dealer replaces the rear shocks")
+rt12 = RecallTag("17V302000", "dash", "Roll-rate sensor fault can disable the side curtain air bags and belt pretensioners", "Dealer updates the sensor software")
+rt13 = RecallTag("15V459000", "dash", "Steering-wheel wiring can chafe and set off the driver's front air bag", "Dealer adds a protective sleeve and reroutes the wiring")
+rt14 = RecallTag("15V534000", "cabin", "Side curtain air bag may not overlap the C-pillar on Quad Cab trucks", "Dealer replaces the curtain air bag")
+rt15 = RecallTag("15V460000", "cabin", "Side impact sensors may be over-sensitive and fire the side air bags", "Dealer recalibrates or replaces the sensors")
+rt16 = RecallTag("19V347000", "rear", "Power tailgate can open while driving and spill cargo", "Dealer updates the tailgate latch software")
+rt17 = RecallTag("16E041000", "cabin", "Mopar canvas seat covers can block the seat side air bag", "Dealer removes or replaces the seat covers")
+
+outsidePhase = Phase("Walk around", "Do these checks at the seller's lot with the truck cold. Tap pass, fail or skip on each.", outsideChildren)
+outsideChildren = [outsideNote, Row([s1, s2, s3]), Row([s4, s5, s6]), s7, outsideNext]
+outsideNote = Note("Open the tailgate, look under the rear bumper and check the engine bay with a torch. Anything that feels wrong now is cheaper to argue about before you pay.", "warn")
+outsideNext = GoButton("Next: cabin and engine", @Set($screen, "inside"))
+
+s1 = InspectionStep("s1", "rear", "Tailgate latch holds closed", "Open and shut the tailgate hard several times with the key fob locked and unlocked. It should latch every time and the dash should never show 'gate open'.", ["11133262", "11365711", "11282702"], "19V347000", "medium", $s1)
+s2 = InspectionStep("s2", "left", "Rear shocks still welded and dry", "Look at both rear shocks where they mount. No fresh weld seams, no oil running down the shock body, no clunk when you bounce the rear bumper.", ["11102124", "11537106", "11466853"], "14V392000", "medium", $s2)
+s3 = InspectionStep("s3", "underbody", "No raw fuel smell or wet fuel lines", "Sniff around the rear wheel wells and under the bed after the truck has run two minutes. Fuel lines and the pump area should be bone dry.", ["11245681", "11675297", "11207644"], "22V406000", "high", $s3)
+s4 = InspectionStep("s4", "engine", "EGR cooler area clean, coolant level steady", "With the engine cold, look at the coolant bottle and around the EGR cooler for crusted coolant or soot. Ask if 19V757000 has been done.", ["11639854", "11421784", "11288212"], "19V757000", "high", $s4)
+s5 = InspectionStep("s5", "battery", "Battery harness clear of the engine mount", "Follow the positive cable from the battery down past the right engine mount. No rubbed insulation, no shiny copper, no zip-tied patch job.", ["11088959", "11283189", "11630739"], "15V517000", "high", $s5)
+s6 = InspectionStep("s6", "dash", "Shifter only leaves Park with the brake", "Key out, then key in and engine off. Try to pull the column shifter out of Park without touching the brake. It must not move.", ["10940067", "11323430", "11012666"], "17V821000", "high", $s6)
+s7 = InspectionStep("s7", "front", "Steering feels connected, no dead spots", "Engine running, parked. Turn the wheel lock to lock slowly and listen. Then rock it gently — there should be no clunk, no free play, no sudden heavy spot.", ["11686887", "11660640", "10806289"], null, "high", $s7)
+
+insidePhase = Phase("Cabin & engine", "Key on, engine idling. Watch the dash and try every control.", insideChildren)
+insideChildren = [insideNote, Row([s8, s9, s10]), Row([s11, s12]), Row([s13, s14]), dashLampStrip, insideNext]
+insideNote = Note("Sit in the driver's seat, key to run without starting, and watch the cluster. Every lamp below should light briefly and then go out.", "warn")
+dashLampStrip = Row([lamp1, lamp2, lamp3, lamp4, lamp5])
+insideNext = GoButton("Next: test drive", @Set($screen, "drive"))
+
+s8 = InspectionStep("s8", "dash", "Air bag lamp behaves and no stored fault", "Key on: the air bag lamp should come on then go out. If it stays on or never lights, the roll-rate fault behind 17V302000 may still be open.", ["11550148", "11532675", "11440837"], "17V302000", "high", $s8)
+s9 = InspectionStep("s9", "cabin", "Every seat belt latches and retracts", "Pull each belt out fast — it should lock. Click every buckle, then let it retract fully. Check the rear belts too.", ["11006634", "11001353", "10850799"], "15V460000", "high", $s9)
+s10 = InspectionStep("s10", "dash", "Cluster lights all come on with the key", "Key to run with the engine off. You should see the warning lights sweep on. Dead spots in that sweep are the 13V486000 problem.", ["11301995", "11088959", "11675297"], "13V486000", "medium", $s10)
+s11 = InspectionStep("s11", "dash", "Radio and Uconnect software version", "Open Settings on the touchscreen and read out the software version. Ask the seller to show a dealer invoice for 15V461000.", ["10886123", "10875575", "10874340"], "15V461000", "low", $s11)
+s12 = InspectionStep("s12", "dash", "Horn pad and steering wheel wiring", "Press the horn at both edges of the pad. No crackle, no flicker of the air bag lamp. Look for a chafed wire where the wheel turns.", ["11474934", "10780091", "11003684"], "15V459000", "high", $s12)
+s13 = InspectionStep("s13", "engine", "Idle is smooth, no diesel rattle or stall", "Let it idle five minutes. A hunting idle, a stumble or a sudden cut-out points at the crankshaft tone wheel recall 23V411000.", ["11421784", "11283105", "11141836"], "23V411000", "high", $s13)
+s14 = InspectionStep("s14", "cabin", "Rear side curtain covers the C-pillar", "From the rear seat, look up at where the curtain air bag meets the pillar. The fabric should reach across it, not stop short.", ["10850799", "11001353", "11532675"], "15V534000", "high", $s14)
+
+lamp1 = DashLamp("check_engine", "Check engine", ["11639854", "11141836", "11283105"], true)
+lamp2 = DashLamp("airbag", "Air bag", ["11550148", "11532675", "11440837"], true)
+lamp3 = DashLamp("battery", "Battery", ["11088959", "11283189", "11630739"], true)
+lamp4 = DashLamp("transmission", "Transmission", ["10940067", "11323430", "11012666"], true)
+lamp5 = DashLamp("power_steering", "Power steering", ["11686887", "11630739", "11753714"], true)
+
+drivePhase = Phase("Test drive", "Drag the speedometer. Bands light up where owners reported that symptom.", driveChildren)
+driveChildren = [driveNote, scrub, Row([band1, band2]), Row([band3, band4]), driveNext]
+driveNote = Note("Take a route with a highway stretch and at least one tight curve. Watch for these at the speeds owners named.", "info")
+scrub = SpeedScrub("mph", 90, $mph)
+driveNext = GoButton("Next: the deal", @Set($screen, "deal"))
+
+band1 = SymptomBand(25, 50, "Truck surges or revs on its own and lurches forward", ["10554197", "11386680"], $mph)
+band2 = SymptomBand(30, 60, "Engine stalls, then smoke or flames from under the hood", ["11141836", "11288212", "11639854"], $mph)
+band3 = SymptomBand(45, 60, "Power steering quits mid-corner and the wheel locks up", ["11660640", "10806289", "11474934"], $mph)
+band4 = SymptomBand(65, 75, "Violent shake through the wheel and front end", ["11537106", "11102124", "11245681"], $mph)
+
+dealPhase = Phase("The deal", "Put the asking price in, then use what you found.", dealChildren)
+dealChildren = [dealNote, offerMeter, stamp, dealNav]
+dealNote = Note("Every point below rests on a recall campaign or a complaint number you can quote to the seller.", "info")
+offerMeter = OfferMeter("asking", [lev1, lev2, lev3, lev4, lev5, lev6], $asking)
+stamp = WalkAwayStamp($s3 == "fail" || $s4 == "fail" || $s5 == "fail" || $s6 == "fail" || $s7 == "fail" || $s8 == "fail" || $s9 == "fail" || $s13 == "fail", [rule1, rule2, rule3, rule4])
+dealNav = GoButton("Saved cars", @Navigate("garage"))
+
+lev1 = Leverage("Open EGR cooler fire recall — 19V757000", "19V757000", "recall", true)
+lev2 = Leverage("Tone wheel engine-stall recall still open — 23V411000", "23V411000", "recall", true)
+lev3 = Leverage("Tailgate can open while driving — 19V347000", "19V347000", "recall", true)
+lev4 = Leverage("Power steering cut out on your drive", "11686887", "failed_check", $s7 == "fail")
+lev5 = Leverage("Tailgate check failed at the lot", "11133262", "failed_check", $s1 == "fail")
+lev6 = Leverage("Front end shakes above 65 mph — pattern in complaints", "11537106", "pattern", true)
+
+rule1 = WalkAwayRule("Engine stalls or the EGR area smells of coolant — fire risk you cannot inspect away.", ["19V757000", "11288212", "11421784"])
+rule2 = WalkAwayRule("Power steering cuts out or the wheel has a dead spot. Owners crashed when it quit.", ["11686887", "11660640", "10806289"])
+rule3 = WalkAwayRule("Raw fuel smell or wet fuel lines under the truck.", ["11245681", "11675297", "11207644"])
+rule4 = WalkAwayRule("Shifter leaves Park without the brake, or the air bag lamp stays on.", ["17V821000", "17V302000", "11550148"])

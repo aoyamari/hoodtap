@@ -1,0 +1,97 @@
+root = App("2015 Toyota RAV4", bar, body)
+$screen = "scan"
+$zone = "ELECTRICAL SYSTEM"
+$mph = 0
+$asking = 0
+$s1 = ""
+$s2 = ""
+$s3 = ""
+$s4 = ""
+$s5 = ""
+$s6 = ""
+$s7 = ""
+$s8 = ""
+$s9 = ""
+$s10 = ""
+
+recallsData = Query("recalls", {}, {rows: [{campaign: "14V828000", component: "EQUIPMENT", summary: "Accessories installed by Southeast Toyota Distributors, such as running boards, may detach.", remedy: "Dealer will inspect and secure or replace the accessory hardware."}, {campaign: "15V011000", component: "TRAILER HITCHES", summary: "Accessory trailer light module software may falsely detect an electrical short and shut off trailer lights.", remedy: "Dealer will update the trailer light module software."}, {campaign: "15V144000", component: "STEERING:ELECTRIC POWER ASSIST SYSTEM", summary: "A component of the electric power steering control unit may have been damaged during manufacturing.", remedy: "Dealer will replace the electric power steering ECU."}, {campaign: "23V734000", component: "ELECTRICAL SYSTEM:12V/24V/48V BATTERY", summary: "Certain replacement 12-volt batteries may not fit the tray and can shift into the hold-down bracket.", remedy: "Dealer will replace the battery and inspect the tray and hold-down."}]})
+zoneComplaints = Query("complaints_by_component", {component: $zone}, {total: 0, rows: [{odi: "11703983", date: "", summary: "A small top battery slid over and burnt wires to the alternator.", mph: null, crash: false, fire: true}, {odi: "11675487", date: "", summary: "After a battery recall was performed, a short circuit in the battery cable caused an engine compartment fire.", mph: null, crash: false, fire: true}]})
+
+bar = PhaseBar("screen", [PhaseTab("scan", "Scan"), PhaseTab("outside", "Walk around"), PhaseTab("inside", "Cabin & engine"), PhaseTab("drive", "Test drive"), PhaseTab("deal", "Deal")], $screen)
+
+body = $screen == "scan" ? scanPhase : $screen == "outside" ? outsidePhase : $screen == "inside" ? insidePhase : $screen == "drive" ? drivePhase : dealPhase
+
+scanSummary = ScanSummary(307, 4, 37, 41, 30)
+carThermal = CarThermal("suv", [hz1, hz2, hz3, hz4, hz5, hz6, hz7, hz8, hz9, hz10])
+hz1 = HotZone("battery", 0.28, "Electrical system", 85, @Set($zone, "ELECTRICAL SYSTEM"))
+hz2 = HotZone("front", 0.16, "Steering", 49, @Set($zone, "STEERING"))
+hz3 = HotZone("engine", 0.12, "Engine", 37, @Set($zone, "ENGINE"))
+hz4 = HotZone("rear", 0.10, "Structure", 31, @Set($zone, "STRUCTURE"))
+hz5 = HotZone("wheels", 0.10, "Brakes", 31, @Set($zone, "BRAKES"))
+hz6 = HotZone("underbody", 0.08, "Power train", 25, @Set($zone, "POWER TRAIN"))
+hz7 = HotZone("dash", 0.07, "Speed control", 21, @Set($zone, "VEHICLE SPEED CONTROL"))
+hz8 = HotZone("cabin", 0.05, "Air bags", 15, @Set($zone, "AIR BAGS"))
+hz9 = HotZone("left", 0.04, "Fuel", 13, @Set($zone, "FUEL"))
+hz10 = HotZone("roof", 0.03, "Visibility", 8, @Set($zone, "VISIBILITY"))
+scanNote = Note("Tap a glowing area on the car to read what owners of this model year actually reported.", "info")
+recallHead = Note("Four official recalls are open for this model year. Bring these campaign numbers to the seller.", "warn")
+recallTags = @Each(recallsData.rows, "r", RecallTag(r.campaign, r.campaign == "14V828000" ? "hood" : r.campaign == "15V011000" ? "rear" : r.campaign == "15V144000" ? "front" : "battery", r.component, r.remedy))
+zoneList = ComplaintList(zoneComplaints.rows)
+scanNext = GoButton("Start the walk-around", @Set($screen, "outside"))
+scanPhase = Phase("Scan", "Read the record first, then go look at the car.", [scanSummary, carThermal, scanNote, recallHead, recallTags, zoneList, scanNext])
+
+outsideIntro = Note("Walk the car in daylight with the hood open. Mark pass, fail or skip as you go.", "info")
+outsideNext = GoButton("Inside the cabin", @Set($screen, "inside"))
+outsidePhase = Phase("Walk around", "Stand at the front bumper and work clockwise.", [outsideIntro, s1, s2, s3, s4, s5, outsideNext])
+
+insideIntro = Note("Sit in the driver seat with the engine off first, then start it and listen.", "info")
+lamp1 = DashLamp("power_steering", "Power steering", ["11549733", "11605165", "11746428"], true)
+lamp2 = DashLamp("battery", "Battery charge", ["11403613", "11703983", "11675487"], true)
+lamp3 = DashLamp("airbag", "Air bag", ["11207960", "11053796", "11422599"], true)
+lamp4 = DashLamp("check_engine", "Check engine", ["11429597", "11616112", "11566248"], true)
+lamp5 = DashLamp("transmission", "Transmission", ["11578167", "11566248", "11217264"], true)
+lamp6 = DashLamp("brake", "Brake", ["10864263", "11443080", "10928436"], true)
+insideNext = GoButton("Take it on the road", @Set($screen, "drive"))
+insidePhase = Phase("Cabin & engine", "Turn the key to ON and watch which lights stay lit, then start it.", [insideIntro, lamp1, lamp2, lamp3, lamp4, lamp5, lamp6, s6, s7, s8, s9, s10, insideNext])
+
+driveSpeed = SpeedScrub("mph", 90, $mph)
+driveNote = Note("Drag the needle through the speeds below and watch which symptoms owners reported there.", "info")
+band1 = SymptomBand(25, 40, "Transmission shudder and shaking", ["11578167"], $mph)
+band2 = SymptomBand(28, 32, "Power steering warning light, heavy steering", ["11549733", "11605165"], $mph)
+band3 = SymptomBand(43, 47, "Steering wheel seized, crash reported", ["10852963"], $mph)
+band4 = SymptomBand(53, 57, "Loss of power steering and dash power", ["11605165", "11746428"], $mph)
+band5 = SymptomBand(58, 62, "Burning odor then engine compartment fire", ["11506960", "11561334"], $mph)
+band6 = SymptomBand(63, 68, "Steering suddenly becomes firm", ["11778710", "11746428"], $mph)
+driveNext = GoButton("Work the deal", @Set($screen, "deal"))
+drivePhase = Phase("Test drive", "Get on a road where you can reach 60 mph and hold it.", [driveSpeed, driveNote, band1, band2, band3, band4, band5, band6, driveNext])
+
+lev1 = Leverage("Battery tray recall not done", "23V734000", "recall", true)
+lev2 = Leverage("Power steering control unit recall not done", "15V144000", "recall", true)
+lev3 = Leverage("Accessory trailer light module recall not done", "15V011000", "recall", true)
+lev4 = Leverage("Accessory hardware recall not done", "14V828000", "recall", true)
+lev5 = Leverage("Battery slid in the tray during your check", "11703983", "failed_check", $s1 == "fail")
+lev6 = Leverage("Steering assist wiring looked wrong", "11605165", "failed_check", $s4 == "fail")
+lev7 = Leverage("Air bag light stayed on", "11207960", "failed_check", $s7 == "fail")
+lev8 = Leverage("Shifter came out of Park too easily", "11217264", "failed_check", $s9 == "fail")
+lev9 = Leverage("37 crashes and 41 fires reported for this model year", "11584532", "pattern", true)
+offer = OfferMeter("asking", [lev1, lev2, lev3, lev4, lev5, lev6, lev7, lev8, lev9], $asking)
+offerNote = Note("Type the seller's asking price, then walk through each point you actually verified.", "info")
+rule1 = WalkAwayRule("Burnt wiring, scorched battery or a loose hold-down", ["23V734000", "11703983", "11675487"])
+rule2 = WalkAwayRule("Steering assist cuts out or the wheel fights you", ["15V144000", "11605165", "11778710", "10852963"])
+rule3 = WalkAwayRule("Air bag light stays on after the bulb test", ["11207960", "11053796", "11422599"])
+rule4 = WalkAwayRule("Shifter slips out of Park on its own", ["11217264", "10761620"])
+walkAway = WalkAwayStamp($s1 == "fail" || $s4 == "fail" || $s6 == "fail" || $s7 == "fail" || $s8 == "fail" || $s9 == "fail", [rule1, rule2, rule3, rule4])
+dealNote = Note("If any WALK AWAY rule is true, stop negotiating and leave.", "danger")
+savedBtn = GoButton("Saved cars", @Navigate("garage"))
+dealPhase = Phase("Deal", "Decide what you will say before the seller starts talking.", [offerNote, offer, dealNote, walkAway, savedBtn])
+
+s1 = InspectionStep("s1", "battery", "Battery hold-down and tray", "Push the battery sideways by hand. It should not move at all; look for shiny rub marks on the hold-down bracket.", ["11703983", "11675487", "11561074"], "23V734000", "high", $s1)
+s2 = InspectionStep("s2", "rear", "Trailer light module wiring", "If a hitch and wiring were added, trace the module wiring for chafing or tape over bare wire, and have the trailer lights checked.", ["11561334", "11703983", "11675487"], "15V011000", "medium", $s2)
+s3 = InspectionStep("s3", "hood", "Accessory hardware and hatch struts", "Shake any running boards or racks. Let the hatch open on its own — a weak strut slams back up.", ["10730748", "11457484", "11569829"], "14V828000", "medium", $s3)
+s4 = InspectionStep("s4", "front", "Power steering assist hardware", "Under the front of the car, look at the steering rack connectors for corrosion, loose plugs or recent splicing.", ["11605165", "11746428", "11561334"], "15V144000", "high", $s4)
+s5 = InspectionStep("s5", "wheels", "Brake pedal, pads and tire matching", "Press the pedal with the engine off — it should feel firm, not frozen. Check all four tires match and none are cupped.", ["10864263", "11443080", "10811893"], null, "medium", $s5)
+s6 = InspectionStep("s6", "dash", "Warning light self-test", "Key to ON without starting. Every light should glow, then go out after start. Photograph anything that stays on.", ["11746428", "11549733", "11616112"], null, "high", $s6)
+s7 = InspectionStep("s7", "cabin", "Air bag system check", "Air bag light must go out after start. Push on the front bumper and rock the car — look for a previously replaced cover or mismatched panel.", ["11207960", "11053796", "11422599"], null, "high", $s7)
+s8 = InspectionStep("s8", "engine", "Engine bay: cables, fusible link, smell test", "Engine cold. Look for blackened cable ends near the battery and alternator, and smell for burnt plastic.", ["11506960", "11429597", "11510956"], null, "high", $s8)
+s9 = InspectionStep("s9", "cabin", "Shifter rollaway check", "Engine running, foot on the brake, move the lever through the gates slowly. It should not slide out of Park with a light touch.", ["11217264", "10761620", "11578167"], null, "high", $s9)
+s10 = InspectionStep("s10", "dash", "Pedal and floor mat clearance", "Press the accelerator to the floor with the engine off and confirm nothing traps the pedal, and the mats are clipped down.", ["11000496", "10876294", "11061200"], null, "medium", $s10)

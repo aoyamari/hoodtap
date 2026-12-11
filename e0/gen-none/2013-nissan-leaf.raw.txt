@@ -1,0 +1,85 @@
+root = App("2013", bar, body)
+$screen = "scan"
+$zone = "BRAKES"
+$mph = 0
+$asking = 0
+$s1 = "skip"
+$s2 = "skip"
+$s3 = "skip"
+$s4 = "skip"
+$s5 = "skip"
+$s6 = "skip"
+$s7 = "skip"
+$s8 = "skip"
+$s9 = "skip"
+$s10 = "skip"
+$s11 = "skip"
+$s12 = "skip"
+bar = PhaseBar("screen", [PhaseTab("scan", "Scan"), PhaseTab("outside", "Walk around"), PhaseTab("inside", "Cabin & engine"), PhaseTab("drive", "Test drive"), PhaseTab("deal", "Deal")], $screen)
+body = $screen == "scan" ? scanPhase : ($screen == "outside" ? outsidePhase : ($screen == "inside" ? insidePhase : ($screen == "drive" ? drivePhase : dealPhase)))
+
+zoneComplaints = Query("complaints_by_component", {component: $zone}, {total: 0, rows: []})
+recallData = Query("recalls", {}, {rows: []})
+
+scanPhase = Phase("Scan", "Start with what other owners reported for this exact year.", [scanSummary, scanCar, scanNote, scanRecalls, scanComplaints, scanGo])
+scanSummary = ScanSummary(81, 5, 11, 1, 4)
+scanCar = CarThermal("hatch", [hzBrakes, hzElec, hzAir, hzSpeed, hzVis])
+hzBrakes = HotZone("wheels", 0.40, "Brakes", 32, @Set($zone, "BRAKES"))
+hzElec = HotZone("battery", 0.22, "Electrical", 18, @Set($zone, "ELECTRICAL SYSTEM"))
+hzAir = HotZone("dash", 0.21, "Air bags", 17, @Set($zone, "AIR BAGS"))
+hzSpeed = HotZone("engine", 0.06, "Speed control", 5, @Set($zone, "VEHICLE SPEED CONTROL"))
+hzVis = HotZone("front", 0.06, "Visibility", 5, @Set($zone, "VISIBILITY"))
+scanNote = Note("Tap a hot spot to read the owner complaints behind it. Hotter means more owners reported it.", "info")
+scanRecalls = @Each(recallData.rows, "r", RecallTag(r.campaign, "engine", r.component, r.remedy))
+scanComplaints = ComplaintList(zoneComplaints.rows)
+scanGo = GoButton("Walk around the car", @Set($screen, "outside"))
+
+outsidePhase = Phase("Walk around", "Look at the car with your own eyes. Mark each check pass, fail or skip.", [outRow1, outRow2, outNote, outGo])
+outRow1 = Row([s1, s2, s3, s4])
+outRow2 = Row([s5, s6, s7])
+outNote = Note("A fail on brakes or air bags is a serious warning. Take your time.", "warn")
+outGo = GoButton("Into the cabin", @Set($screen, "inside"))
+s1 = InspectionStep("s1", "wheels", "Brake pedal feel", "With the car on, press the brake pedal hard and hold it. It should feel firm and not sink to the floor.", ["11255885", "11182659", "10703972", "11098775"], "16V119000", "high", $s1)
+s2 = InspectionStep("s2", "underbody", "Brake booster relay", "Ask if the cold-weather brake booster recall 16V119000 was done. Check for a sticker or paperwork.", ["11051306", "10939716", "11635731"], "16V119000", "high", $s2)
+s3 = InspectionStep("s3", "front", "Brakes at low speed over bumps", "Drive slowly over a bumpy patch and brake. Pedal should not go soft or need pumping.", ["10651663", "10807301", "10689960"], null, "high", $s3)
+s4 = InspectionStep("s4", "battery", "Charging port", "Look inside the charge port for melted or browned plastic and sniff for burnt smell.", ["10586753", "11547537"], "14V138000", "medium", $s4)
+s5 = InspectionStep("s5", "dash", "Air bag warning light", "Turn the car on. The air bag light should blink then go out. A light that stays on or keeps flashing is a fail.", ["11529990", "11518675", "11343249", "11192404"], "13V069000", "high", $s5)
+s6 = InspectionStep("s6", "cabin", "Passenger seat sensor", "Sit an adult in the passenger seat. The passenger air bag "on" light should show. If it says off, that is a fail.", ["11292150", "11192404", "11518675"], "16V244000", "high", $s6)
+s7 = InspectionStep("s7", "front", "Windshield and wipers", "Spray the washers and run the wipers. Both should sweep the whole glass and spray the middle and top.", ["10534176", "11268245", "10544062"], "23V296000", "low", $s7)
+
+insidePhase = Phase("Cabin & engine", "Sit in the car, start it, and watch the dash.", [inRow1, inRow2, inLamps, inNote, inGo])
+inRow1 = Row([s8, s9, s10])
+inRow2 = Row([s11, s12])
+inLamps = Row([lampAir, lampBrake, lampElec])
+inNote = Note("Warning lights that stay on after start-up are the car telling you something.", "warn")
+inGo = GoButton("Take it for a drive", @Set($screen, "drive"))
+s8 = InspectionStep("s8", "cabin", "Seat belts lock", "Pull each belt out fast. It should lock. Check the buckles click and hold.", ["11075268", "11228414", "11143876"], null, "medium", $s8)
+s9 = InspectionStep("s9", "engine", "12-volt and DC-DC", "Start the car and turn on lights, fan and radio. Everything should stay on without dimming or warnings.", ["11557774", "10531552", "11231434"], "14V138000", "medium", $s9)
+s10 = InspectionStep("s10", "dash", "Defroster", "Turn the defroster on full and watch the windshield clear. Follow the manual's corrected instructions.", ["10544062", "11590324"], "23V296000", "low", $s10)
+s11 = InspectionStep("s11", "cabin", "Steering feel at low speed", "Turn the wheel lock to lock while rolling slowly. It should be smooth, not stiff or grabbing.", ["10596607", "11143876"], null, "medium", $s11)
+s12 = InspectionStep("s12", "dash", "Recall paperwork", "Ask for proof that recalls 16V119000, 14V138000, 13V069000 and 16V244000 were completed.", ["11292150", "10939716", "11529990"], "16V244000", "medium", $s12)
+lampAir = DashLamp("airbag", "Air bag", ["11529990", "11518675", "11343249", "11192404"], true)
+lampBrake = DashLamp("brake", "Brake", ["10531552", "11098775", "11635731"], true)
+lampElec = DashLamp("ev_system", "EV system", ["11557774", "11231434", "11463528"], true)
+
+drivePhase = Phase("Test drive", "Drag the speed needle and see where owners reported trouble.", [speedScrub, band1, band2, band3, band4, driveNote, driveGo])
+speedScrub = SpeedScrub("mph", 90, $mph)
+band1 = SymptomBand(1, 5, "Brake pedal goes to the floor at parking-lot speed", ["10807301", "10689960", "10531552"], $mph)
+band2 = SymptomBand(20, 30, "Brakes do not engage when you need to stop", ["11182659", "10703972", "11233902"], $mph)
+band3 = SymptomBand(30, 45, "Brake pedal to the floor at road speed", ["11255885", "11098775", "10939716", "11635731"], $mph)
+band4 = SymptomBand(45, 55, "No braking from highway speed", ["11051306", "10916686"], $mph)
+driveNote = Note("If you feel any of these on the test drive, stop and note it. Do not push through it.", "danger")
+driveGo = GoButton("Talk price", @Set($screen, "deal"))
+
+dealPhase = Phase("Deal", "Type the asking price, then use what you found.", [offerMeter, walkStamp, dealNote, dealGo])
+offerMeter = OfferMeter("asking", [levBrakeRecall, levAirRecall, levElecRecall, levBrakeFail, levAirFail], $asking)
+levBrakeRecall = Leverage("Open brake booster recall 16V119000", "16V119000", "recall", true)
+levAirRecall = Leverage("Open air bag sensor recalls 13V069000 / 16V244000", "16V244000", "recall", true)
+levElecRecall = Leverage("Open electrical software recall 14V138000", "14V138000", "recall", true)
+levBrakeFail = Leverage("Your brake check failed", "11255885", "failed_check", $s1 == "fail" || $s2 == "fail" || $s3 == "fail")
+levAirFail = Leverage("Your air bag check failed", "11518675", "failed_check", $s5 == "fail" || $s6 == "fail")
+walkStamp = WalkAwayStamp($s1 == "fail" || $s2 == "fail" || $s3 == "fail" || $s5 == "fail" || $s6 == "fail", [ruleBrake, ruleAir])
+ruleBrake = WalkAwayRule("Brakes fail or pedal sinks to the floor", ["11255885", "11182659", "10703972", "16V119000"])
+ruleAir = WalkAwayRule("Air bag light stays on or passenger sensor says off", ["11518675", "11343249", "13V069000", "16V244000"])
+dealNote = Note("A recall is free to fix at a dealer, but it still tells you what to check. Never treat this car as safe.", "info")
+dealGo = GoButton("Saved cars", @Navigate("garage"))

@@ -1,0 +1,98 @@
+root = App("2015 Honda CR-V", bar, body)
+
+$screen = "scan"
+$zone = "ENGINE"
+$mph = 0
+$asking = 0
+$s1 = ""
+$s2 = ""
+$s3 = ""
+$s4 = ""
+$s5 = ""
+$s6 = ""
+$s7 = ""
+$s8 = ""
+$s9 = ""
+$s10 = ""
+
+bar = PhaseBar("screen", [PhaseTab("scan", "Scan"), PhaseTab("outside", "Walk around"), PhaseTab("inside", "Cabin & engine"), PhaseTab("drive", "Test drive"), PhaseTab("deal", "Deal")], $screen)
+
+body = $screen == "scan" ? scanPhase : ($screen == "outside" ? outsidePhase : ($screen == "inside" ? insidePhase : ($screen == "drive" ? drivePhase : dealPhase)))
+
+zoneComplaints = Query("complaints_by_component", {component: $zone}, {total: 0, rows: []})
+
+scanPhase = Phase("Scan the record", "What 674 owners reported and what Honda has recalled.", [scanSummary, thermal, recall1, recall2, recall3, zoneNote, complaintList, scanGo])
+
+scanSummary = ScanSummary(674, 3, 38, 4, 23)
+thermal = CarThermal("suv", [hz1, hz2, hz3, hz4, hz5, hz6, hz7])
+hz1 = HotZone("engine", 0.38, "ENGINE", 254, @Set($zone, "ENGINE"))
+hz2 = HotZone("underbody", 0.22, "POWER TRAIN", 150, @Set($zone, "POWER TRAIN"))
+hz3 = HotZone("dash", 0.13, "ELECTRICAL SYSTEM", 86, @Set($zone, "ELECTRICAL SYSTEM"))
+hz4 = HotZone("front", 0.07, "STEERING", 45, @Set($zone, "STEERING"))
+hz5 = HotZone("cabin", 0.06, "SEATS", 39, @Set($zone, "SEATS"))
+hz6 = HotZone("wheels", 0.05, "BRAKES", 37, @Set($zone, "BRAKES"))
+hz7 = HotZone("rear", 0.05, "FUEL", 35, @Set($zone, "FUEL"))
+
+recall1 = RecallTag("17V305000", "engine", "Replacement engine may have the wrong pistons", "Honda inspects and repairs or replaces the affected engine.")
+recall2 = RecallTag("15V121000", "engine", "Engine can lose power, or leak oil onto hot parts", "Dealer repairs the engine and checks for oil leaks.")
+recall3 = RecallTag("23V858000", "underbody", "Fuel pump can fail and stall the car while driving", "Dealer replaces the fuel pump.")
+
+zoneNote = Note("Tap a hot spot on the car to read the complaints behind it.", "info")
+complaintList = ComplaintList(zoneComplaints.rows)
+scanGo = GoButton("Walk around the car", @Set($screen, "outside"))
+
+outsidePhase = Phase("Walk around the car", "Six checks at the seller's lot. Pass, fail or skip each one.", [s1, s2, s3, s4, s5, s6, outsideGo])
+
+s1 = InspectionStep("s1", "engine", "Was the engine replaced, and was that recall done?", "Ask for the repair order for campaign 17V305000. Look at the engine bay for a recent replacement engine. Start it cold and listen for a rough idle.", ["11468930", "11091268", "11012619"], "17V305000", "high", $s1)
+s2 = InspectionStep("s2", "hood", "Does the engine hold power and stay leak-free?", "Check oil and coolant level and colour. Look for oil weeping near the exhaust manifold. Start it and listen for a stumble.", ["10936595", "11738172", "11468930"], "15V121000", "high", $s2)
+s3 = InspectionStep("s3", "underbody", "Has the fuel pump recall been completed?", "Get the dealer paperwork for campaign 23V858000. Smell around the fuel tank and filler neck, and ask whether the car has ever dropped into limp mode.", ["11706101", "11529473", "11471966"], "23V858000", "high", $s3)
+s4 = InspectionStep("s4", "wheels", "Do the brakes actually stop the car?", "Measure pad and rotor thickness at all four wheels. With the engine running, press the pedal — it should feel firm, not sink toward the floor.", ["11677105", "11759504", "11129896"], null, "high", $s4)
+s5 = InspectionStep("s5", "front", "Does the steering assist work at all speeds?", "Turn the wheel lock to lock with the engine running. Listen for a whine or clunk and watch for a steering-assist warning.", ["11625227", "11557933", "10981067"], null, "medium", $s5)
+s6 = InspectionStep("s6", "rear", "Does it roll or lurch when shifted into gear?", "On level ground, foot hard on the brake, shift to D then R. The car must not creep or surge. Ask about any unintended-movement repairs.", ["10894719", "10888853", "10852517"], null, "high", $s6)
+outsideGo = GoButton("Check the cabin and engine", @Set($screen, "inside"))
+
+insidePhase = Phase("Cabin and engine", "Warning lights, vibration and smells — the things owners complained about most.", [l1, l2, l3, l4, l5, s7, s8, s9, s10, insideGo])
+
+l1 = DashLamp("check_engine", "Check engine", ["11768416", "10971688", "10885648"], true)
+l2 = DashLamp("power_steering", "Steering assist", ["11625227", "11557933"], true)
+l3 = DashLamp("transmission", "Transmission / limp mode", ["10894719", "10888853", "11768416"], true)
+l4 = DashLamp("brake", "Brake", ["11677105", "11759504", "11129896"], true)
+l5 = DashLamp("airbag", "Airbag (SRS)", ["11743310", "11479159", "11003632"], false)
+
+s7 = InspectionStep("s7", "dash", "Do the warning lights go out after start?", "Key on, engine off: every lamp should light. Start the engine: every lamp must go out. A check-engine or ACC lamp that stays on matters.", ["11768416", "10971688", "10885648"], null, "high", $s7)
+s8 = InspectionStep("s8", "cabin", "Does the cabin vibrate at idle?", "Sit in the driver's seat, car in D, foot on the brake. Feel the seat, wheel and dash. Repeat at 40–70 mph on the drive.", ["10853051", "10706193", "11375074"], null, "medium", $s8)
+s9 = InspectionStep("s9", "cabin", "Any raw fuel smell inside?", "Warm the engine, turn the blower on high and smell the vents. A raw-fuel smell is a stop sign.", ["11471966", "11431255", "10748484"], null, "high", $s9)
+s10 = InspectionStep("s10", "engine", "Does it smell of burning rubber or burn oil?", "After a ten-minute drive, open the hood and smell. Check the oil level and look for dark residue on the exhaust heat shield.", ["11012619", "11468930", "10936595"], null, "medium", $s10)
+insideGo = GoButton("Take the test drive", @Set($screen, "drive"))
+
+drivePhase = Phase("Test drive", "Drag the speed dial. Lit bands are speeds where owners reported this problem.", [speed, b1, b2, b3, b4, b5, b6, b7, b8, driveGo])
+
+speed = SpeedScrub("mph", 90, $mph)
+b1 = SymptomBand(0, 5, "Car creeps or surges while parking", ["10731028", "10863252", "10746047"], $mph)
+b2 = SymptomBand(5, 15, "Pedal doesn't stop it at low speed", ["11129896", "10863252", "10778635"], $mph)
+b3 = SymptomBand(20, 35, "Power cuts out and the dash lights up", ["11431255", "11471966", "11768416"], $mph)
+b4 = SymptomBand(35, 50, "Vibration through the wheel and seat", ["10853051", "11625227", "11089166"], $mph)
+b5 = SymptomBand(50, 60, "All warning lights on, engine power cut", ["11706101", "10971688", "11291003"], $mph)
+b6 = SymptomBand(60, 76, "Highway-speed shake, won't hold speed", ["10706193", "11529473"], $mph)
+b7 = SymptomBand(76, 90, "Won't accelerate past 80 mph", ["11738172", "10981067"], $mph)
+b8 = SymptomBand(30, 55, "Airbags did not deploy in a crash", ["11743310", "11479159", "11006609"], $mph)
+driveGo = GoButton("Work out the offer", @Set($screen, "deal"))
+
+dealPhase = Phase("Deal", "Type the asking price, then use the leverage you actually found.", [offer, stamp, garageGo])
+
+offer = OfferMeter("asking", [lev1, lev2, lev3, lev4, lev5, lev6, lev7, lev8], $asking)
+lev1 = Leverage("Open fuel-pump recall 23V858000", "23V858000", "recall", true)
+lev2 = Leverage("Engine-replacement recall 17V305000", "17V305000", "recall", true)
+lev3 = Leverage("Engine power-loss recall 15V121000", "15V121000", "recall", true)
+lev4 = Leverage("Fuel-pump check failed", "11706101", "failed_check", $s3 == "fail")
+lev5 = Leverage("Brake check failed", "11677105", "failed_check", $s4 == "fail")
+lev6 = Leverage("Engine-stall check failed", "11468930", "failed_check", $s1 == "fail")
+lev7 = Leverage("Owners report vibration at 40–70 mph", "10853051", "pattern", true)
+lev8 = Leverage("Owners report stalls with dash lights on", "11768416", "pattern", true)
+
+stamp = WalkAwayStamp($s1 == "fail" || $s2 == "fail" || $s3 == "fail" || $s4 == "fail" || $s6 == "fail" || $s7 == "fail", [r1, r2, r3, r4])
+r1 = WalkAwayRule("Engine stalls or won't restart on the drive", ["11468930", "11091268", "17V305000"])
+r2 = WalkAwayRule("Seller can't show the recall work was done", ["17V305000", "15V121000", "23V858000"])
+r3 = WalkAwayRule("Brake pedal sinks or the car won't stop", ["11759504", "11677105", "11291003"])
+r4 = WalkAwayRule("Raw fuel smell or limp mode on the test drive", ["11706101", "11529473", "23V858000"])
+garageGo = GoButton("Saved cars", @Navigate("garage"))

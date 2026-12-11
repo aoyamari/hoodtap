@@ -1,0 +1,97 @@
+root = App("2012 Chevrolet Equinox", bar, body)
+$screen = "scan"
+$zone = "ENGINE"
+$mph = 45
+$asking = 0
+$s1 = null
+$s2 = null
+$s3 = null
+$s4 = null
+$s5 = null
+$s6 = null
+$s7 = null
+$s8 = null
+$s9 = null
+$s10 = null
+$s11 = null
+$s12 = null
+bar = PhaseBar("screen", [PhaseTab("scan", "Scan"), PhaseTab("outside", "Walk around"), PhaseTab("inside", "Cabin & engine"), PhaseTab("drive", "Test drive"), PhaseTab("deal", "Deal")], $screen)
+body = $screen == "scan" ? scanPhase : ($screen == "outside" ? outsidePhase : ($screen == "inside" ? insidePhase : ($screen == "drive" ? drivePhase : dealPhase)))
+
+zoneComplaints = Query("complaints_by_component", {component: $zone}, {total: 0, rows: []})
+recallData = Query("recalls", {}, {rows: []})
+engineComplaints = Query("complaints_by_component", {component: "ENGINE"}, {total: 0, rows: []})
+visibilityComplaints = Query("complaints_by_component", {component: "VISIBILITY"}, {total: 0, rows: []})
+powerTrainComplaints = Query("complaints_by_component", {component: "POWER TRAIN"}, {total: 0, rows: []})
+electricalComplaints = Query("complaints_by_component", {component: "ELECTRICAL SYSTEM"}, {total: 0, rows: []})
+fuelComplaints = Query("complaints_by_component", {component: "FUEL"}, {total: 0, rows: []})
+steeringComplaints = Query("complaints_by_component", {component: "STEERING"}, {total: 0, rows: []})
+airbagComplaints = Query("complaints_by_component", {component: "AIR BAGS"}, {total: 0, rows: []})
+
+scanPhase = Phase("Scan", "Tap a hot spot to read what owners reported there.", [scanSummary, scanThermal, scanNote, scanRecall1, scanRecall2, scanRecall3, scanZoneTitle, scanComplaints, scanGo])
+scanSummary = ScanSummary(685, 3, 16, 6, 13)
+scanThermal = CarThermal("suv", [hzEngine, hzVisibility, hzPowerTrain, hzElectrical, hzFuel, hzSteering])
+hzEngine = HotZone("engine", 0.53, "Engine", 361, @Set($zone, "ENGINE"))
+hzVisibility = HotZone("front", 0.19, "Wipers & glass", 127, @Set($zone, "VISIBILITY"))
+hzPowerTrain = HotZone("underbody", 0.12, "Transmission", 84, @Set($zone, "POWER TRAIN"))
+hzElectrical = HotZone("battery", 0.10, "Electrical", 70, @Set($zone, "ELECTRICAL SYSTEM"))
+hzFuel = HotZone("rear", 0.08, "Fuel system", 54, @Set($zone, "FUEL"))
+hzSteering = HotZone("wheels", 0.05, "Steering", 36, @Set($zone, "STEERING"))
+scanNote = Note("685 owners filed complaints on this model year. 16 mention a crash, 6 a fire, 13 an injury. That is a record of what happened to other people, not a verdict on this car.", "warn")
+scanRecall1 = RecallTag("16V502000", "engine", "Ignition key can come out without the shifter in Park", "Dealer updates the park lock. Ask for proof it was done.")
+scanRecall2 = RecallTag("14V447000", "cabin", "Power driver and passenger seat can drop unexpectedly", "Dealer installs a seat bracket fix. Ask for proof it was done.")
+scanRecall3 = RecallTag("11V511000", "wheels", "Tire pressure monitor may not warn about low tires", "Dealer reprograms the monitor. Ask for proof it was done.")
+scanZoneTitle = Note("Showing complaints filed under: " + $zone, "info")
+scanComplaints = ComplaintList(zoneComplaints.rows)
+scanGo = GoButton("Start the walk-around", @Set($screen, "outside"))
+
+outsidePhase = Phase("Walk around", "Look at the car with your own eyes. Mark each check pass, fail or skip.", [outsideIntro, s1, s2, s3, s4, s5, s6, outsideGo])
+outsideIntro = Note("Do these before you talk price. A fail here is leverage, not a dealbreaker by itself.", "info")
+s1 = InspectionStep("s1", "wheels", "TIRES", "Check all four tires and the pressure light", "Key on, engine off. The tire pressure light should come on then go out. Squeeze each tire for softness and look for sidewall cracks or bubbles.", "medium", ["11594167", "10734453", "10523934"], $s1, "11V511000")
+s2 = InspectionStep("s2", "front", "VISIBILITY", "Run the wipers on high", "With the engine running, turn the wipers on high and let them sweep for a full minute. They should not stop mid-windshield or slow down.", "high", ["11438317", "11322461", "11277327"], $s2)
+s3 = InspectionStep("s3", "cabin", "SEATS", "Rock both front seats", "Grab the seatback and push back and forth. The seat should not shift on its tracks or drop on its own. Check the headrests move.", "high", ["10554862", "11141920", "10545298"], $s3, "14V447000")
+s4 = InspectionStep("s4", "underbody", "POWER TRAIN", "Look under the car for leaks", "Bring a flashlight. Look at the ground under the middle and rear of the car for red or dark fluid, and check the tailpipe for blue smoke after a rev.", "medium", ["11522842", "10713502", "11074934"], $s4)
+s5 = InspectionStep("s5", "engine", "ENGINE", "Pull the dipstick and check the oil", "Engine off and cold. Wipe the dipstick, reinsert, and read it. Low oil on a lot car is a warning sign on this engine.", "high", ["10944027", "11231269", "11063145"], $s5)
+s6 = InspectionStep("s6", "engine", "ELECTRICAL SYSTEM", "Start it cold and watch the dash", "Before the seller warms it up, start it yourself. Watch for dim lights, flickering dash lamps, or a radio that cuts out.", "medium", ["11166602", "11268234", "11185872"], $s6, "16V502000")
+outsideGo = GoButton("Next: cabin & engine", @Set($screen, "inside"))
+
+insidePhase = Phase("Cabin & engine", "Sit in it, start it, and check the lights and controls.", [insideIntro, s7, s8, s9, s10, s11, lampTitle, lamp1, lamp2, lamp3, insideGo])
+insideIntro = Note("Warning lamps that stay on after the engine starts are the ones that matter.", "info")
+s7 = InspectionStep("s7", "dash", "ELECTRICAL SYSTEM", "Turn the key and check the shifter", "With the engine running, try to pull the key out while the shifter is in Drive. It should not come out. Then shift through every gear.", "high", ["11166602", "11268234", "11185872"], $s7, "16V502000")
+s8 = InspectionStep("s8", "cabin", "SEATS", "Adjust the power seat through its full range", "Move the driver's seat all the way up, down, forward and back. It should move smoothly and hold position when you let go.", "medium", ["11141920", "10545298", "10659803"], $s8, "14V447000")
+s9 = InspectionStep("s9", "engine", "ENGINE", "Listen at the front for a timing chain rattle", "Cold start, hood open. Listen for a rattle or tick from the front of the engine for the first thirty seconds.", "high", ["11522842", "10944027", "11231269"], $s9)
+s10 = InspectionStep("s10", "rear", "FUEL", "Smell for fuel and check for a rough idle", "Let it idle in Park for two minutes. It should idle steady. Sniff near the rear of the car and under the hood for raw fuel.", "high", ["10566264", "10743262", "10584096"], $s10)
+s11 = InspectionStep("s11", "wheels", "STEERING", "Turn the wheel lock to lock while parked", "Engine running, in Park. Turn the wheel fully both ways. It should turn easily and come back to center without sticking or grinding.", "medium", ["11331497", "10689932", "11654961"], $s11)
+lampTitle = Note("Warning lights owners wrote in about:", "info")
+lamp1 = DashLamp("check_engine", "Check engine", ["11185872", "11074934", "11517323"], true)
+lamp2 = DashLamp("tpms", "Tire pressure", ["10734453", "10523934", "11594167"], true)
+lamp3 = DashLamp("stability", "StabiliTrak / traction", ["11074934", "11654961", "11268234"], true)
+insideGo = GoButton("Next: test drive", @Set($screen, "drive"))
+
+drivePhase = Phase("Test drive", "Drag the speed needle and see what owners reported at that speed.", [driveIntro, speedScrub, bandTitle, band1, band2, band3, band4, band5, driveGo])
+driveIntro = Note("Drive the route you actually drive. Note anything that happens at the speeds below.", "info")
+speedScrub = SpeedScrub("mph", 90, $mph)
+bandTitle = Note("Owner reports by speed:", "info")
+band1 = SymptomBand(10, 30, "Stalls or jerks at low speed, check engine light on", ["10584096", "10566264", "11517323"], $mph)
+band2 = SymptomBand(25, 40, "Wipers stop mid-sweep in rain", ["11322461", "11277327", "11258024"], $mph)
+band3 = SymptomBand(30, 45, "Power steering assist drops out, wheel goes heavy", ["11331497", "11654961"], $mph)
+band4 = SymptomBand(55, 75, "Engine shuts off or loses power while cruising", ["11765306", "10743262", "10979985"], $mph)
+band5 = SymptomBand(60, 85, "Lights dim, radio cuts out, cruise speed creeps up", ["11268234", "11438317"], $mph)
+driveGo = GoButton("Next: the deal", @Set($screen, "deal"))
+
+dealPhase = Phase("Deal", "Type the asking price, then use what you found.", [dealIntro, offerMeter, stampTitle, walkAway, dealNote, dealGo])
+dealIntro = Note("Every point below rests on a recall or a complaint number. Say the number out loud when you use it.", "info")
+offerMeter = OfferMeter("asking", [lev1, lev2, lev3, lev4, lev5, lev6], $asking)
+lev1 = Leverage("Open recall 16V502000 — ignition key / park lock", "16V502000", "recall", true)
+lev2 = Leverage("Open recall 14V447000 — power seat can drop", "14V447000", "recall", true)
+lev3 = Leverage("Open recall 11V511000 — tire pressure monitor", "11V511000", "recall", true)
+lev4 = Leverage("Wipers failed your check", "11438317", "failed_check", $s2 == "fail")
+lev5 = Leverage("Oil low or engine rattled on your check", "10944027", "failed_check", $s5 == "fail" || $s9 == "fail")
+lev6 = Leverage("Fuel smell or rough idle on your check", "10566264", "failed_check", $s10 == "fail")
+stampTitle = Note("Walk away if any of these are true:", "warn")
+walkAway = WalkAwayStamp($s2 == "fail" || $s3 == "fail" || $s5 == "fail" || $s10 == "fail", [rule1, rule2, rule3])
+rule1 = WalkAwayRule("Wipers stop working — you cannot see in rain", ["11438317", "11322461", "11277327"])
+rule2 = WalkAwayRule("Seat drops or breaks loose from its tracks", ["10554862", "11141920", "14V447000"])
+rule3 = WalkAwayRule("Fuel smell, or the engine stalls and will not hold an idle", ["10566264", "10743262", "10584096"])
+dealNote = Note("A seller who will not show recall paperwork is telling you something. That is a reason to walk, not a reason to haggle.", "danger")
+dealGo = GoButton("Saved cars", @Navigate("garage"))

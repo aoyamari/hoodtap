@@ -1,0 +1,27 @@
+{
+ "slug": "2015-subaru-outback",
+ "car": "2015 SUBARU OUTBACK",
+ "model": "deepseek-v4.1-flash",
+ "usage": {
+  "prompt_tokens": 11423,
+  "total_tokens": 19651,
+  "completion_tokens": 8228,
+  "prompt_tokens_details": {
+   "cached_tokens": 5760,
+   "image_tokens": 0,
+   "text_tokens": 11423
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 4330,
+   "text_tokens": 3897
+  },
+  "buyer_cost_micro": 2050,
+  "cost": 0.00205
+ },
+ "finish": "stop",
+ "firstTokenMs": 24822,
+ "ms": 40076,
+ "reasoningChars": 14371,
+ "chars": 12607,
+ "fenced": false
+}

@@ -1,0 +1,27 @@
+{
+ "slug": "2014-ram-1500",
+ "car": "2014 RAM 1500",
+ "model": "deepseek-v4.1-flash",
+ "usage": {
+  "prompt_tokens": 15269,
+  "total_tokens": 26677,
+  "completion_tokens": 11408,
+  "prompt_tokens_details": {
+   "cached_tokens": 5760,
+   "image_tokens": 0,
+   "text_tokens": 15269
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 7481,
+   "text_tokens": 3926
+  },
+  "buyer_cost_micro": 2927,
+  "cost": 0.002927
+ },
+ "finish": "stop",
+ "firstTokenMs": 43683,
+ "ms": 61084,
+ "reasoningChars": 24242,
+ "chars": 12724,
+ "fenced": false
+}

@@ -1,0 +1,27 @@
+{
+ "slug": "2013-nissan-leaf",
+ "car": "2013 NISSAN LEAF",
+ "model": "deepseek-v4.1-flash",
+ "usage": {
+  "prompt_tokens": 11178,
+  "total_tokens": 22880,
+  "completion_tokens": 11702,
+  "prompt_tokens_details": {
+   "cached_tokens": 5760,
+   "image_tokens": 0,
+   "text_tokens": 11178
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 8198,
+   "text_tokens": 3503
+  },
+  "buyer_cost_micro": 3468,
+  "cost": 0.003468
+ },
+ "finish": "stop",
+ "firstTokenMs": 46563,
+ "ms": 59856,
+ "reasoningChars": 26976,
+ "chars": 11143,
+ "fenced": false
+}

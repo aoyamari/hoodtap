@@ -1,0 +1,27 @@
+{
+ "slug": "2011-hyundai-sonata",
+ "car": "2011 HYUNDAI SONATA",
+ "model": "deepseek-v4.1-flash",
+ "usage": {
+  "prompt_tokens": 13033,
+  "total_tokens": 22994,
+  "completion_tokens": 9961,
+  "prompt_tokens_details": {
+   "cached_tokens": 5760,
+   "image_tokens": 0,
+   "text_tokens": 13033
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 6257,
+   "text_tokens": 3703
+  },
+  "buyer_cost_micro": 3130,
+  "cost": 0.00313
+ },
+ "finish": "stop",
+ "firstTokenMs": 36802,
+ "ms": 51344,
+ "reasoningChars": 20785,
+ "chars": 12137,
+ "fenced": false
+}

@@ -1,0 +1,23 @@
+{
+ "labeler": "claude (pelabel pertama); pelabel kedua Hermes belum ada",
+ "rule": "himpunan kecepatan kendaraan ini (mph) saat kegagalan/gejala terjadi; rentang dua ujung; tanpa angka = []; batas kecepatan, kendaraan lain, hipotetis, latar = dikecualikan",
+ "labels": {
+  "n01": [70], "n02": [10], "n03": [45], "n04": [25], "n05": [30], "n06": [35],
+  "n07": [35], "n08": [55], "n09": [40, 60], "n10": [30], "n11": [50], "n12": [50],
+  "n13": [70], "n14": [70], "n15": [25], "n16": [35, 60], "n17": [25], "n18": [40, 45, 50],
+  "n19": [55], "n20": [45, 60], "n21": [], "n22": [35], "n23": [75], "n24": [40],
+  "n25": [35], "n26": [15], "n27": [], "n28": [], "n29": [65], "n30": [],
+  "n31": [], "n32": [5, 10], "n33": [10], "n34": [55], "n35": [45],
+  "n36": [], "n37": [], "n38": [], "n39": [], "n40": [], "n41": [], "n42": [], "n43": [],
+  "n44": [], "n45": [], "n46": [], "n47": [], "n48": [], "n49": [], "n50": []
+ },
+ "notes": {
+  "n07": "'will not go over 35 MPH' dihitung: gejalanya terikat di 35",
+  "n14": "'AT 70 MPH [SPEED LIMIT]' dibaca: kendaraan melaju 70 = batas; dihitung 70",
+  "n21": "40-50 MPH adalah kecepatan kendaraan LAIN yang menabrak; kendaraan ini berhenti",
+  "n27": "30mph adalah batas kecepatan jalan",
+  "n28": "55MPH/35MPH adalah batas jalan; kegagalan saat berakselerasi, angka kecepatan tak disebut",
+  "n30": "55MPH hipotetis ('would have been')",
+  "n31": "35 MPH adalah kecepatan lalu lintas sebagai latar; saat rem gagal mobil hampir berhenti, angka tak disebut"
+ }
+}

@@ -1,0 +1,27 @@
+{
+ "slug": "2014-jeep-grand-cherokee",
+ "car": "2014 JEEP GRAND CHEROKEE",
+ "model": "deepseek-v4.1-flash",
+ "usage": {
+  "prompt_tokens": 13469,
+  "total_tokens": 27478,
+  "completion_tokens": 14009,
+  "prompt_tokens_details": {
+   "cached_tokens": 5760,
+   "image_tokens": 0,
+   "text_tokens": 13469
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 9921,
+   "text_tokens": 4087
+  },
+  "buyer_cost_micro": 4229,
+  "cost": 0.004229
+ },
+ "finish": "stop",
+ "firstTokenMs": 62472,
+ "ms": 78667,
+ "reasoningChars": 32746,
+ "chars": 13260,
+ "fenced": false
+}

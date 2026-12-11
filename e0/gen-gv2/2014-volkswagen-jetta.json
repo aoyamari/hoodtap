@@ -1,0 +1,26 @@
+{
+ "slug": "2014-volkswagen-jetta",
+ "car": "2014 VOLKSWAGEN JETTA",
+ "model": "deepseek-v4.1-flash",
+ "usage": {
+  "prompt_tokens": 11321,
+  "total_tokens": 14565,
+  "completion_tokens": 3244,
+  "prompt_tokens_details": {
+   "cached_tokens": 5760,
+   "image_tokens": 0,
+   "text_tokens": 11321
+  },
+  "completion_tokens_details": {
+   "text_tokens": 3244
+  },
+  "buyer_cost_micro": 987,
+  "cost": 0.000987
+ },
+ "finish": "stop",
+ "firstTokenMs": 2135,
+ "ms": 18235,
+ "reasoningChars": 0,
+ "chars": 10106,
+ "fenced": false
+}

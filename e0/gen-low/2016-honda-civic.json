@@ -1,0 +1,27 @@
+{
+ "slug": "2016-honda-civic",
+ "car": "2016 HONDA CIVIC",
+ "model": "deepseek-v4.1-flash",
+ "usage": {
+  "prompt_tokens": 11565,
+  "total_tokens": 20079,
+  "completion_tokens": 8514,
+  "prompt_tokens_details": {
+   "cached_tokens": 5760,
+   "image_tokens": 0,
+   "text_tokens": 11565
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 4899,
+   "text_tokens": 3614
+  },
+  "buyer_cost_micro": 2118,
+  "cost": 0.002118
+ },
+ "finish": "stop",
+ "firstTokenMs": 26363,
+ "ms": 40421,
+ "reasoningChars": 15896,
+ "chars": 11873,
+ "fenced": false
+}

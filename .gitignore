@@ -1,0 +1,25 @@
+# dependencies and build output
+node_modules/
+dist/
+.netlify/
+.vite/
+coverage/
+test-results/
+playwright-report/
+npm-debug.log*
+
+# secrets: never commit keys or env files
+.env
+.env.*
+*.env
+*.pem
+*.key
+*.p12
+*.pfx
+server.env
+deepseek.env
+secrets/
+
+# local tool state
+.gstack/
+.DS_Store

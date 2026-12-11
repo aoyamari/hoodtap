@@ -1,0 +1,27 @@
+{
+ "slug": "2018-tesla-model-3",
+ "car": "2018 TESLA MODEL 3",
+ "model": "deepseek-v4.1-flash",
+ "usage": {
+  "prompt_tokens": 14463,
+  "total_tokens": 22518,
+  "completion_tokens": 8055,
+  "prompt_tokens_details": {
+   "cached_tokens": 5760,
+   "image_tokens": 0,
+   "text_tokens": 14463
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 4492,
+   "text_tokens": 3562
+  },
+  "buyer_cost_micro": 2173,
+  "cost": 0.002173
+ },
+ "finish": "stop",
+ "firstTokenMs": 29151,
+ "ms": 48061,
+ "reasoningChars": 12938,
+ "chars": 11629,
+ "fenced": false
+}

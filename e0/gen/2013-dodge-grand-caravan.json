@@ -1,0 +1,27 @@
+{
+ "slug": "2013-dodge-grand-caravan",
+ "car": "2013 DODGE GRAND CARAVAN",
+ "model": "deepseek-v4.1-flash",
+ "usage": {
+  "prompt_tokens": 10840,
+  "total_tokens": 25569,
+  "completion_tokens": 14729,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "image_tokens": 0,
+   "text_tokens": 10840
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 11474,
+   "text_tokens": 3254
+  },
+  "buyer_cost_micro": 4622,
+  "cost": 0.004622
+ },
+ "finish": "stop",
+ "firstTokenMs": 58809,
+ "ms": 68868,
+ "reasoningChars": 37857,
+ "chars": 10222,
+ "fenced": false
+}

@@ -1,0 +1,206 @@
+{
+ "at": "2026-12-11T12:15:57.406Z",
+ "used": [
+  "2013-ford-escape",
+  "2012-ford-focus",
+  "2015-honda-cr-v",
+  "2014-toyota-camry",
+  "2015-chevrolet-silverado-1500",
+  "2014-ram-1500",
+  "2016-honda-civic",
+  "2011-hyundai-sonata",
+  "2014-jeep-grand-cherokee",
+  "2015-toyota-rav4",
+  "2014-honda-odyssey",
+  "2013-dodge-grand-caravan",
+  "2017-chevrolet-bolt-ev",
+  "2013-nissan-leaf",
+  "2015-subaru-outback",
+  "2016-mazda-cx-5",
+  "2012-chevrolet-equinox",
+  "2018-tesla-model-3",
+  "2014-volkswagen-jetta",
+  "2013-kia-sorento"
+ ],
+ "log": [
+  {
+   "target": "2013-ford-escape",
+   "nhtsaModel": "ESCAPE",
+   "renamed": false,
+   "complaints": 2759,
+   "recalls": 18,
+   "included": true
+  },
+  {
+   "target": "2012-ford-focus",
+   "nhtsaModel": "FOCUS",
+   "renamed": false,
+   "complaints": 3805,
+   "recalls": 8,
+   "included": true
+  },
+  {
+   "target": "2015-honda-cr-v",
+   "nhtsaModel": "CR-V",
+   "renamed": false,
+   "complaints": 674,
+   "recalls": 3,
+   "included": true
+  },
+  {
+   "target": "2014-toyota-camry",
+   "nhtsaModel": "CAMRY",
+   "renamed": false,
+   "complaints": 17,
+   "recalls": 3,
+   "included": true
+  },
+  {
+   "target": "2015-chevrolet-silverado-1500",
+   "nhtsaModel": "SILVERADO 1500",
+   "renamed": false,
+   "complaints": 1195,
+   "recalls": 11,
+   "included": true
+  },
+  {
+   "target": "2014-ram-1500",
+   "nhtsaModel": "1500",
+   "renamed": false,
+   "complaints": 1793,
+   "recalls": 17,
+   "included": true
+  },
+  {
+   "target": "2016-honda-civic",
+   "nhtsaModel": "CIVIC",
+   "renamed": false,
+   "complaints": 1086,
+   "recalls": 5,
+   "included": true
+  },
+  {
+   "target": "2011-hyundai-sonata",
+   "nhtsaModel": "SONATA",
+   "renamed": false,
+   "complaints": 3384,
+   "recalls": 14,
+   "included": true
+  },
+  {
+   "target": "2014-jeep-grand-cherokee",
+   "nhtsaModel": "GRAND CHEROKEE",
+   "renamed": false,
+   "complaints": 2395,
+   "recalls": 19,
+   "included": true
+  },
+  {
+   "target": "2015-toyota-rav4",
+   "nhtsaModel": "RAV4",
+   "renamed": false,
+   "complaints": 307,
+   "recalls": 4,
+   "included": true
+  },
+  {
+   "target": "2014-honda-odyssey",
+   "nhtsaModel": "ODYSSEY",
+   "renamed": false,
+   "complaints": 311,
+   "recalls": 5,
+   "included": true
+  },
+  {
+   "target": "2013-dodge-grand-caravan",
+   "nhtsaModel": "GRAND CARAVAN",
+   "renamed": false,
+   "complaints": 471,
+   "recalls": 4,
+   "included": true
+  },
+  {
+   "target": "2017-chevrolet-bolt-ev",
+   "nhtsaModel": "BOLT EV",
+   "renamed": false,
+   "complaints": 48,
+   "recalls": 4,
+   "included": true
+  },
+  {
+   "target": "2013-nissan-leaf",
+   "nhtsaModel": "LEAF",
+   "renamed": false,
+   "complaints": 81,
+   "recalls": 5,
+   "included": true
+  },
+  {
+   "target": "2015-subaru-outback",
+   "nhtsaModel": "OUTBACK",
+   "renamed": false,
+   "complaints": 511,
+   "recalls": 5,
+   "included": true
+  },
+  {
+   "target": "2016-mazda-cx-5",
+   "nhtsaModel": "CX-5",
+   "renamed": false,
+   "complaints": 513,
+   "recalls": 5,
+   "included": true
+  },
+  {
+   "target": "2012-chevrolet-equinox",
+   "nhtsaModel": "EQUINOX",
+   "renamed": false,
+   "complaints": 685,
+   "recalls": 3,
+   "included": true
+  },
+  {
+   "target": "2018-tesla-model-3",
+   "nhtsaModel": "MODEL 3",
+   "renamed": false,
+   "complaints": 1050,
+   "recalls": 19,
+   "included": true
+  },
+  {
+   "target": "2014-volkswagen-jetta",
+   "nhtsaModel": "JETTA",
+   "renamed": false,
+   "complaints": 389,
+   "recalls": 5,
+   "included": true
+  },
+  {
+   "target": "2015-ford-f-150",
+   "event": "name-fallback",
+   "candidates": [],
+   "pick": null
+  },
+  {
+   "target": "2015-ford-f-150",
+   "nhtsaModel": "F-150",
+   "renamed": false,
+   "complaints": 0,
+   "recalls": 14,
+   "included": false
+  },
+  {
+   "event": "reserve-used",
+   "replaces": "2015-ford-f-150",
+   "with": "2013-kia-sorento"
+  },
+  {
+   "target": "2013-kia-sorento",
+   "nhtsaModel": "SORENTO",
+   "renamed": false,
+   "complaints": 989,
+   "recalls": 5,
+   "included": true
+  }
+ ]
+}
