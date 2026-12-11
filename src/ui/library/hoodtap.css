@@ -112,4 +112,9 @@
 @media (prefers-reduced-motion: reduce) { .ht-stamp { animation: none; } }
 .ht-walk-calm { margin: 0 0 6px; font-weight: 700; color: var(--ht-pass); }
 .ht-walk ul { margin: 4px 0 0; padding-left: 18px; display: grid; gap: 6px; }
+/* 3D holo car */
+.ht-holo-wrap { position: relative; border-radius: var(--ht-radius); overflow: hidden; min-height: 200px; }
+.ht-holo-canvas { display: block; width: 100%; height: auto; }
+.ht-holo-toggle { display: inline-block; min-height: 36px; padding: 4px 14px; border-radius: 999px; border: 1px solid var(--ht-line); background: var(--ht-surface); color: var(--ht-muted); font: inherit; font-size: .8rem; }
+
 button:focus-visible, input:focus-visible { outline: 2px solid var(--ht-amber); outline-offset: 2px; }

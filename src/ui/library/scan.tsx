@@ -1,12 +1,15 @@
 // Scan phase. Numbers on this screen always come from the host's NHTSA index, never from the
 // model's arguments: the model only chooses what to show and where.
-import { useState } from "react";
+import { Suspense, lazy, useState } from "react";
 import { action, defineComponent, useTriggerAction } from "@openuidev/react-lang";
 import { z } from "zod";
 import { bodyOptions, BODIES, type Body } from "../../domain/request";
 import { knownFamily, lookupNumber, type Complaint, type EvidenceIndex, type Recall } from "../../domain/evidence";
 import { arr, num, readable, reports, str, titleCase, useHost, useVar } from "./context";
 import { SHAPES, ZONES, heatColor, zoneAt, type Zone } from "./silhouettes";
+
+const HoloCar3D = lazy(() => import("./HoloCar3D"));
+const webglOk = (() => { try { const c = document.createElement("canvas"); return !!(c.getContext("webgl2") || c.getContext("webgl")); } catch { return false; } })();
 
 const zone = z.enum(ZONES);
 
@@ -87,6 +90,8 @@ export const CarThermal = defineComponent({
     const shape = SHAPES[body];
     const zones = arr<{ props?: { zone?: unknown; action?: unknown } }>(props.zones);
     const used = new Map<string, number>();
+    const [is3D, setIs3D] = useState(webglOk);
+    const trigger = useTriggerAction();
     const blobs = zones.map((z0, i) => {
       const zn = (ZONES as readonly string[]).includes(str(z0.props?.zone)) ? (str(z0.props?.zone) as Zone) : "cabin";
       const k = used.get(zn) ?? 0;
@@ -97,36 +102,55 @@ export const CarThermal = defineComponent({
       const on = !!fam && current === fam;
       return { key: i, x: x + k * 14, y: y - k * 8, r: 16 + 34 * heat, heat, on };
     });
+    const holoZones = zones.map((z0) => {
+      const zn = (ZONES as readonly string[]).includes(str(z0.props?.zone)) ? (str(z0.props?.zone) as Zone) : "cabin";
+      const fam = zoneFamily(ix, z0.props?.action);
+      const count = fam && ix ? ix.famCount.get(fam) ?? 0 : 0;
+      return { zone: zn, family: fam, heat: ix ? heatOf(ix, fam) : 0.12, count, on: !!fam && current === fam, action: z0.props?.action };
+    });
+    const onSelectZone = (zn: Zone, label: string) => {
+      const z = zones.find((z0) => (ZONES as readonly string[]).includes(str(z0.props?.zone)) && str(z0.props?.zone) === zn);
+      if (z?.props?.action) trigger(label, undefined, z.props.action);
+    };
     return (
       <figure className="ht-thermal" data-testid="carthermal" data-body={body}>
-        <svg viewBox="0 0 400 150" role="img" aria-label={`Thermal view of a ${body}: hotter areas have more owner complaints`}>
-          <defs>
-            <linearGradient id="ht-cold" x1="0" x2="0" y1="0" y2="1">
-              <stop offset="0" stopColor="#2a0f45" />
-              <stop offset="1" stopColor="#12061f" />
-            </linearGradient>
-            {blobs.map((b) => (
-              <radialGradient key={b.key} id={`ht-blob-${b.key}`}>
-                <stop offset="0" stopColor={heatColor(b.heat)} stopOpacity="0.95" />
-                <stop offset="0.55" stopColor={heatColor(b.heat * 0.7)} stopOpacity="0.55" />
-                <stop offset="1" stopColor={heatColor(0)} stopOpacity="0" />
-              </radialGradient>
-            ))}
-            <clipPath id="ht-body-clip"><path d={shape.path} /></clipPath>
-          </defs>
-          <path d={shape.path} fill="url(#ht-cold)" stroke="#6b3fa0" strokeWidth="1.5" />
-          <g clipPath="url(#ht-body-clip)" style={{ mixBlendMode: "screen" }}>
-            {blobs.map((b) => <circle key={b.key} cx={b.x} cy={b.y} r={b.r} fill={`url(#ht-blob-${b.key})`} />)}
-          </g>
-          {shape.wheels.map((x) => (
-            <g key={x}>
-              <circle cx={x} cy={118} r={shape.r} fill="#0c0414" stroke="#6b3fa0" strokeWidth="1.5" />
-              <circle cx={x} cy={118} r={shape.r * 0.45} fill="#1d0a33" />
+        {is3D && webglOk ? (
+          <Suspense fallback={<p className="ht-muted" style={{ padding: 20 }}>Loading 3D scanner…</p>}>
+            <HoloCar3D body={body} zones={holoZones} ix={ix} onSelectZone={onSelectZone} onToggle2D={() => setIs3D(false)} />
+          </Suspense>
+        ) : (
+          <svg viewBox="0 0 400 150" role="img" aria-label={`Thermal view of a ${body}: hotter areas have more owner complaints`}>
+            <defs>
+              <linearGradient id="ht-cold" x1="0" x2="0" y1="0" y2="1">
+                <stop offset="0" stopColor="#2a0f45" />
+                <stop offset="1" stopColor="#12061f" />
+              </linearGradient>
+              {blobs.map((b) => (
+                <radialGradient key={b.key} id={`ht-blob-${b.key}`}>
+                  <stop offset="0" stopColor={heatColor(b.heat)} stopOpacity="0.95" />
+                  <stop offset="0.55" stopColor={heatColor(b.heat * 0.7)} stopOpacity="0.55" />
+                  <stop offset="1" stopColor={heatColor(0)} stopOpacity="0" />
+                </radialGradient>
+              ))}
+              <clipPath id="ht-body-clip"><path d={shape.path} /></clipPath>
+            </defs>
+            <path d={shape.path} fill="url(#ht-cold)" stroke="#6b3fa0" strokeWidth="1.5" />
+            <g clipPath="url(#ht-body-clip)" style={{ mixBlendMode: "screen" }}>
+              {blobs.map((b) => <circle key={b.key} cx={b.x} cy={b.y} r={b.r} fill={`url(#ht-blob-${b.key})`} />)}
             </g>
-          ))}
-          {blobs.filter((b) => b.on).map((b) => <circle key={`ring-${b.key}`} cx={b.x} cy={b.y} r={12} fill="none" stroke="#fff" strokeWidth="2" strokeDasharray="3 3" />)}
-        </svg>
+            {shape.wheels.map((x) => (
+              <g key={x}>
+                <circle cx={x} cy={118} r={shape.r} fill="#0c0414" stroke="#6b3fa0" strokeWidth="1.5" />
+                <circle cx={x} cy={118} r={shape.r * 0.45} fill="#1d0a33" />
+              </g>
+            ))}
+            {blobs.filter((b) => b.on).map((b) => <circle key={`ring-${b.key}`} cx={b.x} cy={b.y} r={12} fill="none" stroke="#fff" strokeWidth="2" strokeDasharray="3 3" />)}
+          </svg>
+        )}
         <figcaption className="ht-zones">{renderNode(zones)}</figcaption>
+        {!is3D && webglOk && (
+          <button type="button" className="ht-holo-toggle" onClick={() => setIs3D(true)} style={{ marginTop: 6 }}>3D Holo</button>
+        )}
       </figure>
     );
   },
