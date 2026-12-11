@@ -115,6 +115,8 @@
 /* 3D holo car */
 .ht-holo-wrap { position: relative; border-radius: var(--ht-radius); overflow: hidden; min-height: 200px; }
 .ht-holo-canvas { display: block; width: 100%; height: auto; }
-.ht-holo-toggle { display: inline-block; min-height: 36px; padding: 4px 14px; border-radius: 999px; border: 1px solid var(--ht-line); background: var(--ht-surface); color: var(--ht-muted); font: inherit; font-size: .8rem; }
+.ht-holo-stage { background: radial-gradient(120% 90% at 50% 40%, #1a0b2c, #07030c); border: 1px solid var(--ht-line); border-radius: var(--ht-radius); }
+.ht-holo-fallback { margin: 0; padding: 16px; color: var(--ht-muted); font-size: .85rem; background: var(--ht-surface); border-radius: var(--ht-radius); }
+.ht-holo-toggle { display: inline-block; min-height: 36px; padding: 4px 14px; margin-top: 6px; border-radius: 999px; border: 1px solid var(--ht-line); background: var(--ht-surface); color: var(--ht-muted); font: inherit; font-size: .8rem; }
 
 button:focus-visible, input:focus-visible { outline: 2px solid var(--ht-amber); outline-offset: 2px; }

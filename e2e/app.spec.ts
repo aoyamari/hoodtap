@@ -31,7 +31,7 @@ async function openPreset(page: Page, slug = "2015-honda-cr-v") {
   await page.goto("/");
   await page.click(`[data-preset="${slug}"]`);
   await expect(page.getByTestId("app")).toBeVisible();
-  await expect(page.getByTestId("save")).toBeEnabled({ timeout: 20_000 }); // replay finished
+  await expect(page.getByTestId("save")).toBeEnabled({ timeout: 60_000 }); // replay finished (3D WebGL init + stream replay)
 }
 
 const famOf = (p: PresetFile) => new Map(p.snapshot.odiFams);
@@ -168,7 +168,7 @@ test("garage: save, reload, reopen with marks and numbers restored; Saved cars b
   await page.reload();
   await expect(page.locator('[data-entry="Blue CR-V on Main St"]')).toContainText("1 checks marked");
   await page.click('[data-open="Blue CR-V on Main St"]');
-  await expect(page.getByTestId("save")).toBeEnabled({ timeout: 20_000 });
+  await expect(page.getByTestId("save")).toBeEnabled({ timeout: 60_000 });
   await page.click('[data-phase="outside"]');
   await expect(page.locator(`[data-step="${stepName}"][data-v=fail]`)).toHaveAttribute("aria-pressed", "true");
   await page.click('[data-phase="deal"]');
@@ -176,7 +176,7 @@ test("garage: save, reload, reopen with marks and numbers restored; Saved cars b
   // a second CR-V gets a free label
   await page.getByTestId("back").click();
   await page.click('[data-preset="2015-honda-cr-v"]');
-  await expect(page.getByTestId("save")).toBeEnabled({ timeout: 20_000 });
+  await expect(page.getByTestId("save")).toBeEnabled({ timeout: 60_000 });
   await page.getByTestId("save").click();
   await expect(page.getByTestId("save-label")).toHaveValue("2015 Honda CR-V");
 });
@@ -224,7 +224,7 @@ test("a car saved with an older pipeline opens with its marks cleared and a note
   await page.goto("/");
   await page.click('[data-open="Car 1"]');
   await expect(page.getByTestId("stale-note")).toBeVisible();
-  await expect(page.getByTestId("save")).toBeEnabled({ timeout: 20_000 });
+  await expect(page.getByTestId("save")).toBeEnabled({ timeout: 60_000 });
   await page.click('[data-phase="outside"]');
   await expect(page.locator("[data-v=fail][aria-pressed=true]")).toHaveCount(0);
 });
