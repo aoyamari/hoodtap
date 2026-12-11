@@ -72,12 +72,17 @@ export class RenderChecker {
         const after = await page.locator('[data-testid="complaintlist"]').first().innerText().catch(() => "");
         zoneTapChangedList = before !== after;
       }
-      // fail every high-risk step on the walk-around, then look at the stamp
+      // fail every high-risk step on walk-around and cabin, then look at the stamp
       let walkTriggeredAfterFail: boolean | null = null;
-      await page.locator('[data-phase="outside"]').first().click().catch(() => {});
-      const fails = page.locator('.sev-high [data-v="fail"]');
-      const nFail = await fails.count();
-      for (let i = 0; i < nFail; i++) await fails.nth(i).click();
+      let nFail = 0;
+      for (const phase of ["outside", "inside"]) {
+        await page.locator(`[data-phase="${phase}"]`).first().click().catch(() => {});
+        await page.waitForTimeout(150);
+        const fails = page.locator('.sev-high [data-v="fail"]');
+        const cnt = await fails.count();
+        for (let i = 0; i < cnt; i++) await fails.nth(i).click();
+        nFail += cnt;
+      }
       await page.locator('[data-phase="deal"]').first().click().catch(() => {});
       await page.waitForTimeout(200);
       if (nFail > 0 && (await page.locator('[data-testid="walkaway"]').count()) > 0) walkTriggeredAfterFail = (await page.locator('[data-testid="walkaway"]').first().getAttribute("data-triggered")) === "true";
