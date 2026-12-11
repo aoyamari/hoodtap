@@ -1,0 +1,142 @@
+root = App("2018 Tesla Model 3", bar, body)
+$screen = "scan"
+$zone = "FORWARD COLLISION AVOIDANCE"
+$mph = 45
+$asking = 0
+$s1 = null
+$s2 = null
+$s3 = null
+$s4 = null
+$s5 = null
+$s6 = null
+$s7 = null
+$s8 = null
+$s9 = null
+$s10 = null
+$s11 = null
+$s12 = null
+$s13 = null
+$s14 = null
+bar = PhaseBar("screen", [PhaseTab("scan", "Scan"), PhaseTab("outside", "Walk around"), PhaseTab("inside", "Cabin & engine"), PhaseTab("drive", "Test drive"), PhaseTab("deal", "Deal")], $screen)
+body = $screen == "scan" ? scanPhase : ($screen == "outside" ? outsidePhase : ($screen == "inside" ? insidePhase : ($screen == "drive" ? drivePhase : dealPhase)))
+zoneComplaints = Query("complaints_by_component", {component: $zone}, {total: 0, rows: []})
+recallData = Query("recalls", {}, {rows: []})
+
+scanPhase = Phase("Scan the record", "Tap a hot spot to read what owners reported there.", [scanSummary, scanNote, scanCar, scanList, scanGo])
+scanSummary = ScanSummary(1050, 19, 103, 4, 44)
+scanNote = Note("112 owners mentioned a speed in their complaint. 103 complaints describe a crash.", "warn")
+scanCar = CarThermal("sedan", [hz1, hz2, hz3, hz4, hz5, hz6, hz7, hz8, hz9, hz10])
+hz1 = HotZone("front", 0.20, "Forward collision avoidance", 205, @Set($zone, "FORWARD COLLISION AVOIDANCE"))
+hz2 = HotZone("wheels", 0.19, "Suspension", 198, @Set($zone, "SUSPENSION"))
+hz3 = HotZone("underbody", 0.16, "Electrical system", 169, @Set($zone, "ELECTRICAL SYSTEM"))
+hz4 = HotZone("cabin", 0.14, "Air bags", 147, @Set($zone, "AIR BAGS"))
+hz5 = HotZone("dash", 0.10, "Seat belts", 106, @Set($zone, "SEAT BELTS"))
+hz6 = HotZone("engine", 0.09, "Vehicle speed control", 92, @Set($zone, "VEHICLE SPEED CONTROL"))
+hz7 = HotZone("rear", 0.09, "Brakes", 90, @Set($zone, "BRAKES"))
+hz8 = HotZone("left", 0.08, "Steering", 88, @Set($zone, "STEERING"))
+hz9 = HotZone("right", 0.07, "Seats", 78, @Set($zone, "SEATS"))
+hz10 = HotZone("roof", 0.06, "Visibility", 61, @Set($zone, "VISIBILITY"))
+scanList = ComplaintList(zoneComplaints.rows)
+scanGo = GoButton("Walk around the car", @Set($screen, "outside"))
+
+outsidePhase = Phase("Walk around", "Look at the car with your own eyes before you drive it.", [outRow1, outRow2, outRow3, outRow4, outRow5, outRow6, outRow7, outRow8, outRow9, outRow10, outRow11, outRow12, outRow13, outRow14, outGo])
+outRow1 = Row([s1, s2])
+outRow2 = Row([s3, s4])
+outRow3 = Row([s5, s6])
+outRow4 = Row([s7, s8])
+outRow5 = Row([s9, s10])
+outRow6 = Row([s11, s12])
+outRow7 = Row([s13, s14])
+outRow8 = Row([recallTag1])
+outRow9 = Row([recallTag2])
+outRow10 = Row([recallTag3])
+outRow11 = Row([recallTag4])
+outRow12 = Row([recallTag5])
+outRow13 = Row([recallTag6])
+outRow14 = Row([recallTag7])
+outGo = GoButton("Into the cabin and engine", @Set($screen, "inside"))
+
+s1 = InspectionStep("s1", "front", "SUSPENSION", "Front suspension links", "Look behind each front wheel. Ask the seller to raise the car and check the lateral link bolts for looseness or rust trails.", "high", ["11300072", "11643968", "11525490"], $s1, "23V235000")
+s2 = InspectionStep("s2", "cabin", "SEAT BELTS", "Front shoulder belt fasteners", "Pull hard on both front shoulder belts at the pillar. The fastener must be tight with no wiggle.", "high", ["11164977", "11782954", "11766272"], $s2, "21V389000")
+s3 = InspectionStep("s3", "front", "FORWARD COLLISION AVOIDANCE", "Camera and forward sensing", "Check the software version on screen. Ask whether the camera sensing recall was done, then watch for false forward-collision warnings on the drive.", "high", ["11545300", "11542320", "11497779"], $s3, "21V846000")
+s4 = InspectionStep("s4", "trunk", "BACK OVER PREVENTION", "Rearview camera and trunk harness", "Open and close the trunk several times, then put the car in reverse. The camera image must appear right away.", "medium", ["11634721", "11767060", "11676225"], $s4, "22V169000")
+s5 = InspectionStep("s5", "left", "STEERING", "Steering assist software", "Ask if the Autosteer recall was applied. On the drive, keep your hands on the wheel and note any tugging or wandering.", "high", ["11583340", "11297507", "11643968"], $s5, "23V085000")
+s6 = InspectionStep("s6", "wheels", "TIRES", "Tire sidewalls and pressure light", "Run your hand around both sidewalls of all four tires. Look for bubbles. Then check the pressure warning light stays on with the car off.", "medium", ["11702049", "11175813"], $s6, "24V935000")
+s7 = InspectionStep("s7", "front", "EXTERIOR LIGHTING", "Headlight aim", "Park facing a wall at night or in a garage. Both low beams should sit level and not glare above the line.", "low", ["11445624", "11115496", "11749184"], $s7, "26V507000")
+s8 = InspectionStep("s8", "dash", "ELECTRICAL SYSTEM", "Software and screen behaviour", "Start the car and watch the screen for a minute. Note any warning that stays on, and ask which software recalls were applied.", "high", ["11684449", "11462863", "11302243"], $s8, "22V037000")
+s9 = InspectionStep("s9", "cabin", "SEAT BELTS", "Rear seat belt buckles", "Buckle and unbuckle the left rear and centre belts. They must click and hold firmly.", "medium", ["11164977", "11535836", "11781925"], $s9, "22V798000")
+s10 = InspectionStep("s10", "cabin", "VISIBILITY", "Window pinch protection", "With the car on, hold a soft object in a closing window's path. The window must reverse before it pinches.", "low", ["11457591", "11361038", "11758477"], $s10, "22V702000")
+s11 = InspectionStep("s11", "dash", "ELECTRICAL SYSTEM", "Seat belt chime and warning light", "Sit in the driver's seat unbelted with the car on. The warning light and chime must both come on.", "medium", ["11684449", "11462863", "11299698"], $s11, "22V045000")
+s12 = InspectionStep("s12", "rear", "ELECTRICAL SYSTEM", "Rear camera wiring at the trunk hinge", "Look at the cable where the trunk lid hinges. The insulation must not be rubbed through.", "medium", ["11684449", "11462863", "11571866"], $s12, "21V00D000")
+s13 = InspectionStep("s13", "wheels", "SUSPENSION", "Wheel alignment and ride height", "Stand back and look at the car from the front. All four corners should sit level, with no wheel leaning in or out.", "high", ["11300072", "11643968", "11408001"], $s13)
+s14 = InspectionStep("s14", "front", "FORWARD COLLISION AVOIDANCE", "Pedestrian warning sound", "With the car on and in gear at a standstill, listen for the low-speed warning sound from the front speaker.", "low", ["11545300", "11542320", "11772684"], $s14, "24V153000")
+
+recallTag1 = RecallTag("22V037000", "front", "Full Self-Driving may roll through a stop sign", "Software update at a Tesla service centre.")
+recallTag2 = RecallTag("21V389000", "cabin", "Front shoulder belt fasteners may be loose", "Fasteners checked and tightened.")
+recallTag3 = RecallTag("21V00D000", "trunk", "Rearview camera cable can be damaged by the trunk lid", "Harness guide and inspection.")
+recallTag4 = RecallTag("22V169000", "rear", "Rearview image may be slow to appear in reverse", "Firmware update.")
+recallTag5 = RecallTag("23V235000", "front", "Front suspension lateral link fasteners may loosen", "Fasteners replaced and torqued.")
+recallTag6 = RecallTag("24V935000", "wheels", "Tire pressure warning light may not stay on", "Software update.")
+recallTag7 = RecallTag("26V507000", "front", "Headlight low beams may be too bright", "Headlight software or hardware update.")
+
+insidePhase = Phase("Cabin and engine", "Sit in the car, start it, and watch the dashboard.", [inRow1, inRow2, inRow3, inRow4, inRow5, inRow6, inRow7, inRow8, inNote, inGo])
+inRow1 = Row([s15, s16])
+inRow2 = Row([s17, s18])
+inRow3 = Row([lamp1, lamp2])
+inRow4 = Row([lamp3, lamp4])
+inRow5 = Row([lamp5, lamp6])
+inRow6 = Row([lamp7, lamp8])
+inRow7 = Row([lamp9, lamp10])
+inRow8 = Row([lamp11, lamp12])
+inNote = Note("These lamps are the ones owners wrote in about. If one stays lit after start-up, ask the seller what was done about it.", "warn")
+inGo = GoButton("Take it for a drive", @Set($screen, "drive"))
+
+s15 = InspectionStep("s15", "dash", "ELECTRICAL SYSTEM", "Speedometer unit display", "Put the car in Track Mode if it has it. The speed unit (mph) must show on screen.", "medium", ["11684449", "11462863", "11302243"], $s15, "22V263000")
+s16 = InspectionStep("s16", "dash", "ELECTRICAL SYSTEM", "Brake and ABS warning light size", "Turn the car on and look at the brake, park and ABS lights. They must be easy to read, not tiny.", "low", ["11684449", "11462863", "11299698"], $s16, "24V051000")
+s17 = InspectionStep("s17", "cabin", "SEAT BELTS", "Seat belt warning system", "Start the car unbelted. The warning light and chime must both work.", "medium", ["11164977", "11782954", "11766272"], $s17, "24V376000")
+s18 = InspectionStep("s18", "cabin", "AIR BAGS", "Air bag and restraint warnings", "Start the car and watch for any restraint-system fault message. Ask the seller for the service history on it.", "high", ["11700182", "11533767", "11508439"], $s18)
+
+lamp1 = DashLamp("check_engine", "Check engine / service", ["11768355", "11749184"], true)
+lamp2 = DashLamp("abs", "ABS", ["11684449", "11299698"], false)
+lamp3 = DashLamp("airbag", "Air bag", ["11700182", "11533767", "11766272"], true)
+lamp4 = DashLamp("battery", "12V battery", ["11749184", "11465421"], false)
+lamp5 = DashLamp("brake", "Brake", ["11341143", "11165284"], false)
+lamp6 = DashLamp("stability", "Stability control", ["11299421", "11165284"], false)
+lamp7 = DashLamp("tpms", "Tire pressure", ["11702049", "11175813"], false)
+lamp8 = DashLamp("power_steering", "Power steering", ["11583340", "11297507"], false)
+lamp9 = DashLamp("ev_system", "EV system", ["11684449", "11462863"], false)
+lamp10 = DashLamp("transmission", "Drive / gear", ["11684449", "11341143"], false)
+lamp11 = DashLamp("temperature", "Temperature", ["11437608", "11768355"], false)
+lamp12 = DashLamp("oil", "Fluid service", ["11768355", "11749184"], false)
+
+drivePhase = Phase("Test drive", "Drag the speed needle. Bands light up where owners reported trouble.", [driveScrub, driveNote, band1, band2, band3, band4, band5, band6, band7, band8, driveGo])
+driveScrub = SpeedScrub("mph", 90, $mph)
+driveNote = Note("Keep both hands on the wheel. If the car steers or brakes on its own, stop and note the speed.", "danger")
+band1 = SymptomBand(10, 20, "UNKNOWN OR OTHER", "Car caught fire about 10 minutes into the drive", ["11437608"], $mph)
+band2 = SymptomBand(45, 50, "LANE DEPARTURE", "Autopilot veered into oncoming traffic", ["11434008"], $mph)
+band3 = SymptomBand(10, 12, "STRUCTURE", "No automatic braking before a rear-end hit", ["11270464"], $mph)
+band4 = SymptomBand(5, 10, "UNKNOWN OR OTHER", "Sudden acceleration in a parking lot", ["11196764"], $mph)
+band5 = SymptomBand(5, 63, "VEHICLE SPEED CONTROL", "Brakes would not stop the car", ["11165284"], $mph)
+band6 = SymptomBand(35, 35, "ENGINE", "Warning lights then the drive unit seized", ["11768355"], $mph)
+band7 = SymptomBand(5, 5, "STRUCTURE", "Loud screech while reversing", ["11764800"], $mph)
+band8 = SymptomBand(4, 4, "STEERING", "Front sway bar detached, steering lost", ["11764522"], $mph)
+driveGo = GoButton("Talk about the price", @Set($screen, "deal"))
+
+dealPhase = Phase("Deal", "Type the asking price, then use what you found.", [dealMeter, dealStamp, dealNote, dealGo])
+dealMeter = OfferMeter("asking", [lev1, lev2, lev3, lev4, lev5, lev6], $asking)
+dealStamp = WalkAwayStamp($s1 == "fail" || $s2 == "fail" || $s3 == "fail" || $s5 == "fail" || $s8 == "fail" || $s13 == "fail" || $s18 == "fail", [rule1, rule2, rule3, rule4, rule5])
+dealNote = Note("A failed check or an open recall is something to raise before you agree on a price.", "info")
+dealGo = GoButton("Saved cars", @Navigate("garage"))
+
+lev1 = Leverage("Front suspension link recall 23V235000", "23V235000", "recall", true)
+lev2 = Leverage("Front shoulder belt fastener recall 21V389000", "21V389000", "recall", true)
+lev3 = Leverage("Autosteer software recall 23V838000", "23V838000", "recall", true)
+lev4 = Leverage("Front suspension check failed", "11643968", "failed_check", $s1 == "fail")
+lev5 = Leverage("Seat belt fastener check failed", "11782954", "failed_check", $s2 == "fail")
+lev6 = Leverage("Owners report the car steering itself off the road", "11583340", "pattern", true)
+
+rule1 = WalkAwayRule("Front suspension links are loose or rusted", "SUSPENSION", ["11300072", "11643968", "11525490", "23V235000"])
+rule2 = WalkAwayRule("A front shoulder belt fastener is not tight", "SEAT BELTS", ["11164977", "11782954", "11766272", "21V389000"])
+rule3 = WalkAwayRule("The car steers or wanders on its own", "STEERING", ["11583340", "11297507", "11643968", "23V085000"])
+rule4 = WalkAwayRule("A restraint or air bag fault stays on the screen", "AIR BAGS", ["11700182", "11533767", "11508439"])
+rule5 = WalkAwayRule("Warning lights stay on and the drive unit seizes", "ELECTRICAL SYSTEM", ["11684449", "11462863", "11302243", "22V037000"])
