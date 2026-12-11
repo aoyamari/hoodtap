@@ -1,0 +1,110 @@
+root = App("2014 Ram 1500", bar, body)
+$screen = "scan"
+$zone = "STEERING"
+$mph = 45
+$asking = 0
+$s1 = null
+$s2 = null
+$s3 = null
+$s4 = null
+$s5 = null
+$s6 = null
+$s7 = null
+$s8 = null
+$s9 = null
+$s10 = null
+$s11 = null
+$s12 = null
+$s13 = null
+$s14 = null
+bar = PhaseBar("screen", [PhaseTab("scan", "Scan"), PhaseTab("outside", "Walk around"), PhaseTab("inside", "Cabin & engine"), PhaseTab("drive", "Test drive"), PhaseTab("deal", "Deal")], $screen)
+body = $screen == "scan" ? scanPhase : ($screen == "outside" ? outsidePhase : ($screen == "inside" ? insidePhase : ($screen == "drive" ? drivePhase : dealPhase)))
+zoneComplaints = Query("complaints_by_component", {component: $zone}, {total: 0, rows: []})
+recallData = Query("recalls", {}, {rows: []})
+
+scanPhase = Phase("Scan", "Start with the numbers owners reported for this model year, then tap the hottest spot on the truck.", [scanSummary, scanNote, scanCar, scanRecallNote, recallList, zoneList, scanGo])
+scanSummary = ScanSummary(1793, 18, 99, 24, 88)
+scanNote = Note("1793 owners filed complaints on this model year. 286 of them mentioned how fast they were going. Tap a hot spot to read what they said.", "info")
+scanCar = CarThermal("pickup", [hz1, hz2, hz3, hz4, hz5, hz6, hz7, hz8, hz9, hz10])
+hz1 = HotZone("front", 0.29, "Steering", 516, @Set($zone, "STEERING"))
+hz2 = HotZone("engine", 0.19, "Engine", 348, @Set($zone, "ENGINE"))
+hz3 = HotZone("underbody", 0.16, "Fuel", 279, @Set($zone, "FUEL"))
+hz4 = HotZone("dash", 0.14, "Electrical", 247, @Set($zone, "ELECTRICAL SYSTEM"))
+hz5 = HotZone("rear", 0.11, "Power train", 193, @Set($zone, "POWER TRAIN"))
+hz6 = HotZone("wheels", 0.10, "Brakes", 186, @Set($zone, "BRAKES"))
+hz7 = HotZone("cabin", 0.07, "Air bags", 126, @Set($zone, "AIR BAGS"))
+hz8 = HotZone("left", 0.06, "Suspension", 111, @Set($zone, "SUSPENSION"))
+hz9 = HotZone("hood", 0.05, "Speed control", 90, @Set($zone, "VEHICLE SPEED CONTROL"))
+hz10 = HotZone("roof", 0.02, "Structure", 42, @Set($zone, "STRUCTURE"))
+scanRecallNote = Note("Official recalls on file for this truck. Ask the seller for proof each one was done.", "warn")
+recallList = @Each(recallData.rows, "r", RecallTag(r.campaign, "engine", r.component, r.remedy))
+zoneList = ComplaintList(zoneComplaints.rows)
+scanGo = GoButton("Walk around the truck", @Set($screen, "outside"))
+
+outsidePhase = Phase("Walk around", "Look at the truck from the outside. Mark each check pass, fail or skip.", [outsideIntro, outsideRow1, outsideRow2, outsideRow3, outsideGo])
+outsideIntro = Note("Do these with the truck off and cold. Write down anything you see before you talk price.", "info")
+outsideRow1 = Row([s1, s2])
+outsideRow2 = Row([s3, s4])
+outsideRow3 = Row([s5, s6])
+outsideGo = GoButton("Open the cabin and hood", @Set($screen, "inside"))
+
+s1 = InspectionStep("s1", "engine", "ENGINE", "Check the engine for the diesel EGR recall", "Ask for the recall paperwork for 19V757000. Look for coolant stains or soot around the EGR cooler and intake.", "high", ["11639854", "11421784", "11288212"], $s1, "19V757000")
+s2 = InspectionStep("s2", "rear", "LATCHES/LOCKS/LINKAGES", "Test the tailgate latch", "Lock and unlock the tailgate with the fob several times. It should stay shut when you push and pull on it.", "medium", ["11133262", "11004891", "11365711"], $s2, "19V347000")
+s3 = InspectionStep("s3", "underbody", "ELECTRICAL SYSTEM", "Look at the battery harness near the right engine mount", "Find the battery cables and check for rubbed or bare spots where they pass the frame bracket.", "high", ["11088959", "11686887", "11555762"], $s3, "15V517000")
+s4 = InspectionStep("s4", "underbody", "POWER TRAIN", "Check the transmission case and park pawl", "With the truck running and your foot on the brake, shift through the gears. It should not roll in Park.", "high", ["11012666", "10940067", "11220691"], $s4, "14V161000")
+s5 = InspectionStep("s5", "rear", "SUSPENSION", "Look at where the rear shocks mount", "Get low behind the rear wheels and check the shock mounts for cracks or bad welds.", "medium", ["11102124", "11537106", "11444809"], $s5, "14V392000")
+s6 = InspectionStep("s6", "underbody", "FUEL", "Smell and look for fuel around the engine and under the truck", "After a short run, shut it off and sniff for raw fuel. Look for wet spots on the engine and undercarriage.", "high", ["11245681", "11675297", "11588670"], $s6, "22V406000")
+
+insidePhase = Phase("Cabin & engine", "Sit in the driver's seat, start it, and watch the dash. Then finish under the hood.", [insideIntro, insideRow1, insideRow2, insideRow3, lampNote, lampRow1, lampRow2, insideGo])
+insideIntro = Note("Turn the key to run without starting. Every warning light should come on briefly, then go out.", "info")
+insideRow1 = Row([s7, s8])
+insideRow2 = Row([s9, s10])
+insideRow3 = Row([s11, s12])
+lampNote = Note("Owners reported these warning lights. If one stays on after start-up, that system needs a look.", "warn")
+lampRow1 = Row([lamp1, lamp2, lamp3])
+lampRow2 = Row([lamp4, lamp5])
+insideGo = GoButton("Take it for a test drive", @Set($screen, "drive"))
+
+s7 = InspectionStep("s7", "dash", "AIR BAGS", "Check the air bag warning light and the roll sensor", "Key on, engine off. The air bag light should glow then clear. Ask if the roll-rate sensor recall 17V302000 was done.", "high", ["11550148", "11532675", "11440837"], $s7, "17V302000")
+s8 = InspectionStep("s8", "cabin", "SEAT BELTS", "Pull every seat belt all the way out and let it retract", "Check front and rear belts for fraying and slow retraction. Ask about recall 15V460000.", "high", ["11006634", "11001353", "10850799"], $s8, "15V460000")
+s9 = InspectionStep("s9", "dash", "EQUIPMENT", "Test the radio and screen", "Turn the radio on and off, pair a phone, and check that the screen responds. Ask about recall 15V461000.", "low", ["10886123", "10875575", "10874340"], $s9, "15V461000")
+s10 = InspectionStep("s10", "engine", "ENGINE", "Listen for the diesel tone wheel and check for a stall history", "Start it cold and listen. Ask whether recalls 20V475000 and 23V411000 were completed.", "high", ["11421784", "11283105", "11386680"], $s10, "20V475000")
+s11 = InspectionStep("s11", "dash", "ELECTRICAL SYSTEM", "Watch the instrument cluster for flickering", "Key on and watch every gauge and light. Nothing should flicker or drop out. Ask about recall 13V486000.", "medium", ["11555762", "11088959", "11630739"], $s11, "13V486000")
+s12 = InspectionStep("s12", "cabin", "AIR BAGS", "Check the side curtain air bags and seat covers", "Look along the roof line for the side curtain bags. Remove any aftermarket seat covers over the side air bags.", "medium", ["11550148", "11435986", "11474934"], $s12, "15V534000")
+
+lamp1 = DashLamp("check_engine", "Check engine", ["11639854", "11283105", "11141836"], true)
+lamp2 = DashLamp("abs", "ABS", ["11548642", "11773416", "11738569"], true)
+lamp3 = DashLamp("airbag", "Air bag", ["11550148", "11532675", "11440837"], true)
+lamp4 = DashLamp("battery", "Battery", ["11088959", "11555762", "11630739"], true)
+lamp5 = DashLamp("stability", "Stability control", ["11686887", "11660640", "10806289"], true)
+
+drivePhase = Phase("Test drive", "Drag the speedometer to the speed you plan to drive, and watch which owner reports light up.", [driveIntro, speedScrub, bandNote, bandRow1, bandRow2, driveGo])
+driveIntro = Note("Drive a route with a highway stretch if you can. Note any pull, shake, or warning light at each speed.", "info")
+speedScrub = SpeedScrub("mph", 90, $mph)
+bandNote = Note("These are owner reports that named a speed. The band lights up when your needle is inside it.", "warn")
+bandRow1 = Row([band1, band2])
+bandRow2 = Row([band3, band4])
+driveGo = GoButton("Talk price", @Set($screen, "deal"))
+
+band1 = SymptomBand(35, 60, "ENGINE", "Truck sputters, loses power and the check engine light comes on", ["11141836", "11639854", "11283105"], $mph)
+band2 = SymptomBand(25, 35, "AIR BAGS", "Front-end hit and the air bags did not go off", ["11141600", "10966308", "11532675"], $mph)
+band3 = SymptomBand(65, 75, "AIR BAGS", "Hydroplaned into a wall, side air bag did not deploy", ["11056307", "10898175", "11440837"], $mph)
+band4 = SymptomBand(45, 55, "STEERING", "Power steering quit in a turn and the truck hit a guardrail", ["11660640", "11474934", "10806289"], $mph)
+
+dealPhase = Phase("Deal", "Type the seller's asking price, then use what you found to decide.", [dealIntro, offerMeter, walkNote, walkStamp, dealGo])
+dealIntro = Note("Every point below rests on a recall or an owner report. Use the ones that apply to this truck.", "info")
+offerMeter = OfferMeter("asking", [lev1, lev2, lev3, lev4, lev5, lev6], $asking)
+lev1 = Leverage("Diesel EGR cooler recall still open", "19V757000", "recall", true)
+lev2 = Leverage("Tailgate latch recall still open", "19V347000", "recall", true)
+lev3 = Leverage("Battery harness rubbing recall still open", "15V517000", "recall", true)
+lev4 = Leverage("Park pawl / rollaway recall still open", "14V161000", "recall", true)
+lev5 = Leverage("Steering failed your test drive check", "11660640", "failed_check", $s1 == "fail")
+lev6 = Leverage("Fuel smell found under the hood", "11245681", "failed_check", $s6 == "fail")
+walkNote = Note("If any of these are true, walk away. There are other trucks.", "danger")
+walkStamp = WalkAwayStamp($s1 == "fail" || $s3 == "fail" || $s4 == "fail" || $s6 == "fail" || $s7 == "fail" || $s8 == "fail" || $s10 == "fail", [rule1, rule2, rule3, rule4, rule5])
+rule1 = WalkAwayRule("Engine stalls or the diesel EGR recall was never done", "ENGINE", ["11639854", "11421784", "11288212", "19V757000"])
+rule2 = WalkAwayRule("Bare or rubbed battery harness under the hood", "ELECTRICAL SYSTEM", ["11088959", "11686887", "11555762", "15V517000"])
+rule3 = WalkAwayRule("Truck rolls in Park or the shifter moves without the brake", "POWER TRAIN", ["11012666", "10940067", "11220691", "14V161000"])
+rule4 = WalkAwayRule("Raw fuel smell or leak around the engine", "FUEL", ["11245681", "11675297", "11588670", "22V406000"])
+rule5 = WalkAwayRule("Air bag light stays on or belts do not retract", "AIR BAGS", ["11550148", "11532675", "11440837", "17V302000"])
+dealGo = GoButton("Saved cars", @Navigate("garage"))

@@ -1,0 +1,3 @@
+{"slug":"2012-ford-focus","take":1,"at":"2026-12-11T17:50:00.175Z","pipeline":"2.7f50cf9b","ok":true,"why":[],"ms":15513,"firstTokenMs":1477,"finish":"stop","cost":0.000614,"steps":12,"topUps":0}
+{"slug":"2015-honda-cr-v","take":1,"at":"2026-12-11T17:50:24.498Z","pipeline":"2.7f50cf9b","ok":true,"why":[],"ms":16798,"firstTokenMs":1479,"finish":"stop","cost":0.000907,"steps":12,"topUps":2}
+{"slug":"2014-honda-odyssey","take":1,"at":"2026-12-11T17:50:47.938Z","pipeline":"2.7f50cf9b","ok":true,"why":[],"ms":18021,"firstTokenMs":4429,"finish":"stop","cost":0.000598,"steps":12,"topUps":0}

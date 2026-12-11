@@ -1,0 +1,429 @@
+{
+ "id": "2026-12-11T17-40-01-046Z",
+ "at": "2026-12-11T17:43:49.821Z",
+ "pipeline": "2.9de21bff",
+ "promptHash": "9de21bff815c38f1f3c8e4c871225f9d6a9d5e47b1ff139e9c27d70bc09fbe38",
+ "model": "deepseek-flash",
+ "concurrency": 3,
+ "only": null,
+ "gate": {
+  "render": 20,
+  "invented": 0,
+  "coverage": 0.95,
+  "amended": 1,
+  "argShift": 0,
+  "body": 19,
+  "firstTokenP95Ms": 10000,
+  "totalP95Ms": 30000
+ },
+ "metrics": {
+  "cars": 20,
+  "generated": 20,
+  "render": 20,
+  "invented": 0,
+  "coverage": 0.9346,
+  "coverageText": "100/107",
+  "amended": 1,
+  "amendedText": "241/241",
+  "hiddenSteps": 0,
+  "argShift": 0,
+  "body": 20,
+  "bodyOutsideSubset": 0,
+  "firstTokenP95Ms": 2228,
+  "totalP95Ms": 19703,
+  "totalMaxMs": 43382,
+  "sameFamily": 0.9759,
+  "sameFamilyText": "647/663",
+  "stepsTopUpped": 19,
+  "topUps": 31,
+  "partOverridden": 1,
+  "lamps": {
+   "total": 91,
+   "hidden": 7,
+   "kept": 203,
+   "dropped": 28
+  },
+  "bands": {
+   "total": 157,
+   "hidden": 1,
+   "kept": 310,
+   "dropped": 8
+  },
+  "rules": {
+   "total": 89,
+   "labeled": 89,
+   "kept": 242,
+   "dropped": 2
+  },
+  "hiddenRecallTags": 0,
+  "hiddenLeverage": 0,
+  "costUsd": 0.02005,
+  "finishes": {
+   "stop": 20
+  },
+  "zoneTapWorks": 19,
+  "walkAwayTriggers": 20
+ },
+ "checks": {
+  "render": true,
+  "invented": true,
+  "coverage": false,
+  "amended": true,
+  "argShift": true,
+  "body": true,
+  "firstToken": true,
+  "total": true,
+  "allGenerated": true
+ },
+ "pass": false,
+ "perCar": [
+  {
+   "slug": "2011-hyundai-sonata",
+   "firstTokenMs": 1366,
+   "ms": 14464,
+   "finish": "stop",
+   "cost": 0.001035,
+   "chars": 8949,
+   "render": true,
+   "renderWhy": [],
+   "perCar": {
+    "ok": true,
+    "why": []
+   },
+   "body": "sedan→sedan (hand sedan)",
+   "steps": 14,
+   "topUps": 0
+  },
+  {
+   "slug": "2012-chevrolet-equinox",
+   "firstTokenMs": 1136,
+   "ms": 17521,
+   "finish": "stop",
+   "cost": 0.000913,
+   "chars": 9615,
+   "render": true,
+   "renderWhy": [],
+   "perCar": {
+    "ok": true,
+    "why": []
+   },
+   "body": "suv→suv (hand suv)",
+   "steps": 12,
+   "topUps": 0
+  },
+  {
+   "slug": "2012-ford-focus",
+   "firstTokenMs": 1884,
+   "ms": 16867,
+   "finish": "stop",
+   "cost": 0.001227,
+   "chars": 12026,
+   "render": true,
+   "renderWhy": [],
+   "perCar": {
+    "ok": true,
+    "why": []
+   },
+   "body": "sedan→sedan (hand sedan)",
+   "steps": 12,
+   "topUps": 0
+  },
+  {
+   "slug": "2013-dodge-grand-caravan",
+   "firstTokenMs": 1773,
+   "ms": 15538,
+   "finish": "stop",
+   "cost": 0.000832,
+   "chars": 8776,
+   "render": true,
+   "renderWhy": [],
+   "perCar": {
+    "ok": true,
+    "why": []
+   },
+   "body": "minivan→minivan (hand minivan)",
+   "steps": 14,
+   "topUps": 6
+  },
+  {
+   "slug": "2013-ford-escape",
+   "firstTokenMs": 18482,
+   "ms": 43382,
+   "finish": "stop",
+   "cost": 0.001667,
+   "chars": 18214,
+   "render": true,
+   "renderWhy": [],
+   "perCar": {
+    "ok": false,
+    "why": [
+     "recall groups without a step: POWER TRAIN, ENGINE AND ENGINE COOLING, EQUIPMENT"
+    ]
+   },
+   "body": "suv→suv (hand suv)",
+   "steps": 12,
+   "topUps": 3
+  },
+  {
+   "slug": "2013-kia-sorento",
+   "firstTokenMs": 934,
+   "ms": 17114,
+   "finish": "stop",
+   "cost": 0.00093,
+   "chars": 10162,
+   "render": true,
+   "renderWhy": [],
+   "perCar": {
+    "ok": true,
+    "why": []
+   },
+   "body": "suv→suv (hand suv)",
+   "steps": 12,
+   "topUps": 5
+  },
+  {
+   "slug": "2013-nissan-leaf",
+   "firstTokenMs": 1672,
+   "ms": 16644,
+   "finish": "stop",
+   "cost": 0.000949,
+   "chars": 10978,
+   "render": true,
+   "renderWhy": [],
+   "perCar": {
+    "ok": true,
+    "why": []
+   },
+   "body": "hatch→hatch (hand hatch)",
+   "steps": 12,
+   "topUps": 5
+  },
+  {
+   "slug": "2014-honda-odyssey",
+   "firstTokenMs": 1224,
+   "ms": 14279,
+   "finish": "stop",
+   "cost": 0.000949,
+   "chars": 9276,
+   "render": true,
+   "renderWhy": [],
+   "perCar": {
+    "ok": true,
+    "why": []
+   },
+   "body": "minivan→minivan (hand minivan)",
+   "steps": 12,
+   "topUps": 1
+  },
+  {
+   "slug": "2014-jeep-grand-cherokee",
+   "firstTokenMs": 1340,
+   "ms": 19266,
+   "finish": "stop",
+   "cost": 0.001338,
+   "chars": 12634,
+   "render": true,
+   "renderWhy": [],
+   "perCar": {
+    "ok": false,
+    "why": [
+     "recall groups without a step: SERVICE BRAKES, HYDRAULIC"
+    ]
+   },
+   "body": "suv→suv (hand suv)",
+   "steps": 14,
+   "topUps": 1
+  },
+  {
+   "slug": "2014-ram-1500",
+   "firstTokenMs": 1303,
+   "ms": 14079,
+   "finish": "stop",
+   "cost": 0.001169,
+   "chars": 10870,
+   "render": true,
+   "renderWhy": [],
+   "perCar": {
+    "ok": true,
+    "why": []
+   },
+   "body": "pickup→pickup (hand pickup)",
+   "steps": 12,
+   "topUps": 0
+  },
+  {
+   "slug": "2014-toyota-camry",
+   "firstTokenMs": 1726,
+   "ms": 14150,
+   "finish": "stop",
+   "cost": 0.000689,
+   "chars": 8881,
+   "render": true,
+   "renderWhy": [],
+   "perCar": {
+    "ok": true,
+    "why": []
+   },
+   "body": "sedan→sedan (hand sedan)",
+   "steps": 12,
+   "topUps": 5
+  },
+  {
+   "slug": "2014-volkswagen-jetta",
+   "firstTokenMs": 1510,
+   "ms": 15127,
+   "finish": "stop",
+   "cost": 0.000903,
+   "chars": 9487,
+   "render": true,
+   "renderWhy": [],
+   "perCar": {
+    "ok": true,
+    "why": []
+   },
+   "body": "sedan→sedan (hand sedan)",
+   "steps": 12,
+   "topUps": 0
+  },
+  {
+   "slug": "2015-chevrolet-silverado-1500",
+   "firstTokenMs": 1436,
+   "ms": 19633,
+   "finish": "stop",
+   "cost": 0.00112,
+   "chars": 12282,
+   "render": true,
+   "renderWhy": [],
+   "perCar": {
+    "ok": false,
+    "why": [
+     "recall groups without a step: AIR BAGS"
+    ]
+   },
+   "body": "pickup→pickup (hand pickup)",
+   "steps": 10,
+   "topUps": 0
+  },
+  {
+   "slug": "2015-honda-cr-v",
+   "firstTokenMs": 2228,
+   "ms": 16905,
+   "finish": "stop",
+   "cost": 0.000648,
+   "chars": 9781,
+   "render": true,
+   "renderWhy": [],
+   "perCar": {
+    "ok": true,
+    "why": []
+   },
+   "body": "suv→suv (hand suv)",
+   "steps": 12,
+   "topUps": 0
+  },
+  {
+   "slug": "2015-subaru-outback",
+   "firstTokenMs": 1365,
+   "ms": 17828,
+   "finish": "stop",
+   "cost": 0.001047,
+   "chars": 11815,
+   "render": true,
+   "renderWhy": [],
+   "perCar": {
+    "ok": false,
+    "why": [
+     "recall groups without a step: POWER TRAIN, FORWARD COLLISION AVOIDANCE"
+    ]
+   },
+   "body": "wagon→wagon (hand wagon)",
+   "steps": 10,
+   "topUps": 0
+  },
+  {
+   "slug": "2015-toyota-rav4",
+   "firstTokenMs": 1255,
+   "ms": 15086,
+   "finish": "stop",
+   "cost": 0.000837,
+   "chars": 9203,
+   "render": true,
+   "renderWhy": [],
+   "perCar": {
+    "ok": true,
+    "why": []
+   },
+   "body": "suv→suv (hand suv)",
+   "steps": 11,
+   "topUps": 0
+  },
+  {
+   "slug": "2016-honda-civic",
+   "firstTokenMs": 2217,
+   "ms": 19108,
+   "finish": "stop",
+   "cost": 0.001068,
+   "chars": 11752,
+   "render": true,
+   "renderWhy": [],
+   "perCar": {
+    "ok": true,
+    "why": []
+   },
+   "body": "sedan→sedan (hand sedan)",
+   "steps": 12,
+   "topUps": 0
+  },
+  {
+   "slug": "2016-mazda-cx-5",
+   "firstTokenMs": 1395,
+   "ms": 14793,
+   "finish": "stop",
+   "cost": 0.000947,
+   "chars": 9163,
+   "render": true,
+   "renderWhy": [],
+   "perCar": {
+    "ok": true,
+    "why": []
+   },
+   "body": "suv→suv (hand suv)",
+   "steps": 14,
+   "topUps": 3
+  },
+  {
+   "slug": "2017-chevrolet-bolt-ev",
+   "firstTokenMs": 1286,
+   "ms": 11768,
+   "finish": "stop",
+   "cost": 0.000576,
+   "chars": 7581,
+   "render": true,
+   "renderWhy": [],
+   "perCar": {
+    "ok": true,
+    "why": []
+   },
+   "body": "hatch→hatch (hand hatch)",
+   "steps": 10,
+   "topUps": 1
+  },
+  {
+   "slug": "2018-tesla-model-3",
+   "firstTokenMs": 1739,
+   "ms": 19703,
+   "finish": "stop",
+   "cost": 0.001204,
+   "chars": 12056,
+   "render": true,
+   "renderWhy": [],
+   "perCar": {
+    "ok": true,
+    "why": []
+   },
+   "body": "sedan→sedan (hand sedan)",
+   "steps": 12,
+   "topUps": 1
+  }
+ ]
+}

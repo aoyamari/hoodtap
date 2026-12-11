@@ -1,0 +1,43 @@
+CAR: 2014 TOYOTA CAMRY (US market) · body options: sedan, hatch, wagon
+TOTALS: complaints 17 · crashes 1 · fires 0 · injuries 1 · narratives stating a speed 4
+COMPONENT SHARE (NHTSA component family | complaints | share of complaints):
+- ELECTRICAL SYSTEM | 8 | 0.47
+- POWER TRAIN | 6 | 0.35
+- AIR BAGS | 2 | 0.12
+- STEERING | 1 | 0.06
+- SUSPENSION | 1 | 0.06
+- VISIBILITY | 1 | 0.06
+- ENGINE | 1 | 0.06
+- STRUCTURE | 1 | 0.06
+- WHEELS | 1 | 0.06
+- FUEL | 1 | 0.06
+RECALLS (campaign | group | component | summary | consequence):
+- 14V715000 | SUSPENSION | SUSPENSION:FRONT:CONTROL ARM:LOWER ARM | Toyota Motor Engineering & Manufacturing (Toyota) is recalling certain model year 2014 Toyota Camry, Camry HV, Avalon, and Avalon HV vehicles equipped with 16-inch and 17-inch rims. In the affected vehicles, the left-side front suspension lower arm may have b… | Because of the insufficient clamping force, the lower arm may separate from the ball joint, increasing the risk of a crash.
+- 14V576000 | FUEL SYSTEM, GASOLINE | FUEL SYSTEM, GASOLINE:DELIVERY:HOSES, LINES/PIPING, AND FITTINGS | Toyota Motor Engineering & Manufacturing (Toyota) is recalling certain model year 2014 Toyota Avalon, Camry, Sienna, and Highlander and model year 2015 Lexus RX350 vehicles. Fuel may leak from the one of the fuel delivery pipes in the engine compartment. | A fuel leak in the presence of an ignition source increases the risk of a fire.
+- 13V505000 | VISIBILITY | VISIBILITY:WINDSHIELD WIPER/WASHER:SWITCH/WIRING | Toyota Motor Engineering & manufacturing North America, Inc. (Toyota) is recalling certain model year 2013-2014 Camry and Camry HV, model year 2013 Avalon and Avalon HV and model year 2014 Corolla vehicles. In the affected vehicles, the windshield wiper switc… | A short circuit could cause inoperative windshield wipers, reducing driver visibility and increasing the risk of a crash.
+RECALL GROUPS (each needs at least one InspectionStep whose recall is one of its campaigns): SUSPENSION ; FUEL SYSTEM, GASOLINE ; VISIBILITY
+EVIDENCE GROUPS (ODI | components | crash/fire | mph stated | excerpt). A step cites ODI numbers only from the one group whose family matches the step:
+[G1] family SUSPENSION · 1 owner complaints in NHTSA · recalls in this family: 14V715000 · only 1 listed: cite all of them, never borrow from another group
+  - 11779263 | SUSPENSION,VISIBILITY |  | - | The contact owns a 2014 Toyota Camry. The contact stated that the front driver’s side tire was constantly shaking while driving and showed premature wear. Additionally, the passenger’s side windshield wiper failed to maintain proper pressure against the windshield to properly wipe the windshield. T…
+[G2] family FUEL · 1 owner complaints in NHTSA · recalls in this family: 14V576000 · only 1 listed: cite all of them, never borrow from another group
+  - 11693581 | ELECTRICAL SYSTEM,HYBRID PROPULSION SYSTEM |  | - | The contact owns a 2014 Toyota Camry. The contact stated that while driving at an undisclosed speed, the Hybrid system warning light illuminated, prompting the contact to discontinue driving the vehicle. The vehicle was taken to the dealer, who diagnosed a failure with the Hybrid Propulsion System …
+[G3] family VISIBILITY · 1 owner complaints in NHTSA · recalls in this family: 13V505000 · only 1 listed: cite all of them, never borrow from another group
+  - 11779263 | SUSPENSION,VISIBILITY |  | - | The contact owns a 2014 Toyota Camry. The contact stated that the front driver’s side tire was constantly shaking while driving and showed premature wear. Additionally, the passenger’s side windshield wiper failed to maintain proper pressure against the windshield to properly wipe the windshield. T…
+[G4] family ELECTRICAL SYSTEM · 8 owner complaints in NHTSA · recalls in this family: none
+  - 11712261 | POWER TRAIN,ELECTRICAL SYSTEM |  | 30-40 | There is a transmission shudder when traveling around 30-40 MPH as well as sporadically when increasing speed. Recently, there is a very hard shift/jolt when transmission is shifting from 2nd to 3rd. The issue is caused by a combination of a faulty torque converter and a software glitch in the engi…
+  - 11693735 | POWER TRAIN,ELECTRICAL SYSTEM,WHEELS |  | 20-25 | The vehicle has an issue with the radio the steering wheel controls do not work the touch screen does not work the buttons around the radio does not work there is also an issue with the transmission between 20 mph and 25 mph in extreme shutter happens that cuts off goes away there is no transmissio…
+  - 11781944 | STEERING,ELECTRICAL SYSTEM |  | - | Computer monitors starts blinking different locations. Connections buttons on the steering wheel to computer monitor stops working and can’t use controls. Computer screen sensor pushing buttons stops working.
+  - 11777556 | ELECTRICAL SYSTEM |  | - | Odometer Fraud. The contact purchased a 2014 Toyota Camry. It was discovered that there was a mileage discrepancy. The vehicle was a dealer sale. At the time of purchase, the mileage was 123,570. The contact stated that a Carfax report indicated that the mileage was 192,000.
+  - 11756960 | ELECTRICAL SYSTEM |  | - | Odometer Fraud. The contact purchased a 2014 Toyota Camry. It was discovered that there was a mileage discrepancy. The vehicle was a dealer sale. At the time of purchase, the vehicle mileage was 137,385, and at the time of registration, it was discovered that the mileage was 187,888.
+[G5] family POWER TRAIN · 6 owner complaints in NHTSA · recalls in this family: none
+  - 11733716 | POWER TRAIN |  | 25-30-50 | Transmission shudder - noticed transmission vibration at speeds from 25 to 30 mph and before 50 mph. Took the car to a shop for wheel alignment, vibration still felt. Took to a dealer , Hamer Toyota in Mission Hills, CA., and dealer said, it could be just the transmission oil, so I had the oil chan…
+  - 11726784 | POWER TRAIN |  | 20 | The contact owns a 2014 Toyota Camry. The contact stated that while driving approximately 20 MPH, the accelerator pedal was depressed, and the vehicle hesitated before jolting into the next gear. The contact stated that occasionally the vehicle almost stalled and was shuddering abnormally before sh…
+  - 11712261 | POWER TRAIN,ELECTRICAL SYSTEM |  | 30-40 | There is a transmission shudder when traveling around 30-40 MPH as well as sporadically when increasing speed. Recently, there is a very hard shift/jolt when transmission is shifting from 2nd to 3rd. The issue is caused by a combination of a faulty torque converter and a software glitch in the engi…
+  - 11693735 | POWER TRAIN,ELECTRICAL SYSTEM,WHEELS |  | 20-25 | The vehicle has an issue with the radio the steering wheel controls do not work the touch screen does not work the buttons around the radio does not work there is also an issue with the transmission between 20 mph and 25 mph in extreme shutter happens that cuts off goes away there is no transmissio…
+  - 11735977 | POWER TRAIN |  | - | The torque converter is malfunctioning. This malfunction can damage the entire transmission by releasing metal debris into the transmission system due to severe shuddering. If the torque converter fails while driving, I could lose acceleration power and potentially lose power steering assist and br…
+[G6] family AIR BAGS · 2 owner complaints in NHTSA · recalls in this family: none · only 2 listed: cite all of them, never borrow from another group
+  - 11757828 | AIR BAGS | crash | - | My safety was put at risk because I did not have the protection of the airbags during a serious head-on collision. I was wearing my seat belt, but I still suffered a concussion, bruised ribs, two sprained ankles, pain in my head, neck, back, tailbone, jaw, and shoulder, as well as a burn from the s…
+  - 11752800 | AIR BAGS |  | - | SRS airbag panel has detached on the windshield side and top.
+[G7] family STEERING · 1 owner complaints in NHTSA · recalls in this family: none · only 1 listed: cite all of them, never borrow from another group
+  - 11781944 | STEERING,ELECTRICAL SYSTEM |  | - | Computer monitors starts blinking different locations. Connections buttons on the steering wheel to computer monitor stops working and can’t use controls. Computer screen sensor pushing buttons stops working.
+SPEED COMPLAINTS (for the drive phase only):

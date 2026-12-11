@@ -1,0 +1,37 @@
+CAR: 2017 CHEVROLET BOLT EV (US market) · body options: sedan, hatch, wagon
+TOTALS: complaints 48 · crashes 0 · fires 0 · injuries 0 · narratives stating a speed 1
+COMPONENT SHARE (NHTSA component family | complaints | share of complaints):
+- STEERING | 43 | 0.90
+- SUSPENSION | 2 | 0.04
+- LANE DEPARTURE | 2 | 0.04
+- POWER TRAIN | 1 | 0.02
+- ELECTRICAL SYSTEM | 1 | 0.02
+- FUEL | 1 | 0.02
+- FORWARD COLLISION AVOIDANCE | 1 | 0.02
+RECALLS (campaign | group | component | summary | consequence):
+- 21V560000 | ELECTRICAL SYSTEM | ELECTRICAL SYSTEM:PROPULSION SYSTEM:TRACTION BATTERY | General Motors LLC (GM) is recalling certain 2017-2019 Chevrolet Bolt EV vehicles previously recalled under NHTSA recall number 20V-701. The high voltage battery could catch fire when charged to full or nearly full capacity. | A battery fire increases the risk of injury.
+- 20V701000 | ELECTRICAL SYSTEM | ELECTRICAL SYSTEM:PROPULSION SYSTEM:TRACTION BATTERY | General Motors LLC (GM) is recalling all 2017-2018 and certain 2019 Chevrolet Bolt EV vehicles. The high voltage battery could catch fire when charged to full or nearly full capacity. | A battery fire increases the risk of injury.
+- 22V930000 | STRUCTURE | STRUCTURE:BODY:ROOF AND PILLARS | General Motors, LLC (GM) is recalling certain 2017-2023 Chevrolet Bolt EV vehicles. After a crash with seat belt pretensioner deployment, the pretensioner exhaust may ignite carpet fibers near the B-pillar, causing a fire. | A vehicle fire can increase the risk of injury.
+- 23V845000 | STRUCTURE | STRUCTURE:BODY:ROOF AND PILLARS | General Motors, LLC (GM) is recalling certain 2017-2023 Chevrolet Bolt EV vehicles. This recall includes certain vehicles previously repaired incorrectly under NHTSA recall number 22V-930. After a crash with seat belt pretensioner deployment, the pretensioner… | A fire increases the risk of injury.
+RECALL GROUPS (each needs at least one InspectionStep whose recall is one of its campaigns): ELECTRICAL SYSTEM ; STRUCTURE
+EVIDENCE GROUPS (ODI | components | crash/fire | mph stated | excerpt). A step cites ODI numbers only from the one group whose family matches the step:
+[G1] family ELECTRICAL SYSTEM · 1 owner complaints in NHTSA · recalls in this family: 21V560000, 20V701000 · only 1 listed: cite all of them, never borrow from another group
+  - 11780286 | POWER TRAIN,ELECTRICAL SYSTEM,FUEL/PROPULSION SYSTEM |  | - | The component at issue is the high-voltage propulsion battery pack on a 2017 Chevrolet Bolt EV. The vehicle is currently at a Chevrolet dealership and is available for inspection. This vehicle is subject to NHTSA recall 21V560 / GM recall N212343881 for a high-voltage battery fire risk. In 2026, GM…
+[G2] family STRUCTURE · 0 owner complaints in NHTSA · recalls in this family: 22V930000, 23V845000 · only 0 listed: cite all of them, never borrow from another group
+[G3] family STEERING · 43 owner complaints in NHTSA · recalls in this family: none
+  - 11480627 | STEERING |  | 45 | The steering is very tight compared to other like models I have driven. I have, on several occasions almost had low speed collisions when turning. When turning at speeds below 45 MPH, the steering wheel will not return to center without applying what I would consider to be excessive force by the dr…
+  - 11774794 | STEERING |  | - | The steering wheel fails to return to center after turning and will stay stuck in the turned position. In looking through forums, it appears to be a common issue for Bolts that Chevrolet has not taken accountability for as no recall has been issued even though the complaints are quite numerous with…
+  - 11770737 | STEERING |  | - | The steering (rack and pinion) is dangerous. My previous 2019 bolt with 43000 miles handled great and this one (17 with 36xxx) I have to keep both hands on the wheel at all times because it pulls after a turn and the wheel doesn’t find center so I am constantly sawing at the steering wheel. At high…
+  - 11767165 | STEERING |  | - | The steering rack is binding and has malfunctioned. The steering wheel does not return to center after turning and vibrates or wobbles while driving, which may impair steering control and makes the vehicle unsafe to drive. The problem was diagnosed and confirmed by a certified automotive repair sho…
+  - 11761183 | STEERING |  | - | I am reporting a potential steering system safety defect involving my 2017 Chevrolet Bolt EV. The problem began at approximately 22,800 miles. The steering wheel developed a grinding noise, a noticeable catching/binding sensation when turned, and would not return to center normally after a turn. Th…
+[G4] family SUSPENSION · 2 owner complaints in NHTSA · recalls in this family: none · only 2 listed: cite all of them, never borrow from another group
+  - 11773587 | SUSPENSION |  | - | I was driving on a smooth road when I felt a mild bump and started smelling smoke and saw smoke trailing from behind the car. I immediately pulled into a parking lot and saw that the rear driver side wheel was at an extreme odd angle relative to the car. A suspension beam under the rear of the car …
+  - 11424896 | STEERING,SUSPENSION |  | - | Steering wheel does not return easily to stationary position after being turned. As a result, wheel must be manually turned in order to straighten steering. This can be particularly cumbersome when in a deep curve or while maneuvering around parking lots, U-turn, etc.
+[G5] family LANE DEPARTURE · 2 owner complaints in NHTSA · recalls in this family: none · only 2 listed: cite all of them, never borrow from another group
+  - 11485170 | LANE DEPARTURE,FORWARD COLLISION AVOIDANCE |  | - | When driving down the road with no other vehicles around the blind spot warning light On the passenger side mirror will illuminate and turn off and on several times with no vehicles around. Which inadvertently triggers the forward collision system and locks up the brakes on the car. Once the forwar…
+  - 11466631 | STEERING,LANE DEPARTURE |  | - | Steering won't return to center; bad steering gear; steering sticking in one direction
+[G6] family POWER TRAIN · 1 owner complaints in NHTSA · recalls in this family: none · only 1 listed: cite all of them, never borrow from another group
+  - 11780286 | POWER TRAIN,ELECTRICAL SYSTEM,FUEL/PROPULSION SYSTEM |  | - | The component at issue is the high-voltage propulsion battery pack on a 2017 Chevrolet Bolt EV. The vehicle is currently at a Chevrolet dealership and is available for inspection. This vehicle is subject to NHTSA recall 21V560 / GM recall N212343881 for a high-voltage battery fire risk. In 2026, GM…
+[G7] family FUEL · 1 owner complaints in NHTSA · recalls in this family: none · only 1 listed: cite all of them, never borrow from another group
+  - 11780286 | POWER TRAIN,ELECTRICAL SYSTEM,FUEL/PROPULSION SYSTEM |  | - | The component at issue is the high-voltage propulsion battery pack on a 2017 Chevrolet Bolt EV. The vehicle is currently at a Chevrolet dealership and is available for inspection. This vehicle is subject to NHTSA recall 21V560 / GM recall N212343881 for a high-voltage battery fire risk. In 2026, GM…
+SPEED COMPLAINTS (for the drive phase only):
