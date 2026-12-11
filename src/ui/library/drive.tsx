@@ -48,7 +48,7 @@ export const SymptomBand = defineComponent({
           {mph != null && <i style={{ left: `${(Math.min(mph, scale) / scale) * 100}%` }} />}
         </div>
         <p><b>{lo}–{hi} mph</b> · {str(props.symptom)}</p>
-        <Evidence shown={c.shown} label={`${reports(c.shown.length)} · ${titleCase(c.family ?? "")}`} testid="band-evidence" />
+        <Evidence key={`${lo}-${hi}:${c.shown.map((x) => x.odi).join(",")}`} shown={c.shown} label={`${reports(c.shown.length)} · ${titleCase(c.family ?? "")}`} testid="band-evidence" />
       </article>
     );
   },

@@ -4,8 +4,8 @@ import { useState } from "react";
 import { action, defineComponent, useTriggerAction } from "@openuidev/react-lang";
 import { z } from "zod";
 import { bodyOptions, BODIES, type Body } from "../../domain/request";
-import { knownFamily, lookupNumber, type EvidenceIndex } from "../../domain/evidence";
-import { arr, num, reports, str, titleCase, useHost, useVar } from "./context";
+import { knownFamily, lookupNumber, type Complaint, type EvidenceIndex, type Recall } from "../../domain/evidence";
+import { arr, num, readable, reports, str, titleCase, useHost, useVar } from "./context";
 import { SHAPES, ZONES, heatColor, zoneAt, type Zone } from "./silhouettes";
 
 const zone = z.enum(ZONES);
@@ -138,30 +138,33 @@ export const RecallTag = defineComponent({
   props: z.object({ campaign: z.string(), zone, title: z.string(), remedy: z.string().optional() }),
   component: ({ props }) => {
     const { ix } = useHost();
-    const [open, setOpen] = useState(false);
     const hit = ix ? lookupNumber(ix, props.campaign) : null;
     if (!hit || hit.kind !== "recall") return null; // not a real campaign of this car: never shown
-    const r = hit.recall;
-    const park = r.parkIt || r.parkOutSide;
-    return (
-      <article className={`ht-recall${park ? " park" : ""}`} data-testid="recalltag" data-campaign={r.campaign}>
-        <button type="button" className="ht-recall-head" aria-expanded={open} onClick={() => setOpen(!open)}>
-          <span className="ht-chip ht-chip-recall">Recall {r.campaign}</span>
-          <span className="ht-recall-title">{titleCase(r.group)}</span>
-        </button>
-        {park && <p className="ht-recall-park">NHTSA says: {r.parkIt ? "do not drive this car until fixed" : "park it outside, away from buildings"}.</p>}
-        {r.consequence && <p className="ht-recall-text">{r.consequence}</p>}
-        {open && (
-          <div className="ht-recall-more">
-            <p>{r.summary}</p>
-            {r.remedy && <p><b>Fix:</b> {r.remedy}</p>}
-            <p className="ht-muted">Ask the seller for proof this recall was done, or check the VIN at nhtsa.gov/recalls.</p>
-          </div>
-        )}
-      </article>
-    );
+    return <RecallCard key={hit.recall.campaign} r={hit.recall} />;
   },
 });
+
+function RecallCard({ r }: { r: Recall }) {
+  const [open, setOpen] = useState(false);
+  const park = r.parkIt || r.parkOutSide;
+  return (
+    <article className={`ht-recall${park ? " park" : ""}`} data-testid="recalltag" data-campaign={r.campaign}>
+      <button type="button" className="ht-recall-head" aria-expanded={open} onClick={() => setOpen(!open)}>
+        <span className="ht-chip ht-chip-recall">Recall {r.campaign}</span>
+        <span className="ht-recall-title">{titleCase(r.group)}</span>
+      </button>
+      {park && <p className="ht-recall-park">NHTSA says: {r.parkIt ? "do not drive this car until fixed" : "park it outside, away from buildings"}.</p>}
+      {r.consequence && <p className="ht-recall-text">{r.consequence}</p>}
+      {open && (
+        <div className="ht-recall-more">
+          <p>{r.summary}</p>
+          {r.remedy && <p><b>Fix:</b> {r.remedy}</p>}
+          <p className="ht-muted">Ask the seller for proof this recall was done, or check the VIN at nhtsa.gov/recalls.</p>
+        </div>
+      )}
+    </article>
+  );
+}
 
 type Row = { odi?: unknown };
 export const ComplaintList = defineComponent({
@@ -171,33 +174,37 @@ export const ComplaintList = defineComponent({
   component: ({ props }) => {
     const { ix } = useHost();
     const current = useZone();
-    const [all, setAll] = useState(false);
     if (!ix) return null;
     // Rows are re-read from the host index by ODI, so only real complaints of this car can appear.
-    const rows = arr<Row>(props.rows).map((r) => ix.byOdi.get(str(r.odi))).filter((c) => !!c);
+    const rows = arr<Row>(props.rows).map((r) => ix.byOdi.get(str(r.odi))).filter((c): c is Complaint => !!c);
     const fam = knownFamily(ix, current);
     const total = fam ? ix.famCount.get(fam) ?? 0 : rows.length;
-    const shown = all ? rows.slice(0, 25) : rows.slice(0, 5);
-    return (
-      <section className="ht-complaints" data-testid="complaintlist" aria-live="polite">
-        <h3>{fam ? `${titleCase(fam)}: ${reports(total)}` : "Owner reports"}</h3>
-        {shown.length === 0 && <p className="ht-muted">No owner reports for this area.</p>}
-        <ol>
-          {shown.map((c) => (
-            <li key={c.odi} data-odi={c.odi}>
-              <div className="ht-quote-meta">
-                <span>ODI {c.odi}</span>
-                {c.date && <span>{c.date.slice(-4)}</span>}
-                {c.crash && <span className="ht-chip ht-chip-danger">crash</span>}
-                {c.fire && <span className="ht-chip ht-chip-danger">fire</span>}
-                {num(c.mph[0]) != null && <span className="ht-chip">{c.mph.join("–")} mph</span>}
-              </div>
-              <q>{c.text}</q>
-            </li>
-          ))}
-        </ol>
-        {!all && rows.length > 5 && <button type="button" className="ht-link" onClick={() => setAll(true)}>Show {Math.min(25, rows.length) - 5} more</button>}
-      </section>
-    );
+    return <Quotes key={fam ?? ""} rows={rows} heading={fam ? `${titleCase(fam)}: ${reports(total)}` : "Owner reports"} />;
   },
 });
+
+function Quotes({ rows, heading }: { rows: Complaint[]; heading: string }) {
+  const [all, setAll] = useState(false);
+  const shown = all ? rows.slice(0, 25) : rows.slice(0, 5);
+  return (
+    <section className="ht-complaints" data-testid="complaintlist" aria-live="polite">
+      <h3>{heading}</h3>
+      {shown.length === 0 && <p className="ht-muted">No owner reports for this area.</p>}
+      <ol>
+        {shown.map((c) => (
+          <li key={c.odi} data-odi={c.odi}>
+            <div className="ht-quote-meta">
+              <span>ODI {c.odi}</span>
+              {c.date && <span>{c.date.slice(-4)}</span>}
+              {c.crash && <span className="ht-chip ht-chip-danger">crash</span>}
+              {c.fire && <span className="ht-chip ht-chip-danger">fire</span>}
+              {num(c.mph[0]) != null && <span className="ht-chip">{c.mph.join("–")} mph</span>}
+            </div>
+            <q>{readable(c.text)}</q>
+          </li>
+        ))}
+      </ol>
+      {!all && rows.length > 5 && <button type="button" className="ht-link" onClick={() => setAll(true)}>Show {Math.min(25, rows.length) - 5} more</button>}
+    </section>
+  );
+}

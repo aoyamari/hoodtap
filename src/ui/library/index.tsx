@@ -3,7 +3,7 @@
 // WalkAwayRule. The prompt text is generated at build time into src/generated/system-prompt.ts.
 import { createLibrary, defineAction, defineComponent } from "@openuidev/react-lang";
 import { z } from "zod";
-import { arr, str } from "./context";
+import { arr, carName, str } from "./context";
 import { GoButton, Note, PhaseBar, PhaseTab } from "./shell";
 import { CarThermal, ComplaintList, HotZone, RecallTag, ScanSummary } from "./scan";
 import { DashLamp, InspectionStep } from "./walk";
@@ -40,7 +40,7 @@ export const App = defineComponent({
   props: z.object({ car: z.string(), bar: PhaseBar.ref, body: Phase.ref }),
   component: ({ props, renderNode }) => {
     const { ix } = useHost();
-    const car = ix ? `${ix.snap.car.year} ${ix.snap.car.make} ${ix.snap.car.model}` : str(props.car);
+    const car = ix ? carName(ix.snap.car.year, ix.snap.car.make, ix.snap.car.model) : str(props.car);
     return (
       <div className="ht-app" data-testid="app">
         <h1 className="ht-car">{car}</h1>

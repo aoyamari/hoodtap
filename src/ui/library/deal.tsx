@@ -22,14 +22,14 @@ export const Leverage = defineComponent({
     if (!ix) return null;
     const src = sourceText(ix, props.source);
     if (!src) return null; // the point must rest on a real recall or owner report of this car
-    const active = props.active !== false;
     const key = str(props.source);
+    const active = props.active !== false;
     return (
       <div className={`ht-lever${active ? " active" : ""}`} data-testid="leverage" data-active={active} data-source={key}>
         <div>
           <span className={`ht-chip ht-kind-${props.kind}`}>{props.kind === "recall" ? "Recall" : props.kind === "failed_check" ? "Your check failed" : "Owner pattern"}</span>
           <b>{str(props.label)}</b>
-          <span className="ht-muted"> · {src}</span>
+          {!str(props.label).includes(key) && <span className="ht-muted"> · {src}</span>}
           {!active && <p className="ht-muted">Applies only if you mark that check Fail.</p>}
         </div>
         {active && (

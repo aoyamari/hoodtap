@@ -24,3 +24,18 @@ export const titleCase = (s: string) => s.toLowerCase().replace(/(^|[\s/(-])([a-
 export function useVar(name: string): unknown {
   return useGetFieldValue()(undefined, name);
 }
+
+/** "2015 HONDA CR-V" → "2015 Honda CR-V": words with digits, hyphens or ≤3 letters stay as NHTSA writes them. */
+export function carName(year: number, make: string, model: string): string {
+  const word = (w: string) => (/[\d-]/.test(w) || w.length <= 3 ? w : titleCase(w));
+  return [String(year), ...make.split(" ").map(word), ...model.split(" ").map(word)].join(" ");
+}
+
+const KEEP = new Set(["ABS", "NHTSA", "VIN", "TPMS", "CVT", "SRS", "ESC", "EPS", "AC", "A/C", "ODI", "SUV", "EV", "USA", "US", "TL", "OK", "AWD", "FWD", "RPM", "MPH", "CEL", "DTC", "ECM", "PCM", "TCM", "BCM"]);
+/** NHTSA narratives are often ALL CAPS; show them in sentence case (same words, easier to read). */
+export function readable(text: string): string {
+  const letters = text.replace(/[^A-Za-z]/g, "");
+  if (!letters || letters.replace(/[^A-Z]/g, "").length / letters.length < 0.8) return text;
+  const lower = text.toLowerCase().replace(/\b([a-z/]+)\b/g, (w) => (KEEP.has(w.toUpperCase()) ? w.toUpperCase() : w));
+  return lower.replace(/(^\s*|[.!?]\s+)([a-z])/g, (_m, a: string, b: string) => a + b.toUpperCase()).replace(/\bi\b/g, "I");
+}

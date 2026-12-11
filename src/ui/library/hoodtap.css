@@ -30,10 +30,10 @@
 .ht-sev-medium { background: #2a2208; color: var(--ht-amber); border-color: #5a4710; }
 
 /* scan */
-.ht-summary { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.ht-summary { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
 .ht-summary-cell { background: var(--ht-surface); border-radius: 12px; padding: 10px 8px; display: flex; flex-direction: column; }
-.ht-summary-cell:first-child { grid-column: span 3; flex-direction: row; align-items: baseline; gap: 8px; }
-.ht-summary-cell b { font-size: 1.4rem; font-variant-numeric: tabular-nums; }
+.ht-summary-cell:first-child { grid-column: span 4; flex-direction: row; align-items: baseline; gap: 8px; }
+.ht-summary-cell b { font-size: 1.25rem; font-variant-numeric: tabular-nums; }
 .ht-summary-cell:first-child b { font-size: 2rem; color: var(--ht-amber); }
 .ht-summary-cell span { color: var(--ht-muted); font-size: .8rem; }
 .ht-thermal { margin: 0; background: radial-gradient(120% 90% at 50% 40%, #1a0b2c, #07030c); border: 1px solid var(--ht-line); border-radius: var(--ht-radius); padding: 10px 8px 8px; }

@@ -4,7 +4,7 @@ import { useState } from "react";
 import { defineComponent, reactive, useIsStreaming, useStateField } from "@openuidev/react-lang";
 import { z } from "zod";
 import { LAMPS, checkLamp, checkStep, type ShownComplaint } from "../../domain/evidence";
-import { reports, str, titleCase, useHost } from "./context";
+import { readable, reports, str, titleCase, useHost } from "./context";
 import { ZONES } from "./silhouettes";
 
 export function Evidence({ shown, label, testid = "evidence" }: { shown: ShownComplaint[]; label: string; testid?: string }) {
@@ -25,7 +25,7 @@ export function Evidence({ shown, label, testid = "evidence" }: { shown: ShownCo
                 {s.complaint?.crash && <span className="ht-chip ht-chip-danger">crash</span>}
                 {s.complaint?.fire && <span className="ht-chip ht-chip-danger">fire</span>}
               </span>
-              {s.complaint && <q>{s.complaint.text}</q>}
+              {s.complaint && <q>{readable(s.complaint.text)}</q>}
             </li>
           ))}
         </ul>
@@ -68,12 +68,13 @@ export const InspectionStep = defineComponent({
       <article className={`ht-step sev-${props.severity}${v ? ` v-${v}` : ""}`} data-testid="step" data-step-name={str(props.name)} data-family={c.family ?? ""} data-shown={c.shown.length} data-topups={c.topUps}>
         <header>
           <span className={`ht-chip ht-sev-${props.severity}`}>{props.severity === "high" ? "High risk" : props.severity === "medium" ? "Medium" : "Low"}</span>
-          <span className="ht-step-where">{titleCase(str(props.zone))} · {titleCase(c.family ?? "")}</span>
+          <span className="ht-step-where">{[...new Set([titleCase(str(props.zone)), titleCase(c.family ?? "")])].filter(Boolean).join(" · ")}</span>
         </header>
         <h3>{str(props.title)}</h3>
         <p className="ht-step-how">{str(props.how)}</p>
         {c.recall && <p className="ht-step-recall"><span className="ht-chip ht-chip-recall">Recall {c.recall.campaign}</span> ask for proof it was fixed</p>}
-        <Evidence shown={c.shown} label={label} />
+        {/* keyed by step: React reuses components by position across phases, which would carry an open list over */}
+        <Evidence key={str(props.name)} shown={c.shown} label={label} />
         <div className="ht-verdict" role="group" aria-label={`Result for ${str(props.title)}`}>
           {VERDICTS.map(([val, text]) => (
             <button key={val} type="button" data-step={str(props.name)} data-v={val} aria-pressed={v === val} className={v === val ? "on" : ""} disabled={streaming} onClick={() => field.setValue(v === val ? "" : val)}>
@@ -105,7 +106,7 @@ export const DashLamp = defineComponent({
         <span className="ht-lamp-icon" aria-hidden>{LAMP_TEXT[props.lamp as keyof typeof LAMP_TEXT] ?? "!"}</span>
         <div>
           <b>{str(props.label)}</b>
-          <Evidence shown={c.shown} label={reports(c.shown.length)} testid="lamp-evidence" />
+          <Evidence key={`${str(props.lamp)}:${c.shown.map((x) => x.odi).join(",")}`} shown={c.shown} label={reports(c.shown.length)} testid="lamp-evidence" />
         </div>
       </div>
     );
