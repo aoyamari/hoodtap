@@ -1,6 +1,6 @@
 * { box-sizing: border-box; }
 html, body { margin: 0; background: var(--ht-bg); color: var(--ht-text); font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; -webkit-text-size-adjust: 100%; }
-.hx { max-width: 560px; margin: 0 auto; padding: 12px 14px calc(24px + env(safe-area-inset-bottom)); min-height: 100vh; display: flex; flex-direction: column; }
+.hx { max-width: 560px; margin: 0 auto; padding: 12px 14px calc(88px + env(safe-area-inset-bottom)); min-height: 100vh; display: flex; flex-direction: column; }
 .hx-home, .hx-car { flex: 1; }
 .hx-hero { padding: 18px 0 8px; }
 .hx-logo { margin: 0; font-weight: 900; letter-spacing: .12em; text-transform: uppercase; font-size: .85rem; background: linear-gradient(90deg, #7b2cbf, #ff5a36, #ffb02e); -webkit-background-clip: text; background-clip: text; color: transparent; }
