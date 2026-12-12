@@ -541,13 +541,13 @@ const HoloCar3D = memo(function HoloCar3D({ body, zones, onSelectZone, onToggle2
         controls.zoomSpeed = 0.6;
         controls.minPolarAngle = Math.PI * 0.18;
         controls.maxPolarAngle = Math.PI * 0.49;
-        controls.autoRotate = !reduced;
-        controls.autoRotateSpeed = 0.7;
+        controls.autoRotate = true;
+        controls.autoRotateSpeed = reduced ? 0.35 : 0.7;
         let idleTimer = 0;
         const onStart = () => { controls.autoRotate = false; window.clearTimeout(idleTimer); };
         const onEnd = () => {
           window.clearTimeout(idleTimer);
-          if (!reduced) idleTimer = window.setTimeout(() => (controls.autoRotate = true), 2500);
+          idleTimer = window.setTimeout(() => (controls.autoRotate = true), 2500);
         };
         controls.addEventListener("start", onStart);
         controls.addEventListener("end", onEnd);
@@ -742,11 +742,11 @@ const HoloCar3D = memo(function HoloCar3D({ body, zones, onSelectZone, onToggle2
           for (const b of beacons) {
             const goal = b === hovered ? 1.6 : 1;
             b.hover += (goal - b.hover) * Math.min(1, dt * 12);
-            const pulse = reduced ? 1 : 1 + Math.sin(t * 4 + b.phase * Math.PI * 2) * (b.on ? 0.15 : 0.05);
+            const pulse = reduced ? 1 + Math.sin(t * 1.5 + b.phase * Math.PI * 2) * 0.04 : 1 + Math.sin(t * 4 + b.phase * Math.PI * 2) * (b.on ? 0.15 : 0.05);
             b.core.scale.setScalar(b.baseR * pulse * b.hover);
             b.rings.forEach((r, k) => {
               r.quaternion.copy(camera.quaternion);
-              const p = reduced ? 0.35 : (t * 0.7 + b.phase + k * 0.5) % 1;
+              const p = reduced ? (t * 0.35 + b.phase + k * 0.5) % 1 : (t * 0.7 + b.phase + k * 0.5) % 1;
               r.scale.setScalar((1 + p * 2.2) * b.hover);
               (r.material as T3.MeshBasicMaterial).opacity = (1 - p) * (b.on ? 0.85 : 0.3);
             });

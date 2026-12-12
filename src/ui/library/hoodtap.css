@@ -6,8 +6,10 @@
 }
 .ht-app { display: flex; flex-direction: column; gap: 12px; }
 .ht-car { font-size: 1.35rem; margin: 4px 0 0; letter-spacing: .01em; }
-.ht-phasebar { position: sticky; top: 0; z-index: 5; display: flex; gap: 4px; overflow-x: auto; padding: 8px 0; background: linear-gradient(var(--ht-bg) 80%, transparent); scrollbar-width: none; }
-.ht-phasebar button { flex: 1 0 auto; min-height: 44px; padding: 6px 10px; border-radius: 999px; border: 1px solid var(--ht-line); background: var(--ht-surface); color: var(--ht-muted); font: inherit; font-size: .85rem; display: flex; align-items: center; gap: 6px; }
+.ht-phasebar { position: sticky; top: 0; z-index: 5; display: flex; gap: 4px; overflow-x: auto; padding: 10px 0; background: var(--ht-bg); border-bottom: 1px solid rgba(255,255,255,0.06); scrollbar-width: none; }
+@supports (backdrop-filter: blur(8px)) { .ht-phasebar { background: rgba(11,6,18,0.88); backdrop-filter: blur(8px); } }
+.ht-phasebar button { flex: 1 0 auto; min-height: 44px; padding: 6px 10px; border-radius: 999px; border: 1px solid var(--ht-line); background: var(--ht-surface); color: var(--ht-muted); font: inherit; font-size: .85rem; display: flex; align-items: center; gap: 6px; cursor: pointer; transition: border-color .15s, background .15s, box-shadow .15s; }
+.ht-phasebar button:hover { border-color: rgba(255,255,255,0.25); background: var(--ht-surface-2); }
 .ht-phasebar button.on { background: var(--ht-amber); color: #1a0d00; border-color: var(--ht-amber); font-weight: 700; }
 .ht-phasebar-n { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: rgba(255,255,255,.08); font-size: .75rem; }
 .ht-phase h2 { margin: 6px 0 2px; font-size: 1.2rem; }
@@ -39,7 +41,8 @@
 .ht-thermal { margin: 0; background: radial-gradient(120% 90% at 50% 40%, #1a0b2c, #07030c); border: 1px solid var(--ht-line); border-radius: var(--ht-radius); padding: 10px 8px 8px; }
 .ht-thermal svg { width: 100%; height: auto; display: block; }
 .ht-zones { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
-.ht-zone { display: flex; align-items: center; gap: 6px; min-height: 44px; padding: 4px 12px 4px 6px; border-radius: 999px; border: 1px solid var(--ht-line); background: var(--ht-surface); color: var(--ht-text); font: inherit; font-size: .85rem; }
+.ht-zone { display: flex; align-items: center; gap: 6px; min-height: 44px; padding: 4px 12px 4px 6px; border-radius: 999px; border: 1px solid var(--ht-line); background: var(--ht-surface); color: var(--ht-text); font: inherit; font-size: .85rem; cursor: pointer; transition: border-color .15s, box-shadow .15s; }
+.ht-zone:hover { border-color: rgba(255,255,255,0.25); box-shadow: 0 0 10px rgba(123,44,191,0.12); }
 .ht-zone i { width: 18px; height: 18px; border-radius: 50%; box-shadow: 0 0 10px currentColor; }
 .ht-zone.on { border-color: #fff; background: var(--ht-surface-2); }
 .ht-zone-count { color: var(--ht-muted); font-size: .75rem; }

@@ -49,14 +49,14 @@ async function main() {
     console.log(`\n=== ${vp.width}x${vp.height} ===`);
     console.log(`overlap:`, overlap);
 
-    if (Array.isArray(overlap.overlaps) && overlap.overlaps.length === 0) {
+    if (typeof overlap === "object" && Array.isArray(overlap.overlaps) && overlap.overlaps.length === 0) {
       console.log("✓ 0 overlap — clean");
     } else {
       console.log("✗ OVERLAP DETECTED");
       process.exitCode = 1;
     }
 
-    if (overlap.overflowX > 0) {
+    if (typeof overlap === "object" && overlap.overflowX > 0) {
       console.log(`✗ horizontal overflow: ${overlap.overflowX}px`);
       process.exitCode = 1;
     } else {

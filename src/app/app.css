@@ -9,7 +9,8 @@ html, body { margin: 0; background: var(--ht-bg); color: var(--ht-text); font-fa
 .hx h2 { font-size: 1.05rem; margin: 22px 0 10px; }
 .hx-muted { color: var(--ht-muted); font-weight: 400; font-size: .85rem; }
 .hx-presets { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
-.hx-card { width: 100%; min-height: 64px; display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; border-radius: var(--ht-radius); border: 1px solid var(--ht-line); background: linear-gradient(100deg, var(--ht-surface) 60%, #2a0f2f); color: var(--ht-text); font: inherit; text-align: left; }
+.hx-card { width: 100%; min-height: 64px; display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; border-radius: var(--ht-radius); border: 1px solid var(--ht-line); background: linear-gradient(100deg, var(--ht-surface) 60%, #2a0f2f); color: var(--ht-text); font: inherit; text-align: left; cursor: pointer; transition: border-color .15s, box-shadow .15s, transform .15s; }
+.hx-card:hover { border-color: rgba(255,255,255,0.2); box-shadow: 0 0 18px rgba(123,44,191,0.15); transform: translateY(-1px); }
 .hx-card b { font-size: 1.05rem; }
 .hx-card span { color: var(--ht-muted); font-size: .85rem; }
 .hx-garage { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
