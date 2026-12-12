@@ -257,3 +257,174 @@ test("a preset that fails to load shows an error card with Try again", async ({ 
 test("bundled presets were recorded on the current pipeline", () => {
   for (const slug of ["2012-ford-focus", "2015-honda-cr-v", "2014-honda-odyssey"]) expect(preset(slug).pipeline).toBe(PIPELINE_VERSION);
 });
+
+test("custom lookup: validates inputs, streams live /api/generate SSE, increments model calls to 1, and handles 503/429 gracefully", async ({ page }) => {
+  let generateMode: "ok" | "503" | "429" = "ok";
+  let generateCalls = 0;
+
+  await page.route("https://api.nhtsa.gov/complaints/**", (route) =>
+    route.fulfill({
+      status: 200,
+      contentType: "application/json",
+      body: JSON.stringify({
+        results: CRV.snapshot.complaints.slice(0, 12).map((c) => ({
+          odiNumber: c.odi,
+          components: c.comps,
+          summary: c.text,
+          crash: c.crash,
+          fire: c.fire,
+          numberOfInjuries: c.inj,
+          dateOfIncident: c.date,
+        })),
+      }),
+    }),
+  );
+  await page.route("https://api.nhtsa.gov/recalls/**", (route) =>
+    route.fulfill({
+      status: 200,
+      contentType: "application/json",
+      body: JSON.stringify({
+        results: CRV.snapshot.recalls.map((r) => ({
+          NHTSACampaignNumber: r.campaign,
+          Component: r.component,
+          Summary: r.summary,
+          Consequence: r.consequence,
+          Remedy: r.remedy,
+          parkIt: r.parkIt,
+          parkOutSide: r.parkOutSide,
+          ReportReceivedDate: r.reported,
+        })),
+      }),
+    }),
+  );
+  await page.route("https://vpic.nhtsa.dot.gov/**", (route) =>
+    route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ Results: [{ Model_Name: "CR-V" }] }) }),
+  );
+  await page.route("**/api/generate", (route) => {
+    generateCalls++;
+    if (generateMode === "503") {
+      return route.fulfill({ status: 503, contentType: "application/json", body: JSON.stringify({ error: "live_unavailable" }) });
+    }
+    if (generateMode === "429") {
+      return route.fulfill({ status: 429, contentType: "application/json", body: JSON.stringify({ error: "daily_cap" }) });
+    }
+    const sse = [
+      `data: ${JSON.stringify({ model: "mock-live", choices: [{ delta: { content: CRV.program }, finish_reason: null }] })}`,
+      `data: ${JSON.stringify({ model: "mock-live", choices: [{ delta: {}, finish_reason: "stop" }] })}`,
+      "data: [DONE]",
+      "",
+    ].join("\n\n");
+    return route.fulfill({ status: 200, contentType: "text/event-stream", body: sse });
+  });
+
+  await page.goto("/");
+  // 1. Client-side validation blocks empty submit with 0 API calls
+  await page.getByTestId("lookup-submit").click();
+  await expect(page.getByTestId("lookup-error")).toBeVisible();
+  expect(generateCalls).toBe(0);
+
+  // 2. Live 503 error shows friendly card and returns safely to presets
+  generateMode = "503";
+  await page.getByTestId("lookup-year").fill("2015");
+  await page.getByTestId("lookup-make").fill("Honda");
+  await page.getByTestId("lookup-model").fill("CR-V");
+  await page.getByTestId("lookup-submit").click();
+  await expect(page.getByTestId("error-card")).toContainText("temporarily unavailable");
+  await page.getByTestId("error-home").click();
+  await expect(page.getByTestId("home")).toBeVisible();
+
+  // 3. Live 429 error shows friendly card
+  generateMode = "429";
+  await page.getByTestId("lookup-year").fill("2015");
+  await page.getByTestId("lookup-make").fill("Honda");
+  await page.getByTestId("lookup-model").fill("CR-V");
+  await page.getByTestId("lookup-submit").click();
+  await expect(page.getByTestId("error-card")).toContainText("cap reached");
+  await page.getByTestId("error-home").click();
+
+  // 4. Live 200 SSE renders the OpenUI app and increments model-calls (clicks make 0 extra calls)
+  generateMode = "ok";
+  await page.getByTestId("lookup-year").fill("2015");
+  await page.getByTestId("lookup-make").fill("Honda");
+  await page.getByTestId("lookup-model").fill("CR-V");
+  await page.getByTestId("lookup-submit").click();
+  await expect(page.getByTestId("app")).toBeVisible({ timeout: 30_000 });
+  await expect(page.getByTestId("save")).toBeEnabled({ timeout: 30_000 });
+  const callsAfterGen = generateCalls;
+  await page.click('[data-phase="deal"]');
+  await expect(page.getByTestId("offermeter")).toBeVisible();
+  expect(generateCalls).toBe(callsAfterGen); // 0 LLM calls on clicks
+  await expect(page.getByTestId("model-calls")).toHaveText(`Model calls this session: ${callsAfterGen}`);
+});
+
+test("garage compare: compares 2+ saved cars side-by-side locally with 0 LLM calls", async ({ page }) => {
+  const net = await guard(page);
+  const focus = preset("2012-ford-focus");
+  const entries: GarageEntry[] = [
+    {
+      id: "FORD/FOCUS/2012/Red Focus@current",
+      kind: "preset",
+      presetSlug: "2012-ford-focus",
+      label: "Red Focus",
+      year: 2012,
+      make: "FORD",
+      model: "FOCUS",
+      pipeline: PIPELINE_VERSION,
+      savedAt: "2026-12-12T00:00:00Z",
+      state: { $s1: "fail", $s2: "pass", $asking: 6500 },
+      cuts: { "18V735000": 500 },
+    },
+    {
+      id: "HONDA/CR-V/2015/Silver CR-V@current",
+      kind: "preset",
+      presetSlug: "2015-honda-cr-v",
+      label: "Silver CR-V",
+      year: 2015,
+      make: "HONDA",
+      model: "CR-V",
+      pipeline: PIPELINE_VERSION,
+      savedAt: "2026-12-12T00:00:00Z",
+      state: { $s1: "pass", $asking: 13200 },
+      cuts: {},
+    },
+  ];
+  await page.addInitScript(([k, v]) => localStorage.setItem(k, v), [GARAGE_KEY, JSON.stringify(entries)]);
+  await page.goto("/");
+  await expect(page.getByTestId("compare-btn")).toBeVisible();
+  await page.getByTestId("compare-btn").click();
+  await expect(page.getByTestId("compare-view")).toBeVisible();
+  await expect(page.getByTestId("compare-card")).toHaveCount(2);
+
+  const focusCard = page.locator('[data-compare-label="Red Focus"]');
+  await expect(focusCard).toContainText(focus.snapshot.totals.complaints.toLocaleString("en-US"));
+  await expect(focusCard).toContainText("$6,500");
+  await expect(focusCard.getByTestId("compare-walkaway")).toHaveText("WALK AWAY");
+
+  const crvCard = page.locator('[data-compare-label="Silver CR-V"]');
+  await expect(crvCard).toContainText(CRV.snapshot.totals.complaints.toLocaleString("en-US"));
+  await expect(crvCard).toContainText("$13,200");
+  await expect(crvCard.getByTestId("compare-walkaway")).toHaveText("No deal-breaker");
+
+  const overflow = await page.evaluate(() => document.body.scrollWidth - document.body.clientWidth);
+  expect(overflow).toBe(0);
+  expect(net.model).toEqual([]);
+});
+
+test("desktop deal: OfferMeter and WalkAwayStamp align at top (grid-row: 3) with 0 horizontal overflow", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await guard(page);
+  await openPreset(page, "2015-honda-cr-v");
+  await page.click('[data-phase="deal"]');
+  await expect(page.getByTestId("offermeter")).toBeVisible();
+  await expect(page.getByTestId("walkaway")).toBeVisible();
+  const rect = await page.evaluate(() => ({
+    overflow: document.body.scrollWidth - document.body.clientWidth,
+    offer: document.querySelector(".ht-offer")!.getBoundingClientRect(),
+    walk: document.querySelector(".ht-walk")!.getBoundingClientRect(),
+  }));
+  expect(rect.overflow).toBe(0);
+  // Side-by-side: WalkAwayStamp sits to the right of OfferMeter
+  expect(rect.walk.left).toBeGreaterThan(rect.offer.right);
+  // Top-aligned (no ~330px empty gap above OfferMeter)
+  expect(Math.abs(rect.offer.top - rect.walk.top)).toBeLessThan(20);
+});

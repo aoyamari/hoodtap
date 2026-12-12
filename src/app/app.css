@@ -42,11 +42,54 @@ html, body { margin: 0; background: var(--ht-bg); color: var(--ht-text); font-fa
 .hx-saveform input { min-height: 44px; border-radius: 10px; border: 1px solid var(--ht-line); background: var(--ht-bg); color: var(--ht-text); font: inherit; padding: 0 10px; }
 .hx-foot { margin-top: 28px; display: flex; flex-direction: column; gap: 2px; color: var(--ht-muted); font-size: .75rem; border-top: 1px solid var(--ht-line); padding-top: 10px; }
 
+/* ── Live Custom Car Lookup ── */
+.hx-lookup { margin: 18px 0 6px; padding: 14px; border-radius: var(--ht-radius); border: 1px solid var(--ht-line); background: linear-gradient(120deg, var(--ht-surface) 55%, #231036); }
+.hx-lookup-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+.hx-lookup-head h2 { margin: 0; }
+.hx-lookup-form { display: grid; grid-template-columns: 92px 1fr 1fr; gap: 8px; align-items: end; }
+.hx-lookup-form label { display: grid; gap: 4px; color: var(--ht-muted); font-size: .8rem; min-width: 0; }
+.hx-lookup-form input { width: 100%; min-width: 0; min-height: 44px; border-radius: 10px; border: 1px solid var(--ht-line); background: var(--ht-bg); color: var(--ht-text); font: inherit; padding: 0 10px; }
+.hx-lookup-btn { grid-column: 1 / -1; min-height: 46px; border-radius: 10px; border: 0; background: var(--ht-amber); color: #1a0d00; font-weight: 700; cursor: pointer; }
+.hx-lookup-btn:hover { filter: brightness(1.06); }
+.hx-lookup-hint { margin: 8px 0 0; color: var(--ht-muted); font-size: .8rem; line-height: 1.4; }
+.hx-lookup-err { margin: 8px 0 0; color: #ff8a96; font-size: .85rem; }
+.hx-progress { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 12px 0; padding: 12px 14px; border-radius: var(--ht-radius); background: var(--ht-surface); border: 1px solid var(--ht-line); border-left: 3px solid var(--ht-amber); font-size: .9rem; }
+
+/* ── Garage Header & Compare View ── */
+.hx-garage-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin: 22px 0 10px; }
+.hx-garage-head h2 { margin: 0; }
+.hx-compare-btn { min-height: 38px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--ht-amber); background: rgba(255,176,46,.12); color: var(--ht-amber); font-weight: 700; font-size: .85rem; cursor: pointer; }
+.hx-compare-btn:hover { background: var(--ht-amber); color: #1a0d00; }
+.hx-compare { flex: 1; }
+.hx-compare-hdr { margin: 10px 0 16px; }
+.hx-compare-hdr h1 { margin: 0 0 4px; font-size: 1.45rem; }
+.hx-compare-hdr p { margin: 0; }
+.hx-compare-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+.hx-compare-card { background: var(--ht-surface); border: 1px solid var(--ht-line); border-radius: var(--ht-radius); padding: 14px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.hx-compare-card.walkaway { border-color: var(--ht-danger); }
+.hx-compare-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+.hx-compare-top h2 { margin: 0; font-size: 1.05rem; }
+.hx-compare-top p { margin: 2px 0 0; }
+.hx-compare-status { flex: none; padding: 3px 9px; border-radius: 999px; font-size: .72rem; font-weight: 800; letter-spacing: .04em; }
+.hx-compare-status.danger { background: #3a0d16; color: #ff8a96; border: 1px solid var(--ht-danger); }
+.hx-compare-status.ok { background: rgba(61,220,151,.12); color: var(--ht-pass); border: 1px solid rgba(61,220,151,.35); }
+.hx-compare-stats { margin: 0; display: grid; gap: 6px; }
+.hx-compare-stats > div { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; padding: 6px 0; border-bottom: 1px solid rgba(255,255,255,.06); font-size: .9rem; }
+.hx-compare-stats dt { color: var(--ht-muted); }
+.hx-compare-stats dd { margin: 0; font-weight: 700; font-variant-numeric: tabular-nums; }
+.hx-stat-danger { color: var(--ht-danger); }
+.hx-stat-amber { color: var(--ht-amber); }
+.hx-compare-open { margin-top: auto; min-height: 42px; border-radius: 10px; border: 1px solid var(--ht-line); background: var(--ht-surface-2); color: var(--ht-text); font-weight: 600; cursor: pointer; }
+.hx-compare-open:hover { border-color: var(--ht-amber); color: var(--ht-amber); }
+
 /* ── Desktop layout (≥900px) ── */
 @media (min-width: 900px) {
   .hx { max-width: 1080px; padding: 20px 32px calc(40px + env(safe-area-inset-bottom)); }
   .hx-hero h1 { font-size: 2rem; max-width: 640px; }
   .hx-lede { max-width: 600px; }
+  .hx-lookup-form { grid-template-columns: 110px 1fr 1fr auto; }
+  .hx-lookup-btn { grid-column: auto; padding: 0 22px; }
   .hx-presets { grid-template-columns: repeat(3, 1fr); }
+  .hx-compare-grid { grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); }
   .hx-topbar { max-width: 1080px; }
 }

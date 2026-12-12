@@ -182,14 +182,12 @@
   /* Dash lamps in 2-column grid */
   .ht-row > .ht-lamp { flex: 1 1 280px; }
 
-  /* Deal phase: OfferMeter left, WalkAwayStamp right */
+  /* Deal phase: OfferMeter left (top-aligned at row 3), WalkAwayStamp & notes right */
   .ht-phase:has(.ht-offer) { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); column-gap: 24px; row-gap: 14px; align-items: start; }
   .ht-phase:has(.ht-offer) > h2,
-  .ht-phase:has(.ht-offer) > .ht-hint,
-  .ht-phase:has(.ht-offer) > .ht-note { grid-column: 1 / -1; }
-  .ht-phase:has(.ht-offer) > .ht-offer { grid-column: 1; grid-row: 4 / span 10; min-width: 0; }
-  .ht-phase:has(.ht-offer) > .ht-offer ~ .ht-note,
-  .ht-phase:has(.ht-offer) > .ht-walk { grid-column: 2; min-width: 0; }
+  .ht-phase:has(.ht-offer) > .ht-hint { grid-column: 1 / -1; }
+  .ht-phase:has(.ht-offer) > .ht-offer { grid-column: 1; grid-row: 3 / span 10; min-width: 0; }
+  .ht-phase:has(.ht-offer) > :not(h2):not(.ht-hint):not(.ht-offer):not(.ht-go) { grid-column: 2; min-width: 0; }
   .ht-phase:has(.ht-offer) > .ht-go { grid-column: 1 / -1; }
 
   /* Leverage: wider cut input */
