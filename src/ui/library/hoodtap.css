@@ -121,17 +121,34 @@
 
 /* ── Desktop layout (≥900px) ── */
 @media (min-width: 900px) {
-  /* Scan phase: 2-column — holo car sticky left, data right */
-  .ht-phase:has(.ht-thermal) { display: flow-root; }
+  /* Scan phase: 2-column grid — holo car sticky left, data right (no overlap) */
+  .ht-phase:has(.ht-thermal) {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    column-gap: 24px;
+    row-gap: 14px;
+    align-items: start;
+  }
+  .ht-phase:has(.ht-thermal) > h2,
+  .ht-phase:has(.ht-thermal) > .ht-hint {
+    grid-column: 1 / -1;
+  }
   .ht-phase:has(.ht-thermal) > .ht-thermal {
-    float: left;
-    width: 56%;
-    margin: 0 24px 16px 0;
+    grid-column: 1;
+    grid-row: 3 / span 20;
     position: sticky;
     top: 72px;
-    z-index: 2;
+    min-width: 0;
+    max-height: calc(100vh - 88px);
+    overflow-y: auto;
   }
-  .ht-phase:has(.ht-thermal) > .ht-go { clear: both; }
+  .ht-phase:has(.ht-thermal) > :not(h2):not(.ht-hint):not(.ht-thermal):not(.ht-go) {
+    grid-column: 2;
+    min-width: 0;
+  }
+  .ht-phase:has(.ht-thermal) > .ht-go {
+    grid-column: 1 / -1;
+  }
   /* wider holo canvas at desktop */
   .ht-holo-stage { aspect-ratio: 16 / 9; }
 
