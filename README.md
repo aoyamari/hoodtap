@@ -2,13 +2,13 @@
 
 **Burn the chat.** A mobile-first used-car inspection app powered by OpenUI and real NHTSA data. No chatbot — 5 full-screen phases, zero LLM calls on clicks, zero fabricated ODI numbers.
 
-[Live demo](https://flourishing-crostata-9c3d8c.netlify.app) · Floor A complete · OpenUI hackathon entry
+[Live demo](https://hoodtap.netlify.app) · Floor A complete · OpenUI hackathon entry
 
 ## What it does
 
 Walk around a used car with what owners told NHTSA. Five phases:
 
-1. **Scan** — thermal silhouette of the car. Hot spots show where this model-year breaks. Tap a zone to read owner complaints.
+1. **Scan** — interactive 3D hologram scanner (`HoloCar3D`, Three.js WebGL with 2D thermal fallback). Thermal hot spots show where this model-year breaks. Tap a zone to read owner complaints.
 2. **Walk around** — checklist built from real recall campaigns. Each step cites actual ODI numbers. Mark pass/fail/skip.
 3. **Cabin & engine** — dashboard lamp replica. Every lamp is backed by matching owner reports.
 4. **Test drive** — drag the speed needle. Symptom bands light up where owners reported trouble at that speed.
@@ -21,7 +21,7 @@ Every number on screen comes from the NHTSA index. The model only decides *what 
 ```bash
 git clone <this-repo> && cd hoodtap
 npm ci
-npm run dev          # Vite dev server at localhost:5173
+npm run dev          # Vite dev server at localhost:5330
 ```
 
 No API key needed — Floor A ships with 3 recorded presets that replay through the live rhythm with 0 model calls.
@@ -29,7 +29,7 @@ No API key needed — Floor A ships with 3 recorded presets that replay through 
 ## Tests
 
 ```bash
-npx vitest run         # 91 unit tests (evidence, request, generate-core, stream, garage, batcher, context)
+npx vitest run         # 97 unit tests (evidence, request, generate-core, stream, garage, batcher, context, HoloCar3D)
 npx playwright install chromium
 npx playwright test    # 16 e2e flows against production build (NHTSA mocked, model calls intercepted)
 npx eslint .           # layer lint (no restricted imports)

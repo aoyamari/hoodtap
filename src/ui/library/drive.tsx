@@ -16,11 +16,11 @@ export const SpeedScrub = defineComponent({
     const a = (-210 + (240 * v) / max) * (Math.PI / 180);
     return (
       <div className="ht-scrub" data-testid="speedscrub">
-        <svg viewBox="0 0 200 120" aria-hidden>
-          <path d="M28,108 A80,80 0 1,1 172,108" fill="none" stroke="#3a1a5c" strokeWidth="10" strokeLinecap="round" />
-          <line x1="100" y1="80" x2={100 + 68 * Math.cos(a)} y2={80 + 68 * Math.sin(a)} stroke="#ffb02e" strokeWidth="4" strokeLinecap="round" />
-          <circle cx="100" cy="80" r="6" fill="#ffb02e" />
-          <text x="100" y="112" textAnchor="middle" className="ht-scrub-num">{v} mph</text>
+        <svg viewBox="0 0 200 130" aria-hidden>
+          <path d="M28,118 A80,80 0 1,1 172,118" fill="none" stroke="#3a1a5c" strokeWidth="10" strokeLinecap="round" />
+          <line x1="100" y1="90" x2={100 + 68 * Math.cos(a)} y2={90 + 68 * Math.sin(a)} stroke="#ffb02e" strokeWidth="4" strokeLinecap="round" />
+          <circle cx="100" cy="90" r="6" fill="#ffb02e" />
+          <text x="100" y="122" textAnchor="middle" className="ht-scrub-num">{v} mph</text>
         </svg>
         <input type="range" min={0} max={max} step={1} value={v} aria-label="Speed in mph" onChange={(e) => field.setValue(Number(e.target.value))} />
       </div>

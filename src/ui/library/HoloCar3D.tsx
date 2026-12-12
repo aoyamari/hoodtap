@@ -641,13 +641,14 @@ const HoloCar3D = memo(function HoloCar3D({ body, zones, onSelectZone, onToggle2
             seen.set(z.zone, k + 1);
             const [x, y, zz] = zonePos(spec, z.zone);
             const heat = clamp01(z.heat);
-            const color = z.on ? new THREE.Color(heatColor(0.3 + heat * 0.55)) : new THREE.Color(0x3b8fa8);
+            const color = new THREE.Color(heatColor(0.28 + heat * 0.7));
             const group = new THREE.Group();
             group.position.set(x, y + k * 0.26, zz);
-            const core = new THREE.Mesh(coreGeom, new THREE.MeshBasicMaterial({ color, transparent: true, depthTest: false, depthWrite: false }));
+            const core = new THREE.Mesh(coreGeom, new THREE.MeshBasicMaterial({ color, transparent: true, opacity: z.on ? 1 : 0.85, depthTest: false, depthWrite: false }));
             core.renderOrder = 20;
-            const rings = [0, 1].map(() => {
-              const m = new THREE.Mesh(ringGeom, new THREE.MeshBasicMaterial({ color, transparent: true, opacity: 0, side: THREE.DoubleSide, depthTest: false, depthWrite: false }));
+            const rings = [0, 1].map((idx) => {
+              const ringColor = z.on && idx === 0 ? new THREE.Color(0xffffff) : color;
+              const m = new THREE.Mesh(ringGeom, new THREE.MeshBasicMaterial({ color: ringColor, transparent: true, opacity: 0, side: THREE.DoubleSide, depthTest: false, depthWrite: false }));
               m.renderOrder = 19;
               group.add(m);
               return m;
@@ -661,7 +662,7 @@ const HoloCar3D = memo(function HoloCar3D({ body, zones, onSelectZone, onToggle2
               group, core, rings, zone: z.zone,
               label: z.family ? titleCase(z.family) : z.zone,
               count: z.count, action: z.action, on: z.on,
-              baseR: z.on ? 0.075 + heat * 0.015 : 0.055,
+              baseR: z.on ? 0.08 + heat * 0.02 : 0.055 + heat * 0.02,
               phase: (i * 0.37) % 1, hover: 1,
             });
             hits.push(hit);
@@ -788,7 +789,7 @@ const HoloCar3D = memo(function HoloCar3D({ body, zones, onSelectZone, onToggle2
   return (
     <div className="ht-holo-wrap" data-testid="holocar">
       {webglOk !== false ? (
-        <div ref={stageRef} className="ht-holo-stage" style={{ position: "relative", width: "100%", aspectRatio: "5 / 3", overflow: "hidden" }}>
+        <div ref={stageRef} className="ht-holo-stage" style={{ position: "relative", width: "100%", overflow: "hidden" }}>
           <div ref={tipRef} className="ht-holo-tip" aria-hidden="true" style={TIP_STYLE} />
         </div>
       ) : (

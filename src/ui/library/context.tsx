@@ -9,10 +9,22 @@ export type HostState = {
   /** dollars the buyer wants off per leverage source number; typed by the buyer, never by the model */
   cuts: Record<string, number>;
   setCut: (source: string, dollars: number | null) => void;
+  /** recall campaigns the seller proved were already fixed (excluded from OfferMeter total) */
+  dismissedRecalls?: Record<string, boolean>;
+  toggleRecallDismissed?: (campaign: string) => void;
+  /** count of steps currently marked fail (for cross-phase PhaseBar badge) */
+  failCount?: number;
 };
 
 export const EvidenceContext = createContext<HostState>({ ix: null, cuts: {}, setCut: () => {} });
 export const useHost = () => useContext(EvidenceContext);
+
+export const nhtsaRecallUrl = (campaign: string) => `https://www.nhtsa.gov/recalls?nhtsaId=${encodeURIComponent(campaign)}`;
+export const nhtsaComplaintsUrl = (ix: EvidenceIndex | null) => {
+  if (!ix) return "https://www.nhtsa.gov/recalls";
+  const { year, make, model } = ix.snap.car;
+  return `https://www.nhtsa.gov/vehicle/${encodeURIComponent(String(year))}/${encodeURIComponent(make)}/${encodeURIComponent(model)}#complaints`;
+};
 
 export const arr = <T = unknown,>(v: unknown): T[] => (Array.isArray(v) ? (v.filter((x) => x != null) as T[]) : []);
 export const str = (v: unknown): string => (v == null ? "" : String(v));

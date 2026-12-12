@@ -4,11 +4,13 @@ import { useState } from "react";
 import { defineComponent, reactive, useIsStreaming, useStateField } from "@openuidev/react-lang";
 import { z } from "zod";
 import { LAMPS, checkLamp, checkStep, type ShownComplaint } from "../../domain/evidence";
-import { readable, reports, str, titleCase, useHost } from "./context";
+import { nhtsaComplaintsUrl, nhtsaRecallUrl, readable, reports, str, titleCase, useHost } from "./context";
 import { ZONES } from "./silhouettes";
 
 export function Evidence({ shown, label, testid = "evidence" }: { shown: ShownComplaint[]; label: string; testid?: string }) {
+  const { ix } = useHost();
   const [open, setOpen] = useState(false);
+  const url = nhtsaComplaintsUrl(ix);
   return (
     <div className="ht-evidence" data-testid={testid}>
       <button type="button" className="ht-evidence-head" aria-expanded={open} onClick={() => setOpen(!open)} disabled={shown.length === 0}>
@@ -20,7 +22,7 @@ export function Evidence({ shown, label, testid = "evidence" }: { shown: ShownCo
           {shown.map((s) => (
             <li key={s.odi} data-odi={s.odi} data-added={s.addedByHost ? "host" : "model"}>
               <span className="ht-quote-meta">
-                ODI {s.odi}
+                <a className="ht-nhtsa-link" href={url} target="_blank" rel="noopener noreferrer">ODI {s.odi}</a>
                 {s.addedByHost && <span className="ht-chip ht-chip-host" title="The model cited fewer than 3 matching reports, so Hoodtap added the next best ones from the same part">added by Hoodtap</span>}
                 {s.complaint?.crash && <span className="ht-chip ht-chip-danger">crash</span>}
                 {s.complaint?.fire && <span className="ht-chip ht-chip-danger">fire</span>}
@@ -72,7 +74,11 @@ export const InspectionStep = defineComponent({
         </header>
         <h3>{str(props.title)}</h3>
         <p className="ht-step-how">{str(props.how)}</p>
-        {c.recall && <p className="ht-step-recall"><span className="ht-chip ht-chip-recall">Recall {c.recall.campaign}</span> ask for proof it was fixed</p>}
+        {c.recall && (
+          <p className="ht-step-recall">
+            <a className="ht-chip ht-chip-recall ht-nhtsa-link" href={nhtsaRecallUrl(c.recall.campaign)} target="_blank" rel="noopener noreferrer">Recall {c.recall.campaign}</a> ask for proof it was fixed
+          </p>
+        )}
         {/* keyed by step: React reuses components by position across phases, which would carry an open list over */}
         <Evidence key={str(props.name)} shown={c.shown} label={label} />
         <div className="ht-verdict" role="group" aria-label={`Result for ${str(props.title)}`}>

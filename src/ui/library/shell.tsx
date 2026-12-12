@@ -1,7 +1,7 @@
 // Screen frame pieces: phase bar, notes and go buttons (App, Phase and Row live in index.tsx).
 import { action, defineComponent, reactive, useIsStreaming, useStateField, useTriggerAction } from "@openuidev/react-lang";
 import { z } from "zod";
-import { arr, str } from "./context";
+import { arr, str, useHost } from "./context";
 
 export const PhaseTab = defineComponent({
   name: "PhaseTab",
@@ -16,6 +16,7 @@ export const PhaseBar = defineComponent({
   props: z.object({ name: z.string(), tabs: z.array(PhaseTab.ref), value: reactive(z.string().optional()) }),
   component: ({ props }) => {
     const field = useStateField(props.name, props.value);
+    const { failCount = 0 } = useHost();
     const tabs = arr<{ props?: { id?: unknown; label?: unknown } }>(props.tabs);
     return (
       <nav className="ht-phasebar" data-testid="phasebar" aria-label="Inspection phases">
@@ -26,6 +27,9 @@ export const PhaseBar = defineComponent({
             <button key={id || i} type="button" data-phase={id} aria-current={on ? "step" : undefined} className={on ? "on" : ""} onClick={() => field.setValue(id)}>
               <span className="ht-phasebar-n">{i + 1}</span>
               {str(t.props?.label) || id}
+              {id === "deal" && failCount > 0 && (
+                <span className="ht-phasebar-badge" data-testid="fail-badge">{failCount} fail</span>
+              )}
             </button>
           );
         })}

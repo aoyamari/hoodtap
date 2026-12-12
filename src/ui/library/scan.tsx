@@ -5,7 +5,7 @@ import { action, defineComponent, useTriggerAction } from "@openuidev/react-lang
 import { z } from "zod";
 import { bodyOptions, BODIES, type Body } from "../../domain/request";
 import { knownFamily, lookupNumber, type Complaint, type EvidenceIndex, type Recall } from "../../domain/evidence";
-import { arr, num, readable, reports, str, titleCase, useHost, useVar } from "./context";
+import { arr, nhtsaComplaintsUrl, nhtsaRecallUrl, num, readable, reports, str, titleCase, useHost, useVar } from "./context";
 import { SHAPES, ZONES, heatColor, zoneAt, type Zone } from "./silhouettes";
 
 const HoloCar3D = lazy(() => import("./HoloCar3D"));
@@ -36,6 +36,7 @@ export const ScanSummary = defineComponent({
             <span>{label}</span>
           </div>
         ))}
+        <p className="ht-summary-note">Raw NHTSA counts for this model year (not adjusted for total sales volume).</p>
       </div>
     );
   },
@@ -108,7 +109,8 @@ export const CarThermal = defineComponent({
       const count = fam && ix ? ix.famCount.get(fam) ?? 0 : 0;
       return { zone: zn, family: fam, heat: ix ? heatOf(ix, fam) : 0.12, count, on: !!fam && current === fam, action: z0.props?.action };
     });
-    const onSelectZone = (zn: Zone, label: string) => {
+    const onSelectZone = (zn: Zone, label: string, act?: unknown) => {
+      if (act) { trigger(label, undefined, act); return; }
       const z = zones.find((z0) => (ZONES as readonly string[]).includes(str(z0.props?.zone)) && str(z0.props?.zone) === zn);
       if (z?.props?.action) trigger(label, undefined, z.props.action);
     };
@@ -173,17 +175,22 @@ function RecallCard({ r }: { r: Recall }) {
   const park = r.parkIt || r.parkOutSide;
   return (
     <article className={`ht-recall${park ? " park" : ""}`} data-testid="recalltag" data-campaign={r.campaign}>
-      <button type="button" className="ht-recall-head" aria-expanded={open} onClick={() => setOpen(!open)}>
-        <span className="ht-chip ht-chip-recall">Recall {r.campaign}</span>
-        <span className="ht-recall-title">{titleCase(r.group)}</span>
-      </button>
+      <div className="ht-recall-top">
+        <a className="ht-chip ht-chip-recall ht-nhtsa-link" href={nhtsaRecallUrl(r.campaign)} target="_blank" rel="noopener noreferrer">Recall {r.campaign}</a>
+        <button type="button" className="ht-recall-head" aria-expanded={open} onClick={() => setOpen(!open)}>
+          <span className="ht-recall-title">{titleCase(r.group)}</span>
+        </button>
+      </div>
       {park && <p className="ht-recall-park">NHTSA says: {r.parkIt ? "do not drive this car until fixed" : "park it outside, away from buildings"}.</p>}
       {r.consequence && <p className="ht-recall-text">{r.consequence}</p>}
       {open && (
         <div className="ht-recall-more">
           <p>{r.summary}</p>
           {r.remedy && <p><b>Fix:</b> {r.remedy}</p>}
-          <p className="ht-muted">Ask the seller for proof this recall was done, or check the VIN at nhtsa.gov/recalls.</p>
+          <p className="ht-muted">
+            Ask the seller for proof this recall was done, or check the VIN at{" "}
+            <a className="ht-nhtsa-link" href={nhtsaRecallUrl(r.campaign)} target="_blank" rel="noopener noreferrer">nhtsa.gov/recalls ({r.campaign})</a>.
+          </p>
         </div>
       )}
     </article>
@@ -203,11 +210,11 @@ export const ComplaintList = defineComponent({
     const rows = arr<Row>(props.rows).map((r) => ix.byOdi.get(str(r.odi))).filter((c): c is Complaint => !!c);
     const fam = knownFamily(ix, current);
     const total = fam ? ix.famCount.get(fam) ?? 0 : rows.length;
-    return <Quotes key={fam ?? ""} rows={rows} heading={fam ? `${titleCase(fam)}: ${reports(total)}` : "Owner reports"} />;
+    return <Quotes key={fam ?? ""} rows={rows} heading={fam ? `${titleCase(fam)}: ${reports(total)}` : "Owner reports"} nhtsaUrl={nhtsaComplaintsUrl(ix)} />;
   },
 });
 
-function Quotes({ rows, heading }: { rows: Complaint[]; heading: string }) {
+function Quotes({ rows, heading, nhtsaUrl }: { rows: Complaint[]; heading: string; nhtsaUrl: string }) {
   const [all, setAll] = useState(false);
   const shown = all ? rows.slice(0, 25) : rows.slice(0, 5);
   return (
@@ -218,7 +225,7 @@ function Quotes({ rows, heading }: { rows: Complaint[]; heading: string }) {
         {shown.map((c) => (
           <li key={c.odi} data-odi={c.odi}>
             <div className="ht-quote-meta">
-              <span>ODI {c.odi}</span>
+              <a className="ht-nhtsa-link" href={nhtsaUrl} target="_blank" rel="noopener noreferrer">ODI {c.odi}</a>
               {c.date && <span>{c.date.slice(-4)}</span>}
               {c.crash && <span className="ht-chip ht-chip-danger">crash</span>}
               {c.fire && <span className="ht-chip ht-chip-danger">fire</span>}

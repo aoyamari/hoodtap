@@ -18,5 +18,5 @@ export default (req: Request) => handleGenerate(req, { env: (n) => Netlify.env.g
 
 export const config = {
   path: "/api/generate",
-  rateLimit: { windowLimit: 3, windowSize: 60, aggregateBy: ["ip", "domain"] },
+  rateLimit: { windowLimit: 10, windowSize: 60, aggregateBy: ["ip", "domain"] },
 };

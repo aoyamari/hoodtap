@@ -36,7 +36,7 @@ export function App() {
       )}
       <footer className="hx-foot" data-testid="footer">
         <span data-testid="model-calls">Model calls this session: {modelCalls}</span>
-        <span>Data: NHTSA owner complaints and recalls</span>
+        <span>0 LLM calls on clicks · Reactive OpenUI program verified against NHTSA complaints and recalls</span>
       </footer>
     </div>
   );
@@ -58,8 +58,11 @@ function Home({ garage, focus, open, remove }: { garage: GarageEntry[]; focus?: 
           {PRESETS.map((p) => (
             <li key={p.slug}>
               <button type="button" className="hx-card" data-preset={p.slug} onClick={() => open(p)}>
-                <b>{p.label}</b>
-                <span>{p.kind}</span>
+                <div className="hx-card-main">
+                  <b>{p.label}</b>
+                  <span className="hx-card-meta">{p.complaints.toLocaleString("en-US")} complaints · {p.recalls} recalls</span>
+                </div>
+                <span className="hx-card-kind">{p.kind}</span>
               </button>
             </li>
           ))}
@@ -109,8 +112,12 @@ function CarView({ meta, restore, home, garage, setGarage }: { meta: PresetMeta;
   const [newRecalls, setNewRecalls] = useState<string[]>([]);
   const stale = !!restore && restore.pipeline !== PIPELINE_VERSION;
   const [cuts, setCuts] = useState<Record<string, number>>(() => (restore && !stale ? restore.cuts : {}));
+  const [dismissedRecalls, setDismissedRecalls] = useState<Record<string, boolean>>({});
+  const [inspectOpen, setInspectOpen] = useState(false);
   const initialState = useMemo(() => (restore && !stale ? restore.state : undefined), [restore, stale]);
   const stateRef = useRef<Record<string, unknown>>(initialState ?? {});
+  const countFails = (s: Record<string, unknown>) => Object.entries(s).filter(([k, v]) => /^\$s\d+$/.test(k) && v === "fail").length;
+  const [failCount, setFailCount] = useState<number>(() => countFails(initialState ?? {}));
   const errorsRef = useRef<OpenUIError[]>([]);
   const [retried, setRetried] = useState(0);
   const [saving, setSaving] = useState<null | { label: string }>(null);
@@ -170,7 +177,10 @@ function CarView({ meta, restore, home, garage, setGarage }: { meta: PresetMeta;
       if (dollars == null) delete n[source]; else n[source] = dollars;
       return n;
     }),
-  }), [ix, cuts]);
+    dismissedRecalls,
+    toggleRecallDismissed: (campaign) => setDismissedRecalls((d) => ({ ...d, [campaign]: !d[campaign] })),
+    failCount,
+  }), [ix, cuts, dismissedRecalls, failCount]);
 
   const doSave = (label: string) => {
     const base = { kind: "preset" as const, presetSlug: meta.slug, label, year: meta.year, make: meta.make, model: meta.model, pipeline: PIPELINE_VERSION };
@@ -187,9 +197,25 @@ function CarView({ meta, restore, home, garage, setGarage }: { meta: PresetMeta;
     <div className="hx-car" data-testid="car">
       <div className="hx-topbar">
         <button type="button" className="hx-quiet" onClick={() => home()} data-testid="back">← Cars</button>
-        <button type="button" className="hx-save" data-testid="save" disabled={!file || streaming}
-          onClick={() => { setSaveResult(null); setSaving({ label: restore?.label ?? candidateLabel(garage, meta.label) }); }}>Save</button>
+        <div className="hx-topbar-actions">
+          {file && (
+            <button type="button" className="hx-inspect-btn" data-testid="inspect-openui" aria-expanded={inspectOpen} onClick={() => setInspectOpen((o) => !o)}>
+              {inspectOpen ? "Hide OpenUI" : "Inspect OpenUI"}
+            </button>
+          )}
+          <button type="button" className="hx-save" data-testid="save" disabled={!file || streaming}
+            onClick={() => { setSaveResult(null); setSaving({ label: restore?.label ?? candidateLabel(garage, meta.label) }); }}>Save</button>
+        </div>
       </div>
+      {inspectOpen && file && (
+        <section className="hx-inspect" data-testid="openui-inspector" aria-label="Generated OpenUI program">
+          <div className="hx-inspect-head">
+            <b>Generated OpenUI program</b>
+            <span className="hx-muted">Render-time verified · 0 fabricated ODIs · 0 LLM calls on clicks</span>
+          </div>
+          <pre>{file.program}</pre>
+        </section>
+      )}
       {file && (
         <p className="hx-dataline" data-testid="dataline">
           NHTSA data as of {fmtDate(file.recordedAt)}
@@ -232,7 +258,7 @@ function CarView({ meta, restore, home, garage, setGarage }: { meta: PresetMeta;
             initialState={initialState}
             toolProvider={toolProvider}
             publishObservability={false}
-            onStateUpdate={(s) => { stateRef.current = s; }}
+            onStateUpdate={(s) => { stateRef.current = s; setFailCount(countFails(s)); }}
             onError={(errs) => { errorsRef.current = errs.filter((e) => e.severity !== "warning"); }}
             onAction={(ev) => { if (ev.type === "Navigate") home("garage"); }}
           />
