@@ -484,7 +484,8 @@ const HoloCar3D = memo(function HoloCar3D({ body, zones, onSelectZone, onToggle2
 
         const spec = SPECS[body];
         const reduced = typeof window.matchMedia === "function" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-        const pr = Math.min(window.devicePixelRatio || 1, 2);
+        const isAndroid = /Android/i.test(typeof navigator !== "undefined" ? navigator.userAgent : "");
+        const pr = Math.min(window.devicePixelRatio || 1, isAndroid ? 1.5 : 2);
 
         const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: "high-performance" });
         renderer.setPixelRatio(pr);
@@ -513,20 +514,15 @@ const HoloCar3D = memo(function HoloCar3D({ body, zones, onSelectZone, onToggle2
         const floor = buildFloor(THREE, spec);
         scene.add(floor.group);
 
-        const H = spec.roofY + 0.25;
-        const scanGeom = new THREE.PlaneGeometry(spec.W + 0.5, H);
-        scanGeom.rotateY(Math.PI / 2);
-        scanGeom.translate(0, H / 2, 0);
-        const scanPlane = new THREE.Mesh(scanGeom, new THREE.MeshBasicMaterial({ color: 0x47dcff, transparent: true, opacity: 0.06, side: THREE.DoubleSide, depthWrite: false, blending: THREE.AdditiveBlending }));
-        scanPlane.add(new THREE.LineSegments(new THREE.EdgesGeometry(scanGeom), new THREE.LineBasicMaterial({ color: 0x7fefff, transparent: true, opacity: 0.45, depthWrite: false, blending: THREE.AdditiveBlending })));
-        scanPlane.visible = false;
-        scene.add(scanPlane);
-
-        const rt = new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType, samples: 4 });
+        // ── Remove scan plane box: the GLSL shader sweep band (uScanX) looks cleaner cross-platform.
+        // ── post-processing: MSAA render target → subtle bloom. On Android / missing half-float
+        //     support, fall back to unsigned byte without MSAA for reliable 60fps bloom.
+        const halfFloatOk = !isAndroid && (() => { try { const gl = renderer.getContext(); return !!(gl.getExtension("EXT_color_buffer_half_float") || gl.getExtension("EXT_color_buffer_float")); } catch { return false; } })();
+        const rt = halfFloatOk ? new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType, samples: 4 }) : undefined;
         const composer = new EffectComposer(renderer, rt);
         composer.setPixelRatio(pr);
         composer.addPass(new RenderPass(scene, camera));
-        const bloom = new UnrealBloomPass(new THREE.Vector2(1, 1), 0.55, 0.35, 0.62);
+        const bloom = new UnrealBloomPass(new THREE.Vector2(1, 1), 0.55, halfFloatOk ? 0.35 : 0.6, 0.62);
         composer.addPass(bloom);
         composer.addPass(new OutputPass());
         trash.push(() => { bloom.dispose(); composer.dispose(); });
@@ -739,8 +735,6 @@ const HoloCar3D = memo(function HoloCar3D({ body, zones, onSelectZone, onToggle2
             const cyc = (t % 5) / 5;
             const sx = cyc < 0.6 ? lerp(-scanSpan, scanSpan, cyc / 0.6) : -99;
             shared.uScanX.value = sx;
-            scanPlane.visible = cyc < 0.6;
-            scanPlane.position.x = sx;
             floor.radar.rotation.y -= dt * 0.9;
           }
           for (const b of beacons) {
