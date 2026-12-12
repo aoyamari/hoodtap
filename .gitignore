@@ -20,6 +20,13 @@ server.env
 deepseek.env
 secrets/
 
-# local tool state
+# local tool state, scratch reports, and demo media
 .gstack/
 .DS_Store
+e0/
+demo/
+*.mp4
+agy-critique-*.md
+agy-fix-*.md
+agy-stage-b-*.md
+stage-c-*.md

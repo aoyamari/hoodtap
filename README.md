@@ -2,7 +2,7 @@
 
 **Burn the chat.** A mobile-first used-car inspection app powered by OpenUI and real NHTSA data. No chatbot — 5 full-screen phases, zero LLM calls on clicks, zero fabricated ODI numbers.
 
-[Live demo](https://hoodtap.netlify.app) · Floor A complete · OpenUI hackathon entry
+[Live demo](https://hoodtap.netlify.app) · OpenUI "Burn The Chat" Track 2 entry · Live custom US car lookup + 3 instant presets
 
 ## What it does
 
@@ -12,26 +12,31 @@ Walk around a used car with what owners told NHTSA. Five phases:
 2. **Walk around** — checklist built from real recall campaigns. Each step cites actual ODI numbers. Mark pass/fail/skip.
 3. **Cabin & engine** — dashboard lamp replica. Every lamp is backed by matching owner reports.
 4. **Test drive** — drag the speed needle. Symptom bands light up where owners reported trouble at that speed.
-5. **Deal** — type the asking price. Leverage points are grounded in real recalls and your failed checks. Walk-away rules with a big red stamp.
+5. **Deal** — type the asking price. Leverage points are grounded in real recalls and your failed checks, with clickable NHTSA links, an *"Already fixed"* toggle for recalls, a one-tap deal summary copy, and a reactive **WALK AWAY** stamp.
+
+Also included:
+- **Inspect any US car** — enter any US Year/Make/Model on Home to fetch live NHTSA complaints & recalls and stream a bespoke OpenUI program via `/api/generate` (plus 3 instant presets with 0 model calls).
+- **Inspect OpenUI** — toggleable drawer showing the generated `.oui` program and render-time verification status (`0 fabricated ODIs · 0 LLM calls on clicks`).
+- **Garage Compare** — save multiple cars locally and compare NHTSA records, failed checks, `WALK AWAY` status, and asking prices side by side (100% local, 0 LLM calls).
 
 Every number on screen comes from the NHTSA index. The model only decides *what to show and where*. The host verifies everything at render time: invented numbers are hidden, top-ups are labeled, dollar amounts are buyer-only.
 
 ## Run locally
 
 ```bash
-git clone <this-repo> && cd hoodtap
+git clone https://github.com/aoyamari/hoodtap.git && cd hoodtap
 npm ci
 npm run dev          # Vite dev server at localhost:5330
 ```
 
-No API key needed — Floor A ships with 3 recorded presets that replay through the live rhythm with 0 model calls.
+No API key needed locally — ships with 3 recorded presets that replay through the live rhythm with 0 model calls. Live custom car lookup uses `/api/generate` on Netlify Edge Functions.
 
 ## Tests
 
 ```bash
-npx vitest run         # 97 unit tests (evidence, request, generate-core, stream, garage, batcher, context, HoloCar3D)
+npx vitest run         # 99 unit tests (evidence, request, generate-core, stream, garage, compare, batcher, context, HoloCar3D)
 npx playwright install chromium
-npx playwright test    # 16 e2e flows against production build (NHTSA mocked, model calls intercepted)
+npx playwright test    # 19 e2e flows against production build (presets, live SSE lookup, garage compare, desktop layout)
 npx eslint .           # layer lint (no restricted imports)
 npx tsc --noEmit       # strict typecheck
 npm run build          # 453 KB JS + 12 KB CSS (gzipped)
