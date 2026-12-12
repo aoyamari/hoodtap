@@ -501,7 +501,9 @@ const HoloCar3D = memo(function HoloCar3D({ body, zones, onSelectZone, onToggle2
         trash.push(() => { renderer.dispose(); renderer.forceContextLoss(); canvas.remove(); });
 
         const scene = new THREE.Scene();
-        const camera = new THREE.PerspectiveCamera(32, 5 / 3, 0.1, 100);
+        const initialW = Math.max(1, host.clientWidth || 390);
+        const initialH = Math.max(1, host.clientHeight || Math.round(initialW * 0.6));
+        const camera = new THREE.PerspectiveCamera(32, initialW / initialH, 0.1, 100);
         const target = new THREE.Vector3(0, spec.roofY * 0.45, 0);
         const shared = { uTime: { value: 0 }, uScanX: { value: -99 } };
         const holo: Holo = (color, base, rim) =>
@@ -570,9 +572,9 @@ const HoloCar3D = memo(function HoloCar3D({ body, zones, onSelectZone, onToggle2
         let lastW = -1;
         const resize = () => {
           const w = Math.max(1, host.clientWidth || 390);
+          const h = Math.max(1, host.clientHeight || Math.round(w * 0.6));
           if (w === lastW) return;
           lastW = w;
-          const h = Math.max(1, Math.round(w * 0.6));
           renderer.setSize(w, h, false);
           composer.setSize(w, h);
           camera.aspect = w / h;

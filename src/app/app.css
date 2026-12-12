@@ -32,3 +32,12 @@ html, body { margin: 0; background: var(--ht-bg); color: var(--ht-text); font-fa
 .hx-saveform label { flex: 1 1 200px; display: grid; gap: 4px; color: var(--ht-muted); font-size: .85rem; }
 .hx-saveform input { min-height: 44px; border-radius: 10px; border: 1px solid var(--ht-line); background: var(--ht-bg); color: var(--ht-text); font: inherit; padding: 0 10px; }
 .hx-foot { margin-top: 28px; display: flex; flex-direction: column; gap: 2px; color: var(--ht-muted); font-size: .75rem; border-top: 1px solid var(--ht-line); padding-top: 10px; }
+
+/* ── Desktop layout (≥900px) ── */
+@media (min-width: 900px) {
+  .hx { max-width: 1080px; padding: 20px 32px calc(40px + env(safe-area-inset-bottom)); }
+  .hx-hero h1 { font-size: 2rem; max-width: 640px; }
+  .hx-lede { max-width: 600px; }
+  .hx-presets { grid-template-columns: repeat(3, 1fr); }
+  .hx-topbar { max-width: 1080px; }
+}

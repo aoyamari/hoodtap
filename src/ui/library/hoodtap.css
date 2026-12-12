@@ -119,4 +119,53 @@
 .ht-holo-fallback { margin: 0; padding: 16px; color: var(--ht-muted); font-size: .85rem; background: var(--ht-surface); border-radius: var(--ht-radius); }
 .ht-holo-toggle { display: inline-block; min-height: 36px; padding: 4px 14px; margin-top: 6px; border-radius: 999px; border: 1px solid var(--ht-line); background: var(--ht-surface); color: var(--ht-muted); font: inherit; font-size: .8rem; }
 
+/* ── Desktop layout (≥900px) ── */
+@media (min-width: 900px) {
+  /* Scan phase: 2-column — holo car sticky left, data right */
+  .ht-phase:has(.ht-thermal) { display: flow-root; }
+  .ht-phase:has(.ht-thermal) > .ht-thermal {
+    float: left;
+    width: 56%;
+    margin: 0 24px 16px 0;
+    position: sticky;
+    top: 72px;
+    z-index: 2;
+  }
+  .ht-phase:has(.ht-thermal) > .ht-go { clear: both; }
+  /* wider holo canvas at desktop */
+  .ht-holo-stage { aspect-ratio: 16 / 9; }
+
+  /* Phasebar: tabs spread evenly, no scroll */
+  .ht-phasebar { overflow-x: visible; gap: 8px; }
+  .ht-phasebar button { flex: 1 1 0; font-size: .9rem; }
+
+  /* Walk / cabin phases: inspection steps in 2 columns */
+  .ht-row > .ht-step { flex: 1 1 340px; }
+
+  /* Dash lamps in 2-column grid */
+  .ht-row > .ht-lamp { flex: 1 1 280px; }
+
+  /* Deal phase: OfferMeter + WalkAway side by side */
+  .ht-offer { grid-template-columns: 1.2fr 1fr; gap: 20px; align-items: start; }
+  .ht-offer-total { grid-column: 1 / -1; }
+
+  /* Leverage: wider cut input */
+  .ht-lever { grid-template-columns: 1fr 140px; }
+
+  /* Test drive: symptom bands 2-column */
+  .ht-band { flex: none; width: calc(50% - 6px); }
+  .ht-phase:has(.ht-scrub) { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
+  .ht-phase:has(.ht-scrub) > h2,
+  .ht-phase:has(.ht-scrub) > .ht-hint,
+  .ht-phase:has(.ht-scrub) > .ht-scrub { grid-column: 1; }
+  .ht-phase:has(.ht-scrub) > :not(h2):not(.ht-hint):not(.ht-scrub):not(.ht-go) {
+    grid-column: 2;
+  }
+  .ht-phase:has(.ht-scrub) > .ht-go { grid-column: 1 / -1; }
+  .ht-scrub svg { max-width: 380px; }
+
+  /* Complaint list: wider text */
+  .ht-complaints q, .ht-evidence q { max-width: 560px; }
+}
+
 button:focus-visible, input:focus-visible { outline: 2px solid var(--ht-amber); outline-offset: 2px; }
